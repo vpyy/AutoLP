@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #101010;
+    color: #ffffff;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #101010;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D71920;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  .container-custom {
+    @apply max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16;
+  }
+
+  .section-label {
+    @apply font-display font-semibold tracking-[0.2em] uppercase text-sm;
+    color: #D71920;
+  }
+
+  .section-heading {
+    @apply font-display font-bold text-white leading-[1.05];
+    font-size: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .accent-line {
+    @apply block w-12 h-0.5 mt-4;
+    background-color: #D71920;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 text-white font-display font-semibold
+           tracking-wider uppercase text-sm px-7 py-3.5
+           transition-all duration-300 active:scale-[0.98];
+    background-color: #D71920;
+  }
+  .btn-primary:hover {
+    background-color: #B01018;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-white font-display
+           font-semibold tracking-wider uppercase text-sm px-7 py-3.5
+           transition-all duration-300;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .btn-ghost:hover {
+    border-color: white;
+    background-color: rgba(255,255,255,0.05);
+  }
+
+  .card-dark {
+    background-color: #1C1C1C;
+    border: 1px solid #2A2A2A;
+  }
+
+  .img-overlay {
+    @apply absolute inset-0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2), transparent);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
