@@ -58,7 +58,7 @@ export default function Hero() {
             </motion.h1>
             <motion.h1
               variants={lineVariant}
-              className="font-display font-black text-brand-accent leading-[0.95] mb-6"
+              className="font-display font-black text-brand-champagne leading-[0.95] mb-6"
               style={{ fontSize: 'clamp(3.2rem, 8vw, 7.5rem)' }}
             >
               AUTOART

@@ -10,8 +10,9 @@ export default {
         brand: {
           bg: '#101010',
           surface: '#1C1C1C',
-          accent: '#D71920',
-          'accent-dark': '#B01018',
+          accent: '#C9A45C',       // Metallic Gold
+          champagne: '#E8D5A6',    // Champagne Gold
+          'accent-dark': '#A8853A', // Darker gold for hover
           muted: '#A3A3A3',
           border: '#2A2A2A',
         },

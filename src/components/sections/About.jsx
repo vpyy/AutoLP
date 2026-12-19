@@ -46,7 +46,7 @@ export default function About() {
             >
               <img src={WORK_IMAGE} alt="Quy trình làm việc" className="w-full h-full object-cover" loading="lazy" />
             </div>
-            <div className="absolute top-6 -left-3 w-1 h-20" style={{ background: '#D71920' }} />
+            <div className="absolute top-6 -left-3 w-1 h-20" style={{ background: '#C9A45C' }} />
           </motion.div>
 
           {/* Text */}

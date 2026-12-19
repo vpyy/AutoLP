@@ -33,8 +33,8 @@ function GalleryItem({ item, index, onClick }) {
       />
       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors duration-300" />
       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <div className="p-3" style={{ background: '#D71920' }}>
-          <ZoomIn size={20} className="text-white" />
+        <div className="p-3" style={{ background: '#C9A45C' }}>
+          <ZoomIn size={20} style={{ color: '#101010' }} />
         </div>
       </div>
       <div
@@ -88,9 +88,9 @@ export default function Gallery() {
               onClick={() => setActiveCategory(cat.id)}
               className="font-display font-semibold text-xs tracking-widest uppercase px-4 py-2 transition-all duration-300"
               style={{
-                background: activeCategory === cat.id ? '#D71920' : 'transparent',
-                border: `1px solid ${activeCategory === cat.id ? '#D71920' : '#2A2A2A'}`,
-                color: activeCategory === cat.id ? 'white' : '#A3A3A3',
+                background: activeCategory === cat.id ? '#C9A45C' : 'transparent',
+                border: `1px solid ${activeCategory === cat.id ? '#C9A45C' : '#2A2A2A'}`,
+                color: activeCategory === cat.id ? '#101010' : '#A3A3A3',
               }}
             >
               {cat.label}

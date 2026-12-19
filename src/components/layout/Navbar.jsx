@@ -61,7 +61,7 @@ export default function Navbar() {
               <span className="font-display font-black text-xl md:text-2xl tracking-wider text-white group-hover:text-brand-accent transition-colors duration-300">
                 SAIGON
               </span>
-              <span className="font-display font-black text-xl md:text-2xl tracking-wider text-brand-accent">
+              <span className="font-display font-black text-xl md:text-2xl tracking-wider text-brand-champagne">
                 AUTOART
               </span>
             </a>
@@ -126,7 +126,7 @@ export default function Navbar() {
               <div className="flex items-center justify-between p-6" style={{ borderBottom: '1px solid #2A2A2A' }}>
                 <div className="flex flex-col leading-none">
                   <span className="font-display font-black text-lg tracking-wider text-white">SAIGON</span>
-                  <span className="font-display font-black text-lg tracking-wider text-brand-accent">AUTOART</span>
+                  <span className="font-display font-black text-lg tracking-wider text-brand-champagne">AUTOART</span>
                 </div>
                 <button
                   onClick={() => setMobileOpen(false)}

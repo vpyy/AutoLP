@@ -78,8 +78,8 @@ export default function Process() {
                     <Icon size={28} className="text-brand-accent" />
                   </div>
                   <span
-                    className="absolute -top-3 -right-3 font-display font-black text-xs text-white w-6 h-6 flex items-center justify-center"
-                    style={{ background: '#D71920' }}
+                    className="absolute -top-3 -right-3 font-display font-black text-xs w-6 h-6 flex items-center justify-center"
+                    style={{ background: '#C9A45C', color: '#101010' }}
                   >
                     {Number(step.number)}
                   </span>
