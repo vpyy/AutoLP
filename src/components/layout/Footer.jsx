@@ -1,125 +1,148 @@
-import { motion } from 'framer-motion'
-import { useScrollReveal } from '../../hooks/useScrollReveal'
-import { Facebook, MessageCircle, Phone, MapPin, ArrowUp } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Facebook, MessageCircle, Phone, MapPin, Clock, ArrowUp, Mail } from 'lucide-react'
+import { CONTACT_INFO } from '../../data/contact'
 
-const navLinks = [
-  { label: 'Trang Chủ',   href: '#home' },
-  { label: 'Giới Thiệu',  href: '#about' },
-  { label: 'Dịch Vụ',     href: '#services' },
-  { label: 'Dự Án',       href: '#projects' },
-  { label: 'Thư Viện Ảnh',href: '#gallery' },
-  { label: 'Liên Hệ',     href: '#contact' },
+const NAV_LINKS = [
+  { label: 'Trang Chủ', to: '/' },
+  { label: 'Dịch Vụ',  to: '/dich-vu' },
+  { label: 'Thư Viện', to: '/thu-vien' },
+  { label: 'Liên Hệ',  to: '/lien-he' },
 ]
 
-const serviceList = [
-  'Car Modification',
-  'Paint Protection Film',
-  'Interior Upgrade',
-  'Car Detailing',
-  'Exterior Upgrade',
+const SERVICES_QUICK = [
+  { label: 'Phim Cách Nhiệt', hash: '#phim-cach-nhiet' },
+  { label: 'Dán PPF',         hash: '#ppf' },
+  { label: 'Wrap Đổi Màu',   hash: '#wrap' },
+  { label: 'Âm Thanh Ô Tô',  hash: '#am-thanh' },
+  { label: 'Nội Thất',        hash: '#noi-that' },
+  { label: 'Ngoại Thất',      hash: '#ngoai-that' },
+  { label: 'Màn Hình',        hash: '#man-hinh' },
+  { label: 'Cách Âm',         hash: '#cach-am' },
 ]
-
-const nav = (href) => document.getElementById(href.replace('#', ''))?.scrollIntoView({ behavior: 'smooth' })
 
 export default function Footer() {
-  const [ref, inView] = useScrollReveal()
-
   return (
     <footer style={{ background: '#1C1C1C', borderTop: '1px solid #2A2A2A' }}>
       <div className="container-custom">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-10"
-        >
+        <div className="py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <div className="mb-5">
+            <Link to="/" className="block mb-5">
               <div className="font-display font-black text-2xl tracking-wider text-white leading-none">SAIGON</div>
-              <div className="font-display font-black text-2xl tracking-wider text-brand-accent leading-none">AUTOART</div>
-            </div>
-            <p className="text-brand-muted text-sm leading-relaxed mb-6">
-              Chuyên dịch vụ độ xe, dán PPF, nâng cấp nội thất và chăm sóc ô tô cao cấp tại TP. Hồ Chí Minh.
+              <div className="font-display font-black text-2xl tracking-wider leading-none" style={{ color: '#D71920' }}>AUTOART</div>
+            </Link>
+            <p className="text-sm leading-relaxed mb-5" style={{ color: '#A3A3A3' }}>
+              Chuyên dịch vụ nâng cấp, bảo vệ và hoàn thiện trải nghiệm ô tô tại TP. Hồ Chí Minh.
             </p>
-            <p className="font-display text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent">
+            <p className="font-display text-xs font-semibold tracking-[0.22em] uppercase" style={{ color: '#D71920' }}>
               Elevate Your Drive.
             </p>
           </div>
 
-          {/* Nav */}
+          {/* Nav links */}
           <div>
-            <p className="font-display font-semibold text-xs tracking-[0.2em] uppercase text-white mb-5">Điều Hướng</p>
+            <p className="font-display font-semibold text-xs tracking-[0.2em] uppercase text-white mb-5">
+              Điều Hướng
+            </p>
             <ul className="space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => { e.preventDefault(); nav(link.href) }}
-                    className="text-brand-muted text-sm hover:text-brand-accent transition-colors duration-200"
+              {NAV_LINKS.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="text-sm transition-colors duration-200 hover:text-white"
+                    style={{ color: '#A3A3A3' }}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Services quick links */}
           <div>
-            <p className="font-display font-semibold text-xs tracking-[0.2em] uppercase text-white mb-5">Dịch Vụ</p>
-            <ul className="space-y-3">
-              {serviceList.map((s) => (
-                <li key={s}>
-                  <a
-                    href="#services"
-                    onClick={(e) => { e.preventDefault(); nav('#services') }}
-                    className="text-brand-muted text-sm hover:text-brand-accent transition-colors duration-200"
+            <p className="font-display font-semibold text-xs tracking-[0.2em] uppercase text-white mb-5">
+              Dịch Vụ
+            </p>
+            <ul className="space-y-2.5">
+              {SERVICES_QUICK.map((s) => (
+                <li key={s.hash}>
+                  <Link
+                    to={`/dich-vu${s.hash}`}
+                    className="text-sm transition-colors duration-200 hover:text-white"
+                    style={{ color: '#A3A3A3' }}
                   >
-                    {s}
-                  </a>
+                    {s.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Contact info */}
           <div>
-            <p className="font-display font-semibold text-xs tracking-[0.2em] uppercase text-white mb-5">Liên Hệ</p>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-brand-muted text-sm">
-                <MapPin size={15} className="text-brand-accent mt-0.5 shrink-0" />
-                <span>[Địa chỉ – sẽ cập nhật]<br />TP. Hồ Chí Minh</span>
+            <p className="font-display font-semibold text-xs tracking-[0.2em] uppercase text-white mb-5">
+              Liên Hệ
+            </p>
+            <ul className="space-y-3.5">
+              <li className="flex items-start gap-3 text-sm" style={{ color: '#A3A3A3' }}>
+                <MapPin size={15} className="mt-0.5 shrink-0" style={{ color: '#D71920' }} />
+                <span>{CONTACT_INFO.address}<br />{CONTACT_INFO.city}</span>
               </li>
-              <li className="flex items-center gap-3 text-brand-muted text-sm">
-                <Phone size={15} className="text-brand-accent shrink-0" />
-                <span>[Hotline – sẽ cập nhật]</span>
+              <li className="flex items-center gap-3 text-sm" style={{ color: '#A3A3A3' }}>
+                <Phone size={15} className="shrink-0" style={{ color: '#D71920' }} />
+                <span>{CONTACT_INFO.hotline}</span>
               </li>
-              <li>
-                <a href="#" className="flex items-center gap-2 text-brand-muted text-sm hover:text-brand-accent transition-colors">
-                  <Facebook size={15} className="text-brand-accent" /> Facebook
+              <li className="flex items-center gap-3 text-sm" style={{ color: '#A3A3A3' }}>
+                <Clock size={15} className="shrink-0" style={{ color: '#D71920' }} />
+                <span>{CONTACT_INFO.hours}</span>
+              </li>
+              <li className="flex gap-3 mt-2">
+                <a
+                  href={CONTACT_INFO.facebookLink}
+                  className="p-2 transition-colors hover:text-white"
+                  style={{ color: '#A3A3A3', border: '1px solid #2A2A2A' }}
+                  aria-label="Facebook SaiGon AutoArt"
+                  target="_blank" rel="noopener noreferrer"
+                >
+                  <Facebook size={16} />
                 </a>
-              </li>
-              <li>
-                <a href="#" className="flex items-center gap-2 text-brand-muted text-sm hover:text-brand-accent transition-colors">
-                  <MessageCircle size={15} className="text-brand-accent" /> Zalo
+                <a
+                  href={CONTACT_INFO.zaloLink}
+                  className="p-2 transition-colors hover:text-white"
+                  style={{ color: '#A3A3A3', border: '1px solid #2A2A2A' }}
+                  aria-label="Zalo SaiGon AutoArt"
+                  target="_blank" rel="noopener noreferrer"
+                >
+                  <MessageCircle size={16} />
                 </a>
+                {CONTACT_INFO.email && CONTACT_INFO.email !== '[Email – cần cập nhật]' && (
+                  <a
+                    href={`mailto:${CONTACT_INFO.email}`}
+                    className="p-2 transition-colors hover:text-white"
+                    style={{ color: '#A3A3A3', border: '1px solid #2A2A2A' }}
+                    aria-label="Email SaiGon AutoArt"
+                  >
+                    <Mail size={16} />
+                  </a>
+                )}
               </li>
             </ul>
           </div>
-        </motion.div>
+        </div>
 
         {/* Bottom bar */}
-        <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4" style={{ borderTop: '1px solid #2A2A2A' }}>
-          <p className="text-brand-muted text-xs">
+        <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderTop: '1px solid #2A2A2A' }}>
+          <p className="text-xs" style={{ color: '#A3A3A3' }}>
             © {new Date().getFullYear()} SaiGon AutoArt. All rights reserved.
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="flex items-center gap-2 text-brand-muted text-xs hover:text-brand-accent transition-colors duration-200 font-display font-semibold tracking-widest uppercase"
+            className="flex items-center gap-1.5 text-xs font-display font-semibold tracking-widest uppercase transition-colors duration-200 hover:text-white"
+            style={{ color: '#A3A3A3' }}
           >
-            <ArrowUp size={14} />
+            <ArrowUp size={13} />
             Lên đầu trang
           </button>
         </div>
