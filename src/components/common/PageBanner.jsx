@@ -6,7 +6,7 @@ import logoSGAA from '../../data/sgaa_logo.jpg'
  */
 export default function PageBanner({ title, titleAccent, subtitle, label, image }) {
   return (
-    <div className="relative overflow-hidden" style={{ minHeight: '340px' }}>
+    <div className="relative overflow-hidden" style={{ minHeight: '420px' }}>
       {/* Background image */}
       <div className="absolute inset-0">
         <img
@@ -22,19 +22,19 @@ export default function PageBanner({ title, titleAccent, subtitle, label, image 
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container-custom flex items-center justify-between" style={{ minHeight: '340px' }}>
-        <div className="max-w-2xl pt-28 pb-16">
+      <div className="relative z-10 container-custom flex items-center justify-between" style={{ minHeight: '420px' }}>
+        <div className="max-w-2xl pt-32 pb-20">
           {label && (
             <p
-              className="font-display font-semibold tracking-[0.22em] uppercase text-sm mb-3"
+              className="font-display font-semibold tracking-[0.22em] uppercase text-sm mb-4"
               style={{ color: '#D71920' }}
             >
               {label}
             </p>
           )}
           <h1
-            className="font-display font-black text-white leading-[1.0] mb-4"
-            style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)' }}
+            className="font-display font-black text-white leading-[1.0] mb-6"
+            style={{ fontSize: 'clamp(3.2rem, 7vw, 6rem)', fontWeight: 900, letterSpacing: '-0.02em' }}
           >
             {title}
             {titleAccent && (
@@ -42,7 +42,7 @@ export default function PageBanner({ title, titleAccent, subtitle, label, image 
             )}
           </h1>
           {subtitle && (
-            <p className="text-white/70 text-base leading-relaxed max-w-lg">{subtitle}</p>
+            <p className="text-white/80 text-lg leading-relaxed max-w-lg">{subtitle}</p>
           )}
         </div>
 
