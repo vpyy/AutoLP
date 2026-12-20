@@ -77,14 +77,14 @@ export default function Gallery() {
         image="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1400&q=80"
       />
 
-      <section className="section-padding" style={{ background: '#101010' }}>
+      <section style={{ background: '#101010', paddingTop: '1.5rem', paddingBottom: '1.5rem' }}>
         <div className="container-custom">
           {/* Filter tabs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="flex flex-wrap gap-2 mb-10"
+            className="flex flex-wrap gap-3 mb-16 justify-center"
             role="group"
             aria-label="Lọc theo hạng mục"
           >
@@ -95,7 +95,7 @@ export default function Gallery() {
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
                   aria-pressed={isActive}
-                  className="font-display font-semibold text-xs tracking-widest uppercase px-4 py-2 transition-all duration-300"
+                  className="font-display font-semibold text-sm tracking-widest uppercase px-6 py-3 transition-all duration-300"
                   style={{
                     background: isActive ? '#D71920' : 'transparent',
                     border: `1px solid ${isActive ? '#D71920' : '#2A2A2A'}`,
@@ -111,8 +111,8 @@ export default function Gallery() {
           {/* Grid */}
           <motion.div
             layout
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"
-            style={{ gridAutoRows: '220px' }}
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 overflow-hidden"
+            style={{ gridAutoRows: '220px', border: '1px solid #2A2A2A' }}
           >
             <AnimatePresence mode="popLayout">
               {filtered.map((item, i) => (
@@ -133,9 +133,11 @@ export default function Gallery() {
             </div>
           )}
 
-          <p className="mt-8 text-xs text-center italic" style={{ color: '#A3A3A3' }}>
-            * Ảnh minh họa – sẽ được thay thế bằng hình ảnh thi công thực tế của SaiGon AutoArt.
-          </p>
+          <div style={{ paddingTop: '1.5rem' }}>
+            <p className="mt-8 text-xs text-center italic" style={{ color: '#A3A3A3' }}>
+              * Ảnh minh họa – sẽ được thay thế bằng hình ảnh thi công thực tế của SaiGon AutoArt.
+            </p>
+          </div>
         </div>
       </section>
 

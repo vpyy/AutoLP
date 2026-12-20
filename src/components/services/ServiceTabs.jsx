@@ -1,8 +1,8 @@
 /**
  * ServiceTabs – horizontal tab strip with keyboard navigation.
- * Syncs selected tab with URL hash.
+ * Active tab has a fill animation running left → right.
  */
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 
 export default function ServiceTabs({ tabs, activeId, onChange }) {
   const tabRefs = useRef([])
@@ -24,6 +24,35 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
       className="sticky z-30 top-16 md:top-20 overflow-x-auto"
       style={{ background: '#101010', borderBottom: '1px solid #2A2A2A' }}
     >
+      {/* Styles cho hiệu ứng fill */}
+      <style>{`
+        @keyframes tabFillLeftToRight {
+          from { transform: scaleX(0); }
+          to   { transform: scaleX(1); }
+        }
+
+        .tab-fill {
+  position: absolute;
+  inset: 0;
+  background: #D71920; 
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+        .tab-fill.is-active {
+          animation: tabFillLeftToRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .tab-fill.is-active {
+            animation: none;
+            transform: scaleX(1);
+          }
+        }
+      `}</style>
+
       <div
         role="tablist"
         aria-label="Danh mục dịch vụ"
@@ -31,6 +60,7 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
       >
         {tabs.map((tab, i) => {
           const isActive = tab.slug === activeId
+
           return (
             <button
               key={tab.slug}
@@ -42,14 +72,21 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
               tabIndex={isActive ? 0 : -1}
               onClick={() => onChange(tab.slug)}
               onKeyDown={(e) => handleKeyDown(e, i)}
-              className="relative shrink-0 px-5 py-4 font-display font-semibold text-xs tracking-widest uppercase transition-all duration-300 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[#D71920]"
+              className="relative shrink-0 overflow-hidden px-5 py-4 font-display font-semibold text-xs tracking-widest uppercase transition-colors duration-300 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[#D71920]"
               style={{
                 color: isActive ? '#fff' : '#A3A3A3',
-                borderBottom: isActive ? '2px solid #D71920' : '2px solid transparent',
-                background: isActive ? 'rgba(215,25,32,0.07)' : 'transparent',
+                borderBottom: '2px solid transparent',
+                background: 'transparent',
               }}
             >
-              {tab.label}
+              {/* Lớp fill chạy từ trái sang phải.
+                  key theo isActive để animation chạy lại mỗi lần tab được chọn */}
+              <span
+                key={isActive ? 'on' : 'off'}
+                aria-hidden="true"
+                className={`tab-fill ${isActive ? 'is-active' : ''}`}
+              />
+              <span className="relative z-10">{tab.label}</span>
             </button>
           )
         })}

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
+import FloatingContactButtons from './components/layout/FloatingContactButtons'
 import Home     from './pages/Home'
 import Services from './pages/Services'
 import Gallery  from './pages/Gallery'
@@ -31,6 +32,7 @@ function Layout() {
         </Routes>
       </main>
       <Footer />
+      <FloatingContactButtons />
     </div>
   )
 }
