@@ -1,29 +1,47 @@
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
-import Hero from './components/sections/Hero'
-import About from './components/sections/About'
-import Services from './components/sections/Services'
-import Projects from './components/sections/Projects'
-import Gallery from './components/sections/Gallery'
-import Process from './components/sections/Process'
-import Testimonials from './components/sections/Testimonials'
-import Contact from './components/sections/Contact'
+import FloatingContactButtons from './components/layout/FloatingContactButtons'
+import Home     from './pages/Home'
+import Services from './pages/Services'
+import Gallery  from './pages/Gallery'
+import Contact  from './pages/Contact'
+
+// Scroll to top on route change (not on hash changes within same route)
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname])
+  return null
+}
+
+function Layout() {
+  return (
+    <div style={{ background: '#101010', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Navbar />
+      <main style={{ flex: 1 }}>
+        <Routes>
+          <Route path="/"         element={<Home />} />
+          <Route path="/dich-vu"  element={<Services />} />
+          <Route path="/thu-vien" element={<Gallery />} />
+          <Route path="/lien-he"  element={<Contact />} />
+          {/* Fallback */}
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </main>
+      <Footer />
+      <FloatingContactButtons />
+    </div>
+  )
+}
 
 export default function App() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <Projects />
-        <Gallery />
-        <Process />
-        <Testimonials />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <BrowserRouter>
+      <ScrollToTop />
+      <Layout />
+    </BrowserRouter>
   )
 }

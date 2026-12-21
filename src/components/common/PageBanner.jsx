@@ -1,0 +1,61 @@
+import logoSGAA from '../../data/sgaa_logo.png'
+
+/**
+ * Full-width page banner used at the top of Services, Gallery, Contact pages.
+ * Props: title, titleAccent, subtitle, image (URL), label (eyebrow)
+ */
+export default function PageBanner({ title, titleAccent, subtitle, label, image }) {
+  return (
+    <div className="relative overflow-hidden" style={{ minHeight: '420px' }}>
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <img
+          src={image}
+          alt={`${title} banner`}
+          className="w-full h-full object-cover"
+          loading="eager"
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0.4))' }}
+        />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 container-custom flex items-center justify-between" style={{ minHeight: '420px' }}>
+        <div className="max-w-2xl pt-32 pb-20">
+          {label && (
+            <p
+              className="font-display font-semibold tracking-[0.22em] uppercase text-sm mb-4"
+              style={{ color: '#D71920' }}
+            >
+              {label}
+            </p>
+          )}
+          <h1
+            className="font-display font-black text-white leading-[1.0] mb-6"
+            style={{ fontSize: 'clamp(3.2rem, 7vw, 6rem)', fontWeight: 900, letterSpacing: '-0.02em' }}
+          >
+            {title}
+            {titleAccent && (
+              <span style={{ color: '#D71920' }}> {titleAccent}</span>
+            )}
+          </h1>
+          {subtitle && (
+            <p className="text-white/80 text-lg leading-relaxed max-w-lg">{subtitle}</p>
+          )}
+        </div>
+
+        {/* Logo on the right */}
+        <div className="hidden lg:flex items-center justify-center pr-4">
+          <img
+            src={logoSGAA}
+            alt="SaiGon AutoArt Logo"
+            className="h-24 w-auto object-contain"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  )
+}

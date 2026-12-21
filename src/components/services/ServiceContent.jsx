@@ -1,0 +1,133 @@
+/**
+ * ServiceContent – renders the full content block for one service tab.
+ * Sections: banner, intro, products, price table, gallery images, CTA.
+ */
+import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { CheckCircle2, Phone } from 'lucide-react'
+import ProductCard from './ProductCard'
+import PriceTable from './PriceTable'
+import SectionTitle from '../common/SectionTitle'
+
+export default function ServiceContent({ service }) {
+  if (!service) return null
+
+  const fadeUp = {
+    initial: { opacity: 0, y: 28 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-60px' },
+    transition: { duration: 0.6 },
+  }
+
+  return (
+    <div>
+      {/* A. Service Banner */}
+      <div className="relative overflow-hidden" style={{ minHeight: '260px' }}>
+        <img
+          src={service.bannerImage}
+          alt={`${service.label} – SaiGon AutoArt`}
+          className="w-full h-full object-cover absolute inset-0"
+          loading="eager"
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.88) 40%, rgba(0,0,0,0.3))' }}
+        />
+        <div className="relative z-10 container-custom flex items-center" style={{ minHeight: '260px' }}>
+          <div className="py-12">
+            <p className="font-display font-semibold text-sm tracking-[0.22em] uppercase mb-2" style={{ color: '#D71920' }}>
+              {service.labelEn}
+            </p>
+            <h2
+              className="font-display font-black text-white leading-[1.0] mb-3"
+              style={{ fontSize: 'clamp(1.8rem, 4vw, 3.2rem)' }}
+            >
+              {service.label}
+            </h2>
+            <p className="max-w-xl leading-relaxed" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1rem' }}>
+              {service.description}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="container-custom space-y-20 py-16">
+        {/* B. Intro + Benefits */}
+        <motion.div {...fadeUp} className="grid lg:grid-cols-2 gap-12 items-start">
+          <div>
+            <SectionTitle label="Giới Thiệu" title={service.label} />
+            <p className="mt-6 leading-relaxed whitespace-pre-line" style={{ color: '#A3A3A3', lineHeight: 1.8 }}>
+              {service.intro}
+            </p>
+            {service.target && (
+              <p className="mt-4 text-sm italic" style={{ color: '#A3A3A3' }}>
+                <span className="font-semibold text-white">Phù hợp cho: </span>{service.target}
+              </p>
+            )}
+          </div>
+          {service.benefits?.length > 0 && (
+            <div
+              className="p-6 lg:p-8"
+              style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+            >
+              <p className="font-display font-semibold text-white text-sm tracking-widest uppercase mb-5">
+                Lợi Ích Nổi Bật
+              </p>
+              <ul className="space-y-3">
+                {service.benefits.map((b) => (
+                  <li key={b} className="flex items-start gap-3 text-sm" style={{ color: '#A3A3A3' }}>
+                    <CheckCircle2 size={16} className="shrink-0 mt-0.5" style={{ color: '#D71920' }} />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </motion.div>
+
+        {/* C. Products */}
+        {service.products?.length > 0 && (
+          <motion.div {...fadeUp}>
+            <SectionTitle label="Sản Phẩm & Thương Hiệu" title="Chúng Tôi" titleAccent="Cung Cấp" className="mb-10" />
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {service.products.map((p, i) => (
+                <ProductCard key={p.id} product={p} index={i} />
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {/* D. Price Table */}
+        {service.prices?.length > 0 && (
+          <motion.div {...fadeUp}>
+            <SectionTitle label="Bảng Giá" title="Tham Khảo" titleAccent="Dịch Vụ" className="mb-10" />
+            <div className="max-w-2xl">
+              <PriceTable prices={service.prices} note={service.priceNote} serviceLabel={service.label} />
+            </div>
+          </motion.div>
+        )}
+
+        {/* E. CTA */}
+        <motion.div
+          {...fadeUp}
+          className="p-8 md:p-12 text-center"
+          style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+        >
+          <p className="font-display text-xs font-semibold tracking-[0.22em] uppercase mb-3" style={{ color: '#D71920' }}>
+            Bạn Cần Tư Vấn?
+          </p>
+          <h3 className="font-display font-bold text-white text-2xl md:text-3xl mb-3">
+            Tư Vấn Dịch Vụ <span style={{ color: '#D71920' }}>{service.label}</span>
+          </h3>
+          <p className="mb-8 max-w-lg mx-auto leading-relaxed" style={{ color: '#A3A3A3' }}>
+            Liên hệ SaiGon AutoArt để được tư vấn giải pháp phù hợp với xe của bạn.
+          </p>
+          <Link to="/lien-he" className="btn-primary inline-flex">
+            <Phone size={15} />
+            LIÊN HỆ TƯ VẤN
+          </Link>
+        </motion.div>
+      </div>
+    </div>
+  )
+}

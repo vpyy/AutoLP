@@ -22,7 +22,6 @@
     overflow-x: hidden;
   }
 
-  /* Reduced motion support */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -34,16 +33,9 @@
     }
   }
 
-  ::-webkit-scrollbar {
-    width: 4px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #101010;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #D71920;
-    border-radius: 2px;
-  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #101010; }
+  ::-webkit-scrollbar-thumb { background: #D71920; border-radius: 2px; }
 }
 
 @layer components {
@@ -55,55 +47,48 @@
     @apply max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16;
   }
 
+  /* Eyebrow / label */
   .section-label {
-    @apply font-display font-semibold tracking-[0.2em] uppercase text-sm;
+    @apply font-display font-semibold tracking-[0.22em] uppercase text-sm;
     color: #D71920;
   }
 
-  .section-heading {
-    @apply font-display font-bold text-white leading-[1.05];
-    font-size: clamp(2rem, 4vw, 3.25rem);
-  }
-
+  /* Accent underline bar */
   .accent-line {
     @apply block w-12 h-0.5 mt-4;
     background-color: #D71920;
   }
 
+  /* Primary CTA button */
   .btn-primary {
-    @apply inline-flex items-center gap-2 text-white font-display font-semibold
+    @apply inline-flex items-center gap-2 font-display font-semibold
            tracking-wider uppercase text-sm px-7 py-3.5
            transition-all duration-300 active:scale-[0.98];
     background-color: #D71920;
+    color: #ffffff;
   }
-  .btn-primary:hover {
-    background-color: #B01018;
-  }
+  .btn-primary:hover { background-color: #B01018; }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 
+  /* Ghost button */
   .btn-ghost {
-    @apply inline-flex items-center gap-2 text-white font-display
-           font-semibold tracking-wider uppercase text-sm px-7 py-3.5
-           transition-all duration-300;
-    border: 1px solid rgba(255,255,255,0.3);
+    @apply inline-flex items-center gap-2 font-display font-semibold
+           tracking-wider uppercase text-sm px-7 py-3.5
+           transition-all duration-300 text-white;
+    border: 1px solid rgba(255,255,255,0.25);
   }
   .btn-ghost:hover {
-    border-color: white;
-    background-color: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.7);
+    background-color: rgba(255,255,255,0.04);
   }
 
-  .card-dark {
-    background-color: #1C1C1C;
-    border: 1px solid #2A2A2A;
-  }
-
+  /* Image gradient overlay utility */
   .img-overlay {
     @apply absolute inset-0;
-    background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2), transparent);
+    background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.15), transparent);
   }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+  .text-balance { text-wrap: balance; }
 }
