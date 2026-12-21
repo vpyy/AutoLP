@@ -41,6 +41,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <BrowserRouter basename={import.meta.env.BASE_URL}></BrowserRouter>
       <Layout />
     </BrowserRouter>
   )
