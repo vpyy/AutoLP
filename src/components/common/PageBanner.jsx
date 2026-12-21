@@ -1,4 +1,4 @@
-import logoSGAA from '../../data/sgaa_logo.jpg'
+import logoSGAA from '../../data/sgaa_logo.png'
 
 /**
  * Full-width page banner used at the top of Services, Gallery, Contact pages.

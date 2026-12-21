@@ -3,7 +3,7 @@ import { MapPin, Phone, Clock, Facebook, MessageCircle, ExternalLink, Info, Arro
 import PageBanner from '../components/common/PageBanner'
 import SectionTitle from '../components/common/SectionTitle'
 import { CONTACT_INFO } from '../data/contact'
-import logoSGAA from '../data/sgaa_logo.jpg'
+import logoSGAA from '../data/sgaa_logo.png'
 
 const QUICK_CHANNELS = [
   {
@@ -74,13 +74,13 @@ export default function Contact() {
       <title>Liên Hệ – SaiGon AutoArt | Đặt Lịch Tư Vấn</title>
       <meta name="description" content="Liên hệ SaiGon AutoArt qua hotline, Zalo, Facebook hoặc chỉ đường. Tư vấn dịch vụ nâng cấp xe nhanh chóng và minh bạch." />
 
-      <PageBanner
-        label="Contact Us"
-        title="LIÊN HỆ"
-        titleAccent="NHANH CHÓNG"
-        subtitle="Chọn kênh liên hệ bạn muốn, chúng tôi sẵn sàng hỗ trợ ngay."
-        image="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1400&q=80"
-      />
+     <PageBanner
+  label="Contact Us"
+  title={<>LIÊN HỆ<br /></>}
+  titleAccent="NHANH CHÓNG"
+  subtitle="Kết nối trực tiếp qua Zalo, Hotline hoặc Fanpage để được tư vấn và báo giá nhanh nhất."
+  image="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1400&q=80"
+/>
 
       <section className="pt-8 pb-16" style={{ background: '#101010' }}>
         <div className="container-custom">

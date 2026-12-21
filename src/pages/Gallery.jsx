@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ZoomIn } from 'lucide-react'
 import PageBanner from '../components/common/PageBanner'
 import Lightbox from '../components/ui/Lightbox'
+import TestimonialsCarousel from '../components/sections/TestimonialsCarousel'
 import { GALLERY_ITEMS, GALLERY_CATEGORIES } from '../data/gallery'
 
 function GalleryItem({ item, index, onClick }) {
@@ -135,7 +136,7 @@ export default function Gallery() {
 
           <div style={{ paddingTop: '1.5rem' }}>
             <p className="mt-8 text-xs text-center italic" style={{ color: '#A3A3A3' }}>
-              * Ảnh minh họa – sẽ được thay thế bằng hình ảnh thi công thực tế của SaiGon AutoArt.
+              * Hình ảnh thi công thực tế của SaiGon AutoArt.
             </p>
           </div>
         </div>
@@ -151,6 +152,9 @@ export default function Gallery() {
           onNext={() => setLightboxIndex((i) => (i + 1) % filtered.length)}
         />
       )}
+
+      {/* Testimonials */}
+      <TestimonialsCarousel />
     </>
   )
 }
