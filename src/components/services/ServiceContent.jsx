@@ -107,29 +107,7 @@ export default function ServiceContent({ service }) {
           </motion.div>
         )}
 
-        {/* E. Gallery images */}
-        {service.galleryImages?.length > 0 && (
-          <motion.div {...fadeUp}>
-            <SectionTitle label="Hình Ảnh" title="Thực Tế" titleAccent="Thi Công" className="mb-8" />
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {service.galleryImages.map((img, i) => (
-                <div key={i} className="overflow-hidden aspect-video">
-                  <img
-                    src={img}
-                    alt={`${service.label} thi công ${i + 1} – SaiGon AutoArt`}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                </div>
-              ))}
-            </div>
-            <p className="mt-3 text-xs italic" style={{ color: '#A3A3A3' }}>
-              * Ảnh minh họa – sẽ được thay thế bằng ảnh thi công thực tế của SaiGon AutoArt.
-            </p>
-          </motion.div>
-        )}
-
-        {/* F. CTA */}
+        {/* E. CTA */}
         <motion.div
           {...fadeUp}
           className="p-8 md:p-12 text-center"

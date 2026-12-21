@@ -58,7 +58,7 @@ export default function PriceTable({ prices = [], note, serviceLabel }) {
       <div className="mt-5">
         <Link to="/lien-he" className="btn-primary inline-flex">
           <Phone size={14} />
-          YÊU CẦU BÁO GIÁ
+          LIÊN HỆ BÁO GIÁ
         </Link>
       </div>
     </motion.div>

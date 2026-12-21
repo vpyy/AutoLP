@@ -33,7 +33,7 @@ export default function Footer() {
               <div className="font-display font-black text-2xl tracking-wider leading-none" style={{ color: '#D71920' }}>AUTOART</div>
             </Link>
             <p className="text-sm leading-relaxed mb-5" style={{ color: '#A3A3A3' }}>
-              Chuyên dịch vụ nâng cấp, bảo vệ và hoàn thiện trải nghiệm ô tô tại TP. Hồ Chí Minh.
+              Chuyên dịch vụ nâng cấp, bảo vệ và hoàn thiện trải nghiệm ô tô tại TP. Đà Nẵng.
             </p>
             <p className="font-display text-xs font-semibold tracking-[0.22em] uppercase" style={{ color: '#D71920' }}>
               Elevate Your Drive.
