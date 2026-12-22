@@ -12,6 +12,7 @@ import { motion } from 'framer-motion'
 import CategoryImageStrip from './CategoryImageStrip'
 import DataTable from './DataTable'
 import ServiceCTA from './ServiceCTA'
+import ServiceVideos from '../ServiceVideos'
 import DemoBadge from './DemoBadge'
 import SectionTitle from '../../common/SectionTitle'
 import {
@@ -231,7 +232,10 @@ export default function CareService({ service }) {
           />
         </motion.section>
 
-        {/* 4. CTA */}
+        {/* 4. Video thực tế */}
+        <ServiceVideos />
+
+        {/* 5. CTA */}
         <ServiceCTA serviceLabel={service.label} />
       </div>
     </div>

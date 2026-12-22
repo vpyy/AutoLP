@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import CategoryImageStrip from './CategoryImageStrip'
 import DataTable from './DataTable'
 import ServiceCTA from './ServiceCTA'
+import ServiceVideos from '../ServiceVideos'
 import SectionTitle from '../../common/SectionTitle'
 import {
   AUDIO_BANNER,
@@ -154,7 +155,10 @@ export default function AudioService({ service }) {
           />
         </motion.section>
 
-        {/* D. CTA */}
+        {/* D. Video thực tế */}
+        <ServiceVideos />
+
+        {/* E. CTA */}
         <ServiceCTA serviceLabel={service.label} />
       </div>
     </div>
