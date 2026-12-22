@@ -14,7 +14,7 @@ function ProjectCard({ project, index }) {
       transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: (index % 2) * 0.12 }}
       className="group overflow-hidden transition-colors duration-500"
       style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
-      onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(215,25,32,0.4)'}
+      onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(212,175,55,0.4)'}
       onMouseLeave={(e) => e.currentTarget.style.borderColor = '#2A2A2A'}
     >
       <div className="relative overflow-hidden aspect-video">
@@ -26,7 +26,7 @@ function ProjectCard({ project, index }) {
         />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2), transparent)' }} />
         <div className="absolute bottom-4 left-4">
-          <span className="text-white font-display font-semibold text-xs tracking-widest uppercase px-3 py-1" style={{ background: '#D71920' }}>
+          <span className="text-[#101010] font-display font-semibold text-xs tracking-widest uppercase px-3 py-1" style={{ background: '#D4AF37' }}>
             {project.service}
           </span>
         </div>

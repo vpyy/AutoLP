@@ -9,7 +9,7 @@ export default function SectionTitle({ label, title, titleAccent, subtitle, cent
       {label && (
         <p
           className="font-display font-semibold tracking-[0.22em] uppercase text-sm mb-3"
-          style={{ color: '#D71920' }}
+          style={{ color: '#D4AF37' }}
         >
           {label}
         </p>
@@ -22,16 +22,16 @@ export default function SectionTitle({ label, title, titleAccent, subtitle, cent
         {titleAccent && (
           <>
             {' '}
-            <span style={{ color: '#D71920' }}>{titleAccent}</span>
+            <span style={{ color: '#D4AF37' }}>{titleAccent}</span>
           </>
         )}
       </h2>
       <span
         className={`block w-12 h-0.5 mt-4 ${center ? 'mx-auto' : ''}`}
-        style={{ backgroundColor: '#D71920' }}
+        style={{ backgroundColor: '#D4AF37' }}
       />
       {subtitle && (
-        <p className="mt-5 text-brand-muted leading-relaxed max-w-2xl" style={{ color: '#A3A3A3' }}>
+        <p className="mt-5 text-brand-muted leading-relaxed max-w-2xl" style={{ color: '#E8E8E8' }}>
           {subtitle}
         </p>
       )}

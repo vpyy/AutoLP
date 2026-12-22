@@ -34,7 +34,7 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
         .tab-fill {
   position: absolute;
   inset: 0;
-  background: #D71920; 
+  background: #D4AF37; 
   transform: scaleX(0);
   transform-origin: left center;
   pointer-events: none;
@@ -72,9 +72,9 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
               tabIndex={isActive ? 0 : -1}
               onClick={() => onChange(tab.slug)}
               onKeyDown={(e) => handleKeyDown(e, i)}
-              className="relative shrink-0 overflow-hidden px-5 py-4 font-display font-semibold text-xs tracking-widest uppercase transition-colors duration-300 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[#D71920]"
+              className="relative shrink-0 overflow-hidden px-5 py-4 font-display font-semibold text-xs tracking-widest uppercase transition-colors duration-300 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
               style={{
-                color: isActive ? '#fff' : '#A3A3A3',
+                color: isActive ? '#101010' : '#E8E8E8',
                 borderBottom: '2px solid transparent',
                 background: 'transparent',
               }}

@@ -124,7 +124,7 @@ function Hero() {
               className="font-display font-black text-white leading-[0.93] mb-1"
               style={{ fontSize: 'clamp(3rem, 7.5vw, 7rem)' }}
             >
-              SAIGON <span style={{ color: '#D71920' }}>AUTOART</span>
+              SAIGON <span style={{ color: '#D4AF37' }}>AUTOART</span>
             </motion.h1>
             <motion.p
               variants={line}
@@ -132,7 +132,7 @@ function Hero() {
             >
               Nội /ngoại thất ô tô, độ loa, độ đèn, lên đồ chơi xe hơi chính hãng.
             </motion.p>
-            <motion.p variants={line} className="text-[#A3A3A3] text-base md:text-lg max-w-lg leading-relaxed mb-10">
+            <motion.p variants={line} className="text-[#E8E8E8] text-base md:text-lg max-w-lg leading-relaxed mb-10">
               Chuyên nâng cấp, bảo vệ và hoàn thiện trải nghiệm ô tô tại Đà Nẵng.
               Từ phim cách nhiệt, PPF đến âm thanh và nội thất cao cấp.
             </motion.p>
@@ -198,7 +198,7 @@ function About() {
                 loading="lazy"
               />
             </div>
-            <div className="absolute top-6 -left-3 w-1 h-20" style={{ background: '#D71920' }} />
+            <div className="absolute top-6 -left-3 w-1 h-20" style={{ background: '#D4AF37' }} />
           </motion.div>
 
           {/* Text */}
@@ -211,20 +211,20 @@ function About() {
           >
             <SectionTitle label="Giới Thiệu" title="SaiGon AutoArt –" titleAccent="Nơi Xe Trở Thành Tác Phẩm" className="mb-7" />
 
-            <p className="leading-[1.85] mb-5" style={{ color: '#A3A3A3' }}>
+            <p className="leading-[1.85] mb-5" style={{ color: '#E8E8E8' }}>
               SaiGon AutoArt ra đời từ niềm đam mê thực sự với ô tô và khát vọng mang đến không gian
               dịch vụ nâng cấp xe <span className="text-white font-medium">chuyên nghiệp, minh bạch và đáng tin cậy</span> tại TP.HCM.
               Chúng tôi tin rằng mỗi chiếc xe đều xứng đáng được chăm sóc đúng cách – không phải theo kiểu
               làm cho xong, mà là làm để chủ xe thực sự hài lòng và yên tâm khi lăn bánh.
             </p>
 
-            <p className="leading-[1.85] mb-5" style={{ color: '#A3A3A3' }}>
+            <p className="leading-[1.85] mb-5" style={{ color: '#E8E8E8' }}>
               Chúng tôi không chạy theo số lượng. Mỗi xe vào xưởng đều được <span className="text-white font-medium">kiểm tra kỹ, tư vấn thẳng thắn</span> và
               thi công đúng những gì đã cam kết. Vật liệu luôn chính hãng, có chứng từ rõ ràng –
               không dùng hàng thay thế mà không thông báo, không phát sinh chi phí giữa chừng.
             </p>
 
-            <p className="leading-[1.85] mb-10" style={{ color: '#A3A3A3' }}>
+            <p className="leading-[1.85] mb-10" style={{ color: '#E8E8E8' }}>
               Từ dán phim cách nhiệt, PPF bảo vệ sơn, wrap đổi màu đến nâng cấp âm thanh, nội thất và khung gầm –
               <span className="text-white font-medium"> SaiGon AutoArt phục vụ mọi nhu cầu nâng cấp xe</span> với cùng một tiêu chuẩn:
               tỉ mỉ, trung thực và bảo hành đầy đủ.
@@ -295,21 +295,21 @@ function WhyUs() {
                 transition={{ duration: 0.6, delay: i * 0.08 }}
                 className="p-7 group transition-colors duration-300"
                 style={{ background: '#101010', border: '1px solid #2A2A2A' }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(215,25,32,0.35)'}
+                onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(212,175,55,0.35)'}
                 onMouseLeave={e => e.currentTarget.style.borderColor = '#2A2A2A'}
               >
                 {/* Icon */}
                 <div
                   className="w-12 h-12 flex items-center justify-center mb-5 transition-colors duration-300"
-                  style={{ background: 'rgba(215,25,32,0.08)', border: '1px solid rgba(215,25,32,0.2)' }}
+                  style={{ background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.2)' }}
                 >
-                  <Icon size={22} style={{ color: '#D71920' }} />
+                  <Icon size={22} style={{ color: '#D4AF37' }} />
                 </div>
 
-                <h3 className="font-display font-bold text-white text-lg mb-3 leading-snug group-hover:text-[#D71920] transition-colors duration-300">
+                <h3 className="font-display font-bold text-white text-lg mb-3 leading-snug group-hover:text-[#D4AF37] transition-colors duration-300">
                   {item.title}
                 </h3>
-                <p className="text-sm leading-[1.8]" style={{ color: '#A3A3A3' }}>
+                <p className="text-sm leading-[1.8]" style={{ color: '#E8E8E8' }}>
                   {item.body}
                 </p>
               </motion.div>
@@ -324,13 +324,13 @@ function WhyUs() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mt-12 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6"
-          style={{ background: 'rgba(215,25,32,0.06)', border: '1px solid rgba(215,25,32,0.2)' }}
+          style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.2)' }}
         >
           <div>
             <p className="font-display font-bold text-white text-xl md:text-2xl mb-1">
               Vẫn còn băn khoăn?
             </p>
-            <p className="text-sm" style={{ color: '#A3A3A3' }}>
+            <p className="text-sm" style={{ color: '#E8E8E8' }}>
               Đội ngũ SaiGon AutoArt sẵn sàng giải đáp mọi thắc mắc – không mất phí tư vấn, không ràng buộc.
             </p>
           </div>
@@ -382,17 +382,17 @@ function Process() {
                   className="w-20 h-20 flex items-center justify-center font-display font-black text-2xl"
                   style={{ border: '2px solid #2A2A2A', background: '#1C1C1C' }}
                 >
-                  <span style={{ color: '#D71920' }}>{step.num}</span>
+                  <span style={{ color: '#D4AF37' }}>{step.num}</span>
                 </div>
                 <div
                   className="absolute -top-2 -right-2 w-5 h-5 flex items-center justify-center font-display font-black text-[9px]"
-                  style={{ background: '#D71920', color: '#fff' }}
+                  style={{ background: '#D4AF37', color: '#101010' }}
                 >
                   {Number(step.num)}
                 </div>
               </div>
               <h3 className="font-display font-bold text-white text-base mb-2 leading-snug">{step.title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: '#A3A3A3' }}>{step.desc}</p>
+              <p className="text-sm leading-relaxed" style={{ color: '#E8E8E8' }}>{step.desc}</p>
             </motion.div>
           ))}
         </div>
@@ -445,14 +445,14 @@ function LocationMap() {
                 <li key={label} className="flex items-start gap-4">
                   <div
                     className="w-10 h-10 shrink-0 flex items-center justify-center"
-                    style={{ background: 'rgba(215,25,32,0.1)', border: '1px solid rgba(215,25,32,0.2)' }}
+                    style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.2)' }}
                   >
-                    <Icon size={18} style={{ color: '#D71920' }} />
+                    <Icon size={18} style={{ color: '#D4AF37' }} />
                   </div>
                   <div>
-                    <p className="font-display text-xs font-semibold tracking-[0.18em] uppercase mb-1" style={{ color: '#A3A3A3' }}>{label}</p>
+                    <p className="font-display text-xs font-semibold tracking-[0.18em] uppercase mb-1" style={{ color: '#E8E8E8' }}>{label}</p>
                     <p className="text-white">{value}</p>
-                    <p className="text-sm" style={{ color: '#A3A3A3' }}>{sub}</p>
+                    <p className="text-sm" style={{ color: '#E8E8E8' }}>{sub}</p>
                   </div>
                 </li>
               ))}

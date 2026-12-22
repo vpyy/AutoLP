@@ -65,7 +65,7 @@ export default function Testimonials() {
               </blockquote>
 
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 overflow-hidden rounded-full" style={{ border: '2px solid #D71920' }}>
+                <div className="w-12 h-12 overflow-hidden rounded-full" style={{ border: '2px solid #D4AF37' }}>
                   <img src={t.avatar} alt={t.name} className="w-full h-full object-cover" loading="lazy" />
                 </div>
                 <div>
@@ -85,7 +85,7 @@ export default function Testimonials() {
                   className="transition-all duration-300 h-1"
                   style={{
                     width: i === current ? '2rem' : '1rem',
-                    background: i === current ? '#D71920' : '#2A2A2A',
+                    background: i === current ? '#D4AF37' : '#2A2A2A',
                   }}
                   aria-label={`Đánh giá ${i + 1}`}
                 />

@@ -36,8 +36,8 @@ function GalleryItem({ item, index, onClick }) {
 
       {/* Hover overlay */}
       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <div className="p-3" style={{ background: '#D71920' }}>
-          <ZoomIn size={20} className="text-white" />
+        <div className="p-3" style={{ background: '#D4AF37' }}>
+          <ZoomIn size={20} className="text-[#101010]" />
         </div>
       </div>
 
@@ -99,9 +99,9 @@ export default function Gallery() {
                   aria-pressed={isActive}
                   className="font-display font-semibold text-sm tracking-widest uppercase px-6 py-3 transition-all duration-300"
                   style={{
-                    background: isActive ? '#D71920' : 'transparent',
-                    border: `1px solid ${isActive ? '#D71920' : '#2A2A2A'}`,
-                    color: isActive ? '#fff' : '#A3A3A3',
+                    background: isActive ? '#D4AF37' : 'transparent',
+                    border: `1px solid ${isActive ? '#D4AF37' : '#2A2A2A'}`,
+                    color: isActive ? '#101010' : '#E8E8E8',
                   }}
                 >
                   {cat.label}
@@ -129,14 +129,14 @@ export default function Gallery() {
           </motion.div>
 
           {filtered.length === 0 && (
-            <div className="py-20 text-center" style={{ color: '#A3A3A3' }}>
+            <div className="py-20 text-center" style={{ color: '#E8E8E8' }}>
               <p className="font-display font-semibold text-lg">Chưa có hình ảnh cho hạng mục này.</p>
               <p className="text-sm mt-2">Vui lòng quay lại sau.</p>
             </div>
           )}
 
           <div style={{ paddingTop: '1.5rem' }}>
-            <p className="mt-8 text-xs text-center italic" style={{ color: '#A3A3A3' }}>
+            <p className="mt-8 text-xs text-center italic" style={{ color: '#E8E8E8' }}>
               * Hình ảnh thi công thực tế của SaiGon AutoArt.
             </p>
           </div>

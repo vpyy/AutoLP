@@ -34,7 +34,7 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
         .brand-fill {
           position: absolute;
           inset: 0;
-          background: #D71920;
+          background: #D4AF37;
           transform: scaleX(0);
           transform-origin: left center;
           pointer-events: none;
@@ -59,7 +59,7 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
         }
 
         .brand-btn:focus-visible {
-          outline: 2px solid #D71920;
+          outline: 2px solid #D4AF37;
           outline-offset: 2px;
         }
       `}</style>
@@ -78,20 +78,20 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
           }}
           className="brand-btn relative px-3 md:px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none"
           style={{
-            color: activeId === null ? '#fff' : '#A3A3A3',
+            color: activeId === null ? '#101010' : '#E8E8E8',
             border: '1px solid #2A2A2A',
-            background: activeId === null ? '#D71920' : 'transparent',
+            background: activeId === null ? '#D4AF37' : 'transparent',
           }}
           onMouseEnter={(e) => {
             if (activeId !== null) {
-              e.currentTarget.style.borderColor = '#D71920'
+              e.currentTarget.style.borderColor = '#D4AF37'
               e.currentTarget.style.color = '#FFFFFF'
             }
           }}
           onMouseLeave={(e) => {
             if (activeId !== null) {
               e.currentTarget.style.borderColor = '#2A2A2A'
-              e.currentTarget.style.color = '#A3A3A3'
+              e.currentTarget.style.color = '#E8E8E8'
             }
           }}
           aria-pressed={activeId === null}
@@ -112,20 +112,20 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
               }}
               className="brand-btn relative px-3 md:px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none"
               style={{
-                color: isActive ? '#fff' : '#A3A3A3',
+                color: isActive ? '#101010' : '#E8E8E8',
                 border: '1px solid #2A2A2A',
                 background: 'transparent',
               }}
               onMouseEnter={(e) => {
                 if (!isActive) {
-                  e.currentTarget.style.borderColor = '#D71920'
+                  e.currentTarget.style.borderColor = '#D4AF37'
                   e.currentTarget.style.color = '#FFFFFF'
                 }
               }}
               onMouseLeave={(e) => {
                 if (!isActive) {
                   e.currentTarget.style.borderColor = '#2A2A2A'
-                  e.currentTarget.style.color = '#A3A3A3'
+                  e.currentTarget.style.color = '#E8E8E8'
                 }
               }}
               aria-pressed={isActive}
@@ -150,7 +150,7 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
             disabled={currentPage === 1}
             className="p-1.5 transition-colors"
             style={{
-              color: currentPage === 1 ? '#555' : '#A3A3A3',
+              color: currentPage === 1 ? '#555' : '#E8E8E8',
               border: '1px solid #2A2A2A',
               background: '#1C1C1C',
               cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
@@ -163,7 +163,7 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
           {/* Page info */}
           <span
             className="text-xs font-semibold uppercase tracking-wider px-2 py-1"
-            style={{ color: '#A3A3A3' }}
+            style={{ color: '#E8E8E8' }}
           >
             {currentPage} / {totalPages}
           </span>
@@ -173,7 +173,7 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
             disabled={currentPage === totalPages}
             className="p-1.5 transition-colors"
             style={{
-              color: currentPage === totalPages ? '#555' : '#A3A3A3',
+              color: currentPage === totalPages ? '#555' : '#E8E8E8',
               border: '1px solid #2A2A2A',
               background: '#1C1C1C',
               cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',

@@ -55,10 +55,10 @@ export default function Navbar() {
           <div className="flex items-center h-16 md:h-20">
             {/* Logo - Left */}
             <Link to="/" className="flex flex-col leading-none group shrink-0">
-              <span className="font-display font-black text-xl md:text-2xl tracking-wider text-white group-hover:text-[#D71920] transition-colors duration-300">
+              <span className="font-display font-black text-xl md:text-2xl tracking-wider text-white group-hover:text-[#D4AF37] transition-colors duration-300">
                 SAIGON
               </span>
-              <span className="font-display font-black text-xl md:text-2xl tracking-wider" style={{ color: '#D71920' }}>
+              <span className="font-display font-black text-xl md:text-2xl tracking-wider" style={{ color: '#D4AF37' }}>
                 AUTOART
               </span>
             </Link>
@@ -72,7 +72,7 @@ export default function Navbar() {
                   end={link.to === '/'}
                   className={({ isActive }) =>
                     `font-display font-semibold text-sm tracking-widest uppercase relative group transition-colors duration-300 ${
-                      isActive ? 'text-white' : 'text-[#A3A3A3] hover:text-white'
+                      isActive ? 'text-white' : 'text-[#E8E8E8] hover:text-white'
                     }`
                   }
                 >
@@ -83,7 +83,7 @@ export default function Navbar() {
                         className="absolute -bottom-1 left-0 h-px transition-all duration-300"
                         style={{
                           width: isActive ? '100%' : '0%',
-                          background: '#D71920',
+                          background: '#D4AF37',
                         }}
                       />
                       {!isActive && (
@@ -101,7 +101,7 @@ export default function Navbar() {
               <div className="hidden lg:flex flex-col gap-2 text-right whitespace-nowrap">
                 <a
                   href={`tel:${CONTACT_INFO.hotline}`}
-                  className="flex items-center justify-end gap-1.5 font-display font-semibold text-xs tracking-wide text-white hover:text-[#D71920] transition-colors"
+                  className="flex items-center justify-end gap-1.5 font-display font-semibold text-xs tracking-wide text-white hover:text-[#D4AF37] transition-colors"
                 >
                   <Phone size={14} className="shrink-0" />
                   {CONTACT_INFO.hotline}
@@ -110,7 +110,7 @@ export default function Navbar() {
                   href={`https://maps.google.com/?q=${encodeURIComponent(CONTACT_INFO.address)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start justify-end gap-1.5 font-display text-xs tracking-wide text-white hover:text-[#D71920] transition-colors whitespace-nowrap"
+                  className="flex items-start justify-end gap-1.5 font-display text-xs tracking-wide text-white hover:text-[#D4AF37] transition-colors whitespace-nowrap"
                 >
                   <MapPin size={14} className="shrink-0 mt-0.5" />
                   <span className="text-right leading-tight truncate">{CONTACT_INFO.address}</span>
@@ -119,7 +119,7 @@ export default function Navbar() {
 
               {/* Hamburger */}
               <button
-                className="lg:hidden p-2 text-white hover:text-[#D71920] transition-colors"
+                className="lg:hidden p-2 text-white hover:text-[#D4AF37] transition-colors"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Mở menu điều hướng"
                 aria-expanded={mobileOpen}
@@ -157,11 +157,11 @@ export default function Navbar() {
               <div className="flex items-center justify-between p-6" style={{ borderBottom: '1px solid #2A2A2A' }}>
                 <div className="flex flex-col leading-none">
                   <span className="font-display font-black text-lg tracking-wider text-white">SAIGON</span>
-                  <span className="font-display font-black text-lg tracking-wider" style={{ color: '#D71920' }}>AUTOART</span>
+                  <span className="font-display font-black text-lg tracking-wider" style={{ color: '#D4AF37' }}>AUTOART</span>
                 </div>
                 <button
                   onClick={() => setMobileOpen(false)}
-                  className="p-2 text-[#A3A3A3] hover:text-white transition-colors"
+                  className="p-2 text-[#E8E8E8] hover:text-white transition-colors"
                   aria-label="Đóng menu"
                 >
                   <X size={20} />
@@ -181,7 +181,7 @@ export default function Navbar() {
                       end={link.to === '/'}
                       className={({ isActive }) =>
                         `block font-display font-semibold text-base tracking-widest uppercase py-3 transition-colors duration-200 ${
-                          isActive ? 'text-[#D71920]' : 'text-[#A3A3A3] hover:text-white'
+                          isActive ? 'text-[#D4AF37]' : 'text-[#E8E8E8] hover:text-white'
                         }`
                       }
                       style={{ borderBottom: '1px solid rgba(42,42,42,0.6)' }}

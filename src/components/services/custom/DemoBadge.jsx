@@ -13,7 +13,7 @@ export default function DemoBadge({ variant = 'image', className = '' }) {
       className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-sm select-none ${className}`}
       style={{
         background: 'rgba(28,28,28,0.85)',
-        color: '#A3A3A3',
+        color: '#E8E8E8',
         border: '1px solid #2A2A2A',
       }}
       aria-label={text}

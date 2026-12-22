@@ -30,12 +30,12 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Link to="/" className="block mb-5">
               <div className="font-display font-black text-2xl tracking-wider text-white leading-none">SAIGON</div>
-              <div className="font-display font-black text-2xl tracking-wider leading-none" style={{ color: '#D71920' }}>AUTOART</div>
+              <div className="font-display font-black text-2xl tracking-wider leading-none" style={{ color: '#D4AF37' }}>AUTOART</div>
             </Link>
-            <p className="text-sm leading-relaxed mb-5" style={{ color: '#A3A3A3' }}>
+            <p className="text-sm leading-relaxed mb-5" style={{ color: '#E8E8E8' }}>
               Chuyên dịch vụ nâng cấp, bảo vệ và hoàn thiện trải nghiệm ô tô tại TP. Đà Nẵng.
             </p>
-            <p className="font-display text-xs font-semibold tracking-[0.22em] uppercase" style={{ color: '#D71920' }}>
+            <p className="font-display text-xs font-semibold tracking-[0.22em] uppercase" style={{ color: '#D4AF37' }}>
               Elevate Your Drive.
             </p>
           </div>
@@ -51,7 +51,7 @@ export default function Footer() {
                   <Link
                     to={link.to}
                     className="text-sm transition-colors duration-200 hover:text-white"
-                    style={{ color: '#A3A3A3' }}
+                    style={{ color: '#E8E8E8' }}
                   >
                     {link.label}
                   </Link>
@@ -71,7 +71,7 @@ export default function Footer() {
                   <Link
                     to={`/dich-vu${s.hash}`}
                     className="text-sm transition-colors duration-200 hover:text-white"
-                    style={{ color: '#A3A3A3' }}
+                    style={{ color: '#E8E8E8' }}
                   >
                     {s.label}
                   </Link>
@@ -86,23 +86,23 @@ export default function Footer() {
               Liên Hệ
             </p>
             <ul className="space-y-3.5">
-              <li className="flex items-start gap-3 text-sm" style={{ color: '#A3A3A3' }}>
-                <MapPin size={15} className="mt-0.5 shrink-0" style={{ color: '#D71920' }} />
+              <li className="flex items-start gap-3 text-sm" style={{ color: '#E8E8E8' }}>
+                <MapPin size={15} className="mt-0.5 shrink-0" style={{ color: '#D4AF37' }} />
                 <span>{CONTACT_INFO.address}<br />{CONTACT_INFO.city}</span>
               </li>
-              <li className="flex items-center gap-3 text-sm" style={{ color: '#A3A3A3' }}>
-                <Phone size={15} className="shrink-0" style={{ color: '#D71920' }} />
+              <li className="flex items-center gap-3 text-sm" style={{ color: '#E8E8E8' }}>
+                <Phone size={15} className="shrink-0" style={{ color: '#D4AF37' }} />
                 <span>{CONTACT_INFO.hotline}</span>
               </li>
-              <li className="flex items-center gap-3 text-sm" style={{ color: '#A3A3A3' }}>
-                <Clock size={15} className="shrink-0" style={{ color: '#D71920' }} />
+              <li className="flex items-center gap-3 text-sm" style={{ color: '#E8E8E8' }}>
+                <Clock size={15} className="shrink-0" style={{ color: '#D4AF37' }} />
                 <span>{CONTACT_INFO.hours}</span>
               </li>
               <li className="flex gap-3 mt-2">
                 <a
                   href={CONTACT_INFO.facebookLink}
                   className="p-2 transition-colors hover:text-white"
-                  style={{ color: '#A3A3A3', border: '1px solid #2A2A2A' }}
+                  style={{ color: '#E8E8E8', border: '1px solid #2A2A2A' }}
                   aria-label="Facebook SaiGon AutoArt"
                   target="_blank" rel="noopener noreferrer"
                 >
@@ -111,7 +111,7 @@ export default function Footer() {
                 <a
                   href={CONTACT_INFO.zaloLink}
                   className="p-2 transition-colors hover:text-white"
-                  style={{ color: '#A3A3A3', border: '1px solid #2A2A2A' }}
+                  style={{ color: '#E8E8E8', border: '1px solid #2A2A2A' }}
                   aria-label="Zalo SaiGon AutoArt"
                   target="_blank" rel="noopener noreferrer"
                 >
@@ -121,7 +121,7 @@ export default function Footer() {
                   <a
                     href={`mailto:${CONTACT_INFO.email}`}
                     className="p-2 transition-colors hover:text-white"
-                    style={{ color: '#A3A3A3', border: '1px solid #2A2A2A' }}
+                    style={{ color: '#E8E8E8', border: '1px solid #2A2A2A' }}
                     aria-label="Email SaiGon AutoArt"
                   >
                     <Mail size={16} />
@@ -134,13 +134,13 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderTop: '1px solid #2A2A2A' }}>
-          <p className="text-xs" style={{ color: '#A3A3A3' }}>
+          <p className="text-xs" style={{ color: '#E8E8E8' }}>
             © {new Date().getFullYear()} SaiGon AutoArt. All rights reserved.
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center gap-1.5 text-xs font-display font-semibold tracking-widest uppercase transition-colors duration-200 hover:text-white"
-            style={{ color: '#A3A3A3' }}
+            style={{ color: '#E8E8E8' }}
           >
             <ArrowUp size={13} />
             Lên đầu trang

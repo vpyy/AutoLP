@@ -92,7 +92,7 @@ export default function ProductCard({ product, index = 0 }) {
         {product.highlight && (
           <span
             className="absolute top-3 left-3 text-xs font-display font-semibold tracking-wider uppercase px-2.5 py-1 z-10"
-            style={{ background: '#D71920', color: '#fff' }}
+            style={{ background: '#D4AF37', color: '#101010' }}
           >
             {product.highlight}
           </span>
@@ -107,8 +107,8 @@ export default function ProductCard({ product, index = 0 }) {
                 onClick={() => handleImageChange(idx)}
                 className="text-xs font-display font-semibold tracking-wider uppercase px-2.5 py-1.5 transition-all duration-300"
                 style={{
-                  background: idx === imageIndex ? '#D71920' : 'rgba(0,0,0,0.6)',
-                  color: '#fff',
+                  background: idx === imageIndex ? '#D4AF37' : 'rgba(0,0,0,0.6)',
+                  color: idx === imageIndex ? '#101010' : '#fff',
                   border: idx === imageIndex
                     ? 'none'
                     : '1px solid rgba(255,255,255,0.3)',
@@ -125,16 +125,16 @@ export default function ProductCard({ product, index = 0 }) {
       <div className="p-5">
         <p
           className="text-xs font-display font-semibold tracking-[0.18em] uppercase mb-1"
-          style={{ color: '#D71920' }}
+          style={{ color: '#D4AF37' }}
         >
           {product.brand}
         </p>
 
-        <h3 className="font-display font-bold text-white text-lg mb-2 leading-snug group-hover:text-[#D71920] transition-colors duration-300">
+        <h3 className="font-display font-bold text-white text-lg mb-2 leading-snug group-hover:text-[#D4AF37] transition-colors duration-300">
           {product.name}
         </h3>
 
-        <p className="text-sm leading-relaxed" style={{ color: '#A3A3A3' }}>
+        <p className="text-sm leading-relaxed" style={{ color: '#E8E8E8' }}>
           {product.description}
         </p>
       </div>

@@ -59,7 +59,7 @@ export default function ExteriorChassisService({ service }) {
           <div className="py-12">
             <p
               className="font-display font-semibold text-sm tracking-[0.22em] uppercase mb-2"
-              style={{ color: '#D71920' }}
+              style={{ color: '#D4AF37' }}
             >
               {service.labelEn}
             </p>
@@ -88,11 +88,11 @@ export default function ExteriorChassisService({ service }) {
               title={service.label}
               className="mb-6"
             />
-            <p className="leading-relaxed whitespace-pre-line" style={{ color: '#A3A3A3', lineHeight: 1.8 }}>
+            <p className="leading-relaxed whitespace-pre-line" style={{ color: '#E8E8E8', lineHeight: 1.8 }}>
               {service.intro}
             </p>
             {service.target && (
-              <p className="mt-4 text-sm italic" style={{ color: '#A3A3A3' }}>
+              <p className="mt-4 text-sm italic" style={{ color: '#E8E8E8' }}>
                 <span className="font-semibold text-white">Phù hợp cho: </span>{service.target}
               </p>
             )}
@@ -107,8 +107,8 @@ export default function ExteriorChassisService({ service }) {
               </p>
               <ul className="space-y-3">
                 {service.benefits.map((b, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#A3A3A3' }}>
-                    <span className="shrink-0 mt-0.5" style={{ color: '#D71920', fontWeight: 'bold' }}>✓</span>
+                  <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#E8E8E8' }}>
+                    <span className="shrink-0 mt-0.5" style={{ color: '#D4AF37', fontWeight: 'bold' }}>✓</span>
                     {b}
                   </li>
                 ))}
@@ -156,9 +156,9 @@ export default function ExteriorChassisService({ service }) {
                 key={c.id}
                 className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1"
                 style={{
-                  background: 'rgba(215,25,32,0.12)',
-                  color: '#D71920',
-                  border: '1px solid rgba(215,25,32,0.35)',
+                  background: 'rgba(212,175,55,0.12)',
+                  color: '#D4AF37',
+                  border: '1px solid rgba(212,175,55,0.35)',
                 }}
               >
                 ★ {c.name} – Được quan tâm nhiều
@@ -185,7 +185,7 @@ export default function ExteriorChassisService({ service }) {
             className="font-display font-bold text-white text-xl md:text-2xl mb-4 uppercase tracking-widest"
           >
             Hãng & Sản Phẩm{' '}
-            <span style={{ color: '#D71920' }}>
+            <span style={{ color: '#D4AF37' }}>
               {activeCatInfo ? `– ${activeCatInfo.name}` : 'Tham Khảo'}
             </span>
           </h2>

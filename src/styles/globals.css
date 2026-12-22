@@ -35,7 +35,7 @@
 
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: #101010; }
-  ::-webkit-scrollbar-thumb { background: #D71920; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 2px; }
 }
 
 @layer components {
@@ -50,13 +50,13 @@
   /* Eyebrow / label */
   .section-label {
     @apply font-display font-semibold tracking-[0.22em] uppercase text-sm;
-    color: #D71920;
+    color: #D4AF37;
   }
 
   /* Accent underline bar */
   .accent-line {
     @apply block w-12 h-0.5 mt-4;
-    background-color: #D71920;
+    background-color: #D4AF37;
   }
 
   /* Primary CTA button */
@@ -64,10 +64,10 @@
     @apply inline-flex items-center gap-2 font-display font-semibold
            tracking-wider uppercase text-sm px-7 py-3.5
            transition-all duration-300 active:scale-[0.98];
-    background-color: #D71920;
-    color: #ffffff;
+    background-color: #D4AF37;
+    color: #101010;
   }
-  .btn-primary:hover { background-color: #B01018; }
+  .btn-primary:hover { background-color: #B8912C; }
   .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 
   /* Ghost button */

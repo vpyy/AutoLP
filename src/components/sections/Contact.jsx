@@ -57,7 +57,7 @@ export default function Contact() {
                   >
                     <div
                       className="w-10 h-10 flex items-center justify-center shrink-0"
-                      style={{ background: 'rgba(215,25,32,0.1)', border: '1px solid rgba(215,25,32,0.2)' }}
+                      style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.2)' }}
                     >
                       <Icon size={18} className="text-brand-accent" />
                     </div>
@@ -113,18 +113,18 @@ export default function Contact() {
 
             {/* Right */}
             <motion.div variants={fadeUp} custom={2} className="flex flex-col justify-center gap-8">
-              <div className="p-8 md:p-12" style={{ background: '#D71920' }}>
-                <p className="font-display font-black text-white leading-tight mb-4" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)' }}>
+              <div className="p-8 md:p-12" style={{ background: '#D4AF37' }}>
+                <p className="font-display font-black text-[#101010] leading-tight mb-4" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)' }}>
                   Liên hệ ngay để được tư vấn miễn phí
                 </p>
-                <p className="text-white/80 leading-relaxed mb-8">
+                <p className="text-[#101010]/80 leading-relaxed mb-8">
                   Đội ngũ SaiGon AutoArt sẵn sàng lắng nghe và đề xuất giải pháp
                   phù hợp nhất với xe và ngân sách của bạn.
                 </p>
                 <a
                   href="tel:+84000000000"
                   className="inline-flex items-center gap-3 bg-white font-display font-bold tracking-widest uppercase text-sm px-7 py-4 hover:bg-white/90 transition-colors duration-300"
-                  style={{ color: '#D71920' }}
+                  style={{ color: '#D4AF37' }}
                 >
                   <Phone size={16} />
                   GỌI NGAY
@@ -144,7 +144,7 @@ export default function Contact() {
                     'Tiến độ đúng hẹn, thông báo tiến trình',
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-2.5">
-                      <span className="w-1 h-1 rounded-full shrink-0" style={{ background: '#D71920' }} />
+                      <span className="w-1 h-1 rounded-full shrink-0" style={{ background: '#D4AF37' }} />
                       {item}
                     </li>
                   ))}

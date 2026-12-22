@@ -22,7 +22,7 @@ function ServiceCard({ service, index }) {
       animate={inView ? 'visible' : 'hidden'}
       className="group relative overflow-hidden transition-colors duration-500"
       style={{ background: '#101010', border: '1px solid #2A2A2A' }}
-      onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(215,25,32,0.4)'}
+      onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(212,175,55,0.4)'}
       onMouseLeave={(e) => e.currentTarget.style.borderColor = '#2A2A2A'}
     >
       <div className="relative overflow-hidden aspect-[4/3]">
@@ -33,8 +33,8 @@ function ServiceCard({ service, index }) {
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="img-overlay" />
-        <div className="absolute top-4 left-4 px-3 py-1" style={{ background: '#D71920' }}>
-          <span className="font-display font-semibold text-xs tracking-widest uppercase text-white">
+        <div className="absolute top-4 left-4 px-3 py-1" style={{ background: '#D4AF37' }}>
+          <span className="font-display font-semibold text-xs tracking-widest uppercase text-[#101010]">
             {service.subtitle}
           </span>
         </div>
@@ -68,7 +68,7 @@ function ServiceCard({ service, index }) {
         </a>
       </div>
 
-      <div className="absolute bottom-0 left-0 w-0 h-0.5 group-hover:w-full transition-all duration-500" style={{ background: '#D71920' }} />
+      <div className="absolute bottom-0 left-0 w-0 h-0.5 group-hover:w-full transition-all duration-500" style={{ background: '#D4AF37' }} />
     </motion.article>
   )
 }

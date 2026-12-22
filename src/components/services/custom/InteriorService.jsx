@@ -54,7 +54,7 @@ export default function InteriorService({ service }) {
           <div className="py-12">
             <p
               className="font-display font-semibold text-sm tracking-[0.22em] uppercase mb-2"
-              style={{ color: '#D71920' }}
+              style={{ color: '#D4AF37' }}
             >
               {service.labelEn}
             </p>
@@ -83,11 +83,11 @@ export default function InteriorService({ service }) {
               title={service.label}
               className="mb-6"
             />
-            <p className="leading-relaxed whitespace-pre-line" style={{ color: '#A3A3A3', lineHeight: 1.8 }}>
+            <p className="leading-relaxed whitespace-pre-line" style={{ color: '#E8E8E8', lineHeight: 1.8 }}>
               {service.intro}
             </p>
             {service.target && (
-              <p className="mt-4 text-sm italic" style={{ color: '#A3A3A3' }}>
+              <p className="mt-4 text-sm italic" style={{ color: '#E8E8E8' }}>
                 <span className="font-semibold text-white">Phù hợp cho: </span>{service.target}
               </p>
             )}
@@ -102,8 +102,8 @@ export default function InteriorService({ service }) {
               </p>
               <ul className="space-y-3">
                 {service.benefits.map((b, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#A3A3A3' }}>
-                    <span className="shrink-0 mt-0.5" style={{ color: '#D71920', fontWeight: 'bold' }}>✓</span>
+                  <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#E8E8E8' }}>
+                    <span className="shrink-0 mt-0.5" style={{ color: '#D4AF37', fontWeight: 'bold' }}>✓</span>
                     {b}
                   </li>
                 ))}
@@ -118,9 +118,9 @@ export default function InteriorService({ service }) {
             id="interior-cats-heading"
             className="font-display font-bold text-white text-xl md:text-2xl mb-6 uppercase tracking-widest"
           >
-            Hạng Mục <span style={{ color: '#D71920' }}>Nội Thất</span>
+            Hạng Mục <span style={{ color: '#D4AF37' }}>Nội Thất</span>
           </h2>
-          <p className="mb-4 text-sm italic" style={{ color: '#A3A3A3' }}>
+          <p className="mb-4 text-sm italic" style={{ color: '#E8E8E8' }}>
             Tại tab này, trọng tâm là <strong className="text-white">chất liệu</strong> — không phải hãng. Bọc da Nappa khác biệt hoàn toàn với da PU về cảm giác và độ bền; sàn gỗ Limousine cắt CNC khác hẳn thảm generic.
           </p>
           <CategoryImageStrip
@@ -142,7 +142,7 @@ export default function InteriorService({ service }) {
             className="font-display font-bold text-white text-xl md:text-2xl mb-4 uppercase tracking-widest"
           >
             Chất Liệu & Gói{' '}
-            <span style={{ color: '#D71920' }}>
+            <span style={{ color: '#D4AF37' }}>
               {activeCategory
                 ? `– ${INTERIOR_CATEGORIES.find((c) => c.id === activeCategory)?.name ?? ''}`
                 : 'Nội Thất'}
@@ -168,7 +168,7 @@ export default function InteriorService({ service }) {
             </h2>
             <div className="h-px flex-1" style={{ background: '#2A2A2A' }} />
           </div>
-          <p className="mb-4 text-sm leading-relaxed" style={{ color: '#A3A3A3' }}>
+          <p className="mb-4 text-sm leading-relaxed" style={{ color: '#E8E8E8' }}>
             Chọn vị trí để xem thông tin gói cách âm tương ứng bên trên bảng.
           </p>
           <CategoryImageStrip

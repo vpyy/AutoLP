@@ -42,16 +42,16 @@ export default function CategoryImageStrip({
             className="text-xs font-semibold uppercase tracking-wider px-3 py-1.5 transition-colors duration-200"
             style={{
               background: '#1C1C1C',
-              color: '#A3A3A3',
+              color: '#E8E8E8',
               border: '1px solid #2A2A2A',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = '#D71920'
+              e.currentTarget.style.borderColor = '#D4AF37'
               e.currentTarget.style.color = '#FFFFFF'
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.borderColor = '#2A2A2A'
-              e.currentTarget.style.color = '#A3A3A3'
+              e.currentTarget.style.color = '#E8E8E8'
             }}
           >
             ← Tất cả
@@ -84,7 +84,7 @@ export default function CategoryImageStrip({
           }
         }
         .cat-card:focus-visible {
-          outline: 2px solid #D71920;
+          outline: 2px solid #D4AF37;
           outline-offset: 2px;
         }
       `}</style>
@@ -121,7 +121,7 @@ export default function CategoryImageStrip({
                   style={{
                     aspectRatio: '4/5',
                     border: isActive
-                      ? '2px solid #D71920'
+                      ? '2px solid #D4AF37'
                       : '2px solid transparent',
                     transition: 'border-color 200ms',
                   }}
@@ -152,7 +152,7 @@ export default function CategoryImageStrip({
                   <div
                     className="cat-border absolute inset-0 pointer-events-none"
                     style={{
-                      border: '1.5px solid #D71920',
+                      border: '1.5px solid #D4AF37',
                       opacity: isActive ? 1 : 0,
                     }}
                   />
@@ -167,14 +167,14 @@ export default function CategoryImageStrip({
                 <div className="pt-2 pb-1">
                   <p
                     className="font-display font-semibold text-sm leading-tight"
-                    style={{ color: isActive ? '#D71920' : '#FFFFFF' }}
+                    style={{ color: isActive ? '#D4AF37' : '#FFFFFF' }}
                   >
                     {cat.name}
                   </p>
                   {cat.description && (
                     <p
                       className="text-[11px] mt-0.5 leading-snug"
-                      style={{ color: '#A3A3A3' }}
+                      style={{ color: '#E8E8E8' }}
                     >
                       {cat.description}
                     </p>

@@ -72,7 +72,7 @@ export default function AccessoriesService({ service }) {
           <div className="py-12">
             <p
               className="font-display font-semibold text-sm tracking-[0.22em] uppercase mb-2"
-              style={{ color: '#D71920' }}
+              style={{ color: '#D4AF37' }}
             >
               {service.labelEn}
             </p>
@@ -108,11 +108,11 @@ export default function AccessoriesService({ service }) {
                 title={service.label}
                 className="mb-6"
               />
-              <p className="leading-relaxed whitespace-pre-line" style={{ color: '#A3A3A3', lineHeight: 1.8 }}>
+              <p className="leading-relaxed whitespace-pre-line" style={{ color: '#E8E8E8', lineHeight: 1.8 }}>
                 {service.intro}
               </p>
               {service.target && (
-                <p className="mt-4 text-sm italic" style={{ color: '#A3A3A3' }}>
+                <p className="mt-4 text-sm italic" style={{ color: '#E8E8E8' }}>
                   <span className="font-semibold text-white">Phù hợp cho: </span>{service.target}
                 </p>
               )}
@@ -127,8 +127,8 @@ export default function AccessoriesService({ service }) {
                 </p>
                 <ul className="space-y-3">
                   {service.benefits.map((b, i) => (
-                    <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#A3A3A3' }}>
-                      <span className="shrink-0 mt-0.5" style={{ color: '#D71920', fontWeight: 'bold' }}>✓</span>
+                    <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#E8E8E8' }}>
+                      <span className="shrink-0 mt-0.5" style={{ color: '#D4AF37', fontWeight: 'bold' }}>✓</span>
                       {b}
                     </li>
                   ))}
@@ -146,16 +146,16 @@ export default function AccessoriesService({ service }) {
                 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-2 transition-colors duration-200"
                 style={{
                   background: '#1C1C1C',
-                  color: '#A3A3A3',
+                  color: '#E8E8E8',
                   border: '1px solid #2A2A2A',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#D71920'
+                  e.currentTarget.style.borderColor = '#D4AF37'
                   e.currentTarget.style.color = '#fff'
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.borderColor = '#2A2A2A'
-                  e.currentTarget.style.color = '#A3A3A3'
+                  e.currentTarget.style.color = '#E8E8E8'
                 }}
               >
                 <ExternalLink size={12} />
@@ -171,9 +171,9 @@ export default function AccessoriesService({ service }) {
             id="accessories-cats-heading"
             className="font-display font-bold text-white text-xl md:text-2xl mb-6 uppercase tracking-widest"
           >
-            Hạng Mục <span style={{ color: '#D71920' }}>Phụ Kiện & Thiết Bị</span>
+            Hạng Mục <span style={{ color: '#D4AF37' }}>Phụ Kiện & Thiết Bị</span>
           </h2>
-          <p className="mb-4 text-sm" style={{ color: '#A3A3A3' }}>
+          <p className="mb-4 text-sm" style={{ color: '#E8E8E8' }}>
             Nhấn vào{' '}
             <strong className="text-white">Độ đèn</strong> hoặc{' '}
             <strong className="text-white">Nâng cấp âm thanh</strong>{' '}
@@ -198,7 +198,7 @@ export default function AccessoriesService({ service }) {
             className="font-display font-bold text-white text-xl md:text-2xl mb-4 uppercase tracking-widest"
           >
             Hãng & Gói{' '}
-            <span style={{ color: '#D71920' }}>
+            <span style={{ color: '#D4AF37' }}>
               {activeCatInfo ? `– ${activeCatInfo.name}` : 'Tham Khảo'}
             </span>
           </h2>

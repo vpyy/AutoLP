@@ -18,12 +18,12 @@ export default function PriceTable({ prices = [], note, serviceLabel }) {
         {/* Table header */}
         <div
           className="flex justify-between px-6 py-3"
-          style={{ background: '#D71920' }}
+          style={{ background: '#D4AF37' }}
         >
-          <span className="font-display font-semibold text-sm tracking-widest uppercase text-white">
+          <span className="font-display font-semibold text-sm tracking-widest uppercase text-[#101010]">
             Hạng Mục
           </span>
-          <span className="font-display font-semibold text-sm tracking-widest uppercase text-white">
+          <span className="font-display font-semibold text-sm tracking-widest uppercase text-[#101010]">
             Báo Giá
           </span>
         </div>
@@ -41,7 +41,7 @@ export default function PriceTable({ prices = [], note, serviceLabel }) {
             <span className="text-sm text-white/90">{row.item}</span>
             <span
               className="text-sm font-display font-semibold tracking-wide shrink-0 ml-6"
-              style={{ color: row.price === 'Liên hệ' ? '#D71920' : '#fff' }}
+              style={{ color: row.price === 'Liên hệ' ? '#D4AF37' : '#fff' }}
             >
               {row.price}
             </span>
@@ -50,7 +50,7 @@ export default function PriceTable({ prices = [], note, serviceLabel }) {
       </div>
 
       {note && (
-        <p className="mt-3 text-xs italic" style={{ color: '#A3A3A3' }}>
+        <p className="mt-3 text-xs italic" style={{ color: '#E8E8E8' }}>
           * {note}
         </p>
       )}

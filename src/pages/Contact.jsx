@@ -14,7 +14,7 @@ const QUICK_CHANNELS = [
     desc: 'Tư vấn nhanh, báo giá trực tiếp qua điện thoại.',
     action: `Gọi ${CONTACT_INFO.hotline}`,
     href: `tel:${CONTACT_INFO.hotline}`,
-    color: '#D71920',
+    color: '#D4AF37',
   },
   {
     icon: MessageCircle,
@@ -131,7 +131,7 @@ export default function Contact() {
                   <h3 className="font-display font-bold text-white text-lg mb-2 group-hover:text-opacity-90 transition-colors duration-300">
                     {channel.title}
                   </h3>
-                  <p className="text-sm mb-4" style={{ color: '#A3A3A3' }}>
+                  <p className="text-sm mb-4" style={{ color: '#E8E8E8' }}>
                     {channel.desc}
                   </p>
                   <div
@@ -175,7 +175,7 @@ export default function Contact() {
                     style={{
                       border: '2px solid #2A2A2A',
                       background: '#1C1C1C',
-                      color: '#D71920',
+                      color: '#D4AF37',
                     }}
                   >
                     {step.num}
@@ -184,7 +184,7 @@ export default function Contact() {
                 <h3 className="font-display font-bold text-white text-lg mb-3 leading-snug">
                   {step.title}
                 </h3>
-                <p className="text-sm leading-relaxed" style={{ color: '#A3A3A3' }}>
+                <p className="text-sm leading-relaxed" style={{ color: '#E8E8E8' }}>
                   {step.desc}
                 </p>
               </motion.div>
@@ -206,14 +206,14 @@ export default function Contact() {
                   <li key={label} className="flex items-start gap-4">
                     <div
                       className="w-11 h-11 shrink-0 flex items-center justify-center"
-                      style={{ background: 'rgba(215,25,32,0.1)', border: '1px solid rgba(215,25,32,0.2)' }}
+                      style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.2)' }}
                     >
-                      <Icon size={18} style={{ color: '#D71920' }} />
+                      <Icon size={18} style={{ color: '#D4AF37' }} />
                     </div>
                     <div>
-                      <p className="font-display text-xs font-semibold tracking-[0.18em] uppercase mb-0.5" style={{ color: '#A3A3A3' }}>{label}</p>
+                      <p className="font-display text-xs font-semibold tracking-[0.18em] uppercase mb-0.5" style={{ color: '#E8E8E8' }}>{label}</p>
                       <p className="text-white font-medium">{value}</p>
-                      <p className="text-sm" style={{ color: '#A3A3A3' }}>{sub}</p>
+                      <p className="text-sm" style={{ color: '#E8E8E8' }}>{sub}</p>
                     </div>
                   </li>
                 ))}
@@ -250,7 +250,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-display font-semibold tracking-wider uppercase transition-colors hover:text-white mt-4"
-                style={{ color: '#D71920' }}
+                style={{ color: '#D4AF37' }}
               >
                 <ExternalLink size={15} />
                 Chỉ Đường Trên Google Maps

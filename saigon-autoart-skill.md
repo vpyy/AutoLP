@@ -37,29 +37,31 @@ consistent spacing.
 
 ### 2.1 Approved color system
 
-The approved accent is **Sport Red**, reflecting the brand's sporty and
-high-energy automotive identity.
+The approved accent is **Gold**, paired with white text for high contrast
+and easy readability, reflecting a refined and premium automotive identity.
 
   Role                   Color       Hex
   ---------------------- ----------- -----------
   Primary background     Black       `#101010`
   Secondary background   Charcoal    `#1C1C1C`
-  Primary accent         Sport Red   `#D71920`
-  Accent hover           Dark Red    `#B01018`
+  Primary accent         Gold        `#D4AF37`
+  Accent hover           Dark Gold   `#B8912C`
   Primary text           White       `#FFFFFF`
-  Secondary text         Light gray  `#A3A3A3`
+  Secondary text         Off-white   `#E8E8E8`
 
 Use the colors with restraint: - Black is the dominant page
 background. - Charcoal separates cards and alternate content areas. -
-Sport Red is for key calls to action, selected links, small highlights,
-icons, subtle borders, and interactive states. - White and light gray
+Gold is for key calls to action, selected links, small highlights,
+icons, subtle borders, and interactive states. - White and off-white
 provide the main text hierarchy.
 
-Red should feel assertive but controlled. Avoid large red-filled areas
-outside primary CTA blocks, excessive red borders, or glowing effects.
-Maintain accessible contrast and clear focus states.
+Gold should feel luxurious but controlled. Avoid large gold-filled areas
+outside primary CTA blocks, excessive gold borders, or glowing effects.
+On gold-filled surfaces (buttons, badges, headers), use dark `#101010`
+text/icons instead of white to maintain accessible contrast and clear
+focus states.
 
-**Approximate visual balance:** 65% black, 20% charcoal, 10% red, 5%
+**Approximate visual balance:** 65% black, 20% charcoal, 10% gold, 5%
 white / light details. This is a guide, not a rigid rule.
 
 ### 2.2 Typography and layout
@@ -292,7 +294,7 @@ Do not claim SEO rankings or guaranteed performance scores.
 
 Before considering a change complete, verify:
 
--   [ ] The approved black / charcoal / sport red palette is
+-   [ ] The approved black / charcoal / gold palette is
     preserved.
 -   [ ] No unrequested color accent has been reintroduced.
 -   [ ] Existing layout and brand direction remain consistent.
@@ -356,6 +358,6 @@ This document is the project baseline.
 **Project identity:** SaiGon AutoArt\
 **Tagline:** Elevate Your Drive.\
 **Design system:** Automotive Premium --- Sport Luxury\
-**Approved accent:** Sport Red\
-**Primary palette:** Black, Charcoal, Red, White, Light Gray\
+**Approved accent:** Gold\
+**Primary palette:** Black, Charcoal, Gold, White, Off-white\
 **Initial scope:** Responsive frontend landing page, no backend.

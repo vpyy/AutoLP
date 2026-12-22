@@ -17,7 +17,7 @@ const TestimonialCard = ({ testimonial }) => (
         src={testimonial.avatar}
         alt={testimonial.name}
         className="w-12 h-12 rounded-full border-2"
-        style={{ borderColor: '#D71920' }}
+        style={{ borderColor: '#D4AF37' }}
       />
     </div>
 
@@ -28,7 +28,7 @@ const TestimonialCard = ({ testimonial }) => (
           key={i}
           size={14}
           className="fill-current"
-          style={{ color: '#D71920' }}
+          style={{ color: '#D4AF37' }}
         />
       ))}
     </div>
@@ -42,12 +42,12 @@ const TestimonialCard = ({ testimonial }) => (
     <p className="font-display font-bold text-white text-sm mb-1">
       {testimonial.name}
     </p>
-    <p className="text-xs mb-2" style={{ color: '#A3A3A3' }}>
+    <p className="text-xs mb-2" style={{ color: '#E8E8E8' }}>
       {testimonial.car}
     </p>
     <span
       className="inline-block text-xs font-display font-semibold tracking-wider uppercase px-2 py-0.5"
-      style={{ background: 'rgba(215,25,32,0.1)', color: '#D71920', border: '1px solid rgba(215,25,32,0.3)' }}
+      style={{ background: 'rgba(212,175,55,0.1)', color: '#D4AF37', border: '1px solid rgba(212,175,55,0.3)' }}
     >
       {testimonial.service}
     </span>
@@ -153,7 +153,7 @@ export default function TestimonialsCarousel() {
                 key={i}
                 className="h-1 rounded-full transition-all duration-300"
                 style={{
-                  background: active ? '#D71920' : '#2A2A2A',
+                  background: active ? '#D4AF37' : '#2A2A2A',
                   width: active ? '20px' : '6px',
                 }}
               />

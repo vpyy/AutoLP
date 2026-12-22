@@ -10,9 +10,9 @@ export default {
         brand: {
           bg:      '#101010',
           surface: '#1C1C1C',
-          accent:  '#D71920',
-          dark:    '#B01018',
-          muted:   '#A3A3A3',
+          accent:  '#D4AF37',
+          dark:    '#B8912C',
+          muted:   '#E8E8E8',
           border:  '#2A2A2A',
         },
       },
