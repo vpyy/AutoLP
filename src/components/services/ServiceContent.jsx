@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom'
 import { CheckCircle2, Phone } from 'lucide-react'
 import ProductCard from './ProductCard'
 import PriceTable from './PriceTable'
+import ServiceVideos from './ServiceVideos'
 import SectionTitle from '../common/SectionTitle'
 import BrandFilter from './custom/BrandFilter'
 
@@ -228,6 +229,9 @@ export default function ServiceContent({ service }) {
             </div>
           </motion.div>
         )}
+
+        {/* D2. Video thực tế */}
+        <ServiceVideos />
 
         {/* E. CTA */}
         <motion.div

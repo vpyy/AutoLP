@@ -6,6 +6,7 @@ import { motion } from 'framer-motion'
 import CategoryImageStrip from './CategoryImageStrip'
 import DataTable from './DataTable'
 import ServiceCTA from './ServiceCTA'
+import ServiceVideos from '../ServiceVideos'
 import SectionTitle from '../../common/SectionTitle'
 import {
   INTERIOR_BANNER,
@@ -185,7 +186,10 @@ export default function InteriorService({ service }) {
           />
         </motion.section>
 
-        {/* G. CTA */}
+        {/* H. Video thực tế */}
+        <ServiceVideos />
+
+        {/* I. CTA */}
         <ServiceCTA serviceLabel={service.label} />
       </div>
     </div>
