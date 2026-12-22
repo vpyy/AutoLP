@@ -16,8 +16,8 @@
   }
 
   body {
-    background-color: #101010;
-    color: #ffffff;
+    background-color: #FFFFFF;
+    color: #1A1A1A;
     font-family: 'Inter', system-ui, sans-serif;
     overflow-x: hidden;
   }
@@ -34,7 +34,7 @@
   }
 
   ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: #101010; }
+  ::-webkit-scrollbar-track { background: #F2EEE3; }
   ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 2px; }
 }
 
@@ -50,7 +50,7 @@
   /* Eyebrow / label */
   .section-label {
     @apply font-display font-semibold tracking-[0.22em] uppercase text-sm;
-    color: #D4AF37;
+    color: #8C6A1F;
   }
 
   /* Accent underline bar */
@@ -74,12 +74,23 @@
   .btn-ghost {
     @apply inline-flex items-center gap-2 font-display font-semibold
            tracking-wider uppercase text-sm px-7 py-3.5
-           transition-all duration-300 text-white;
-    border: 1px solid rgba(255,255,255,0.25);
+           transition-all duration-300;
+    color: #1A1A1A;
+    border: 1px solid rgba(26,26,26,0.25);
   }
   .btn-ghost:hover {
-    border-color: rgba(255,255,255,0.7);
-    background-color: rgba(255,255,255,0.04);
+    border-color: rgba(26,26,26,0.65);
+    background-color: rgba(26,26,26,0.04);
+  }
+
+  /* Ghost button variant over dark imagery */
+  .btn-ghost-dark {
+    color: #FFFFFF;
+    border-color: rgba(255,255,255,0.4);
+  }
+  .btn-ghost-dark:hover {
+    border-color: rgba(255,255,255,0.85);
+    background-color: rgba(255,255,255,0.08);
   }
 
   /* Image gradient overlay utility */

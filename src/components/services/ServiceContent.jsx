@@ -94,27 +94,27 @@ export default function ServiceContent({ service }) {
         <motion.div {...fadeUp} className="grid lg:grid-cols-2 gap-12 items-start">
           <div>
             <SectionTitle label="Giới Thiệu" title={service.label} />
-            <p className="mt-6 leading-relaxed whitespace-pre-line" style={{ color: '#E8E8E8', lineHeight: 1.8 }}>
+            <p className="mt-6 leading-relaxed whitespace-pre-line" style={{ color: '#4A463E', lineHeight: 1.8 }}>
               {service.intro}
             </p>
             {service.target && (
-              <p className="mt-4 text-sm italic" style={{ color: '#E8E8E8' }}>
-                <span className="font-semibold text-white">Phù hợp cho: </span>{service.target}
+              <p className="mt-4 text-sm italic" style={{ color: '#4A463E' }}>
+                <span className="font-semibold text-[#1A1A1A]">Phù hợp cho: </span>{service.target}
               </p>
             )}
           </div>
           {service.benefits?.length > 0 && (
             <div
               className="p-6 lg:p-8"
-              style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+              style={{ background: '#FAF7F0', border: '1px solid #E6DECB' }}
             >
-              <p className="font-display font-semibold text-white text-sm tracking-widest uppercase mb-5">
+              <p className="font-display font-semibold text-[#1A1A1A] text-sm tracking-widest uppercase mb-5">
                 Lợi Ích Nổi Bật
               </p>
               <ul className="space-y-3">
                 {service.benefits.map((b) => (
-                  <li key={b} className="flex items-start gap-3 text-sm" style={{ color: '#E8E8E8' }}>
-                    <CheckCircle2 size={16} className="shrink-0 mt-0.5" style={{ color: '#D4AF37' }} />
+                  <li key={b} className="flex items-start gap-3 text-sm" style={{ color: '#4A463E' }}>
+                    <CheckCircle2 size={16} className="shrink-0 mt-0.5" style={{ color: '#8C6A1F' }} />
                     {b}
                   </li>
                 ))}
@@ -142,7 +142,7 @@ export default function ServiceContent({ service }) {
             
             {/* Brand Filter */}
             {service.brands?.length > 0 && (
-              <div className="mb-8 pb-6" style={{ borderBottom: '1px solid #2A2A2A' }}>
+              <div className="mb-8 pb-6" style={{ borderBottom: '1px solid #E6DECB' }}>
                 <BrandFilter
                   brands={service.brands}
                   activeId={activeBrand}
@@ -166,15 +166,15 @@ export default function ServiceContent({ service }) {
         <motion.div
           {...fadeUp}
           className="p-8 md:p-12 text-center"
-          style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+          style={{ background: '#FAF7F0', border: '1px solid #E6DECB' }}
         >
-          <p className="font-display text-xs font-semibold tracking-[0.22em] uppercase mb-3" style={{ color: '#D4AF37' }}>
+          <p className="font-display text-xs font-semibold tracking-[0.22em] uppercase mb-3" style={{ color: '#8C6A1F' }}>
             Bạn Cần Tư Vấn?
           </p>
-          <h3 className="font-display font-bold text-white text-2xl md:text-3xl mb-3">
-            Tư Vấn Dịch Vụ <span style={{ color: '#D4AF37' }}>{service.label}</span>
+          <h3 className="font-display font-bold text-[#1A1A1A] text-2xl md:text-3xl mb-3">
+            Tư Vấn Dịch Vụ <span style={{ color: '#8C6A1F' }}>{service.label}</span>
           </h3>
-          <p className="mb-8 max-w-lg mx-auto leading-relaxed" style={{ color: '#E8E8E8' }}>
+          <p className="mb-8 max-w-lg mx-auto leading-relaxed" style={{ color: '#4A463E' }}>
             Liên hệ SaiGon AutoArt để được tư vấn giải pháp phù hợp với xe của bạn.
           </p>
           <Link to="/lien-he" className="btn-primary inline-flex">

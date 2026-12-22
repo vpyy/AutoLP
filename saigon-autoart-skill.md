@@ -37,32 +37,38 @@ consistent spacing.
 
 ### 2.1 Approved color system
 
-The approved accent is **Gold**, paired with white text for high contrast
-and easy readability, reflecting a refined and premium automotive identity.
+The approved palette is **light and bright**: white / ivory surfaces
+with **Gold** accents and dark text for high contrast and easy
+readability, reflecting a refined and premium automotive identity.
 
-  Role                   Color       Hex
-  ---------------------- ----------- -----------
-  Primary background     Black       `#101010`
-  Secondary background   Charcoal    `#1C1C1C`
-  Primary accent         Gold        `#D4AF37`
-  Accent hover           Dark Gold   `#B8912C`
-  Primary text           White       `#FFFFFF`
-  Secondary text         Off-white   `#E8E8E8`
+  Role                        Color        Hex
+  --------------------------- ------------ -----------
+  Primary background          White        `#FFFFFF`
+  Secondary background        Ivory        `#FAF7F0`
+  Primary accent              Gold         `#D4AF37`
+  Accent hover                Dark Gold    `#B8912C`
+  Gold text / icons on light  Deep Gold    `#8C6A1F`
+  Primary text                Ink          `#1A1A1A`
+  Secondary text              Warm Gray    `#4A463E`
+  Borders / dividers          Sand         `#E6DECB`
 
-Use the colors with restraint: - Black is the dominant page
-background. - Charcoal separates cards and alternate content areas. -
-Gold is for key calls to action, selected links, small highlights,
-icons, subtle borders, and interactive states. - White and off-white
-provide the main text hierarchy.
+Use the colors with restraint: - White is the dominant page background. -
+Ivory separates cards and alternate content areas. - Gold is for key
+calls to action, selected links, small highlights, icons, subtle
+borders, fill states, and decorative bars; when gold is used as text or
+icon color on white / ivory, use Deep Gold `#8C6A1F` for legibility. -
+Ink and warm gray provide the main text hierarchy.
 
 Gold should feel luxurious but controlled. Avoid large gold-filled areas
 outside primary CTA blocks, excessive gold borders, or glowing effects.
-On gold-filled surfaces (buttons, badges, headers), use dark `#101010`
-text/icons instead of white to maintain accessible contrast and clear
-focus states.
+On gold-filled surfaces (buttons, badges, headers, active tabs), use
+dark `#101010` text/icons instead of white to maintain accessible
+contrast and clear focus states. Dark photography overlays (hero,
+page banners, image hover captions, lightbox) remain dark so white text
+stays readable over imagery.
 
-**Approximate visual balance:** 65% black, 20% charcoal, 10% gold, 5%
-white / light details. This is a guide, not a rigid rule.
+**Approximate visual balance:** 70% white, 18% ivory, 8% gold, 4% dark
+text / surface accents. This is a guide, not a rigid rule.
 
 ### 2.2 Typography and layout
 
@@ -89,8 +95,9 @@ Use a fixed or sticky header with these navigation items:
 Include a prominent **ĐẶT LỊCH / TƯ VẤN** call-to-action.
 
 Behavior: - Header may be transparent over the hero at the top of the
-page. - On scroll, transition to a dark solid or subtly translucent
-background. - Navigation links smoothly scroll to their corresponding
+page. - On scroll, transition to a white solid or subtly translucent
+background with dark text (white text is used only while the header is
+transparent over dark hero imagery). - Navigation links smoothly scroll to their corresponding
 sections. - Provide a usable mobile hamburger menu. - Keep the header
 readable and unobtrusive.
 
@@ -294,7 +301,7 @@ Do not claim SEO rankings or guaranteed performance scores.
 
 Before considering a change complete, verify:
 
--   [ ] The approved black / charcoal / gold palette is
+-   [ ] The approved white / ivory / gold palette is
     preserved.
 -   [ ] No unrequested color accent has been reintroduced.
 -   [ ] Existing layout and brand direction remain consistent.
@@ -359,5 +366,5 @@ This document is the project baseline.
 **Tagline:** Elevate Your Drive.\
 **Design system:** Automotive Premium --- Sport Luxury\
 **Approved accent:** Gold\
-**Primary palette:** Black, Charcoal, Gold, White, Off-white\
+**Primary palette:** White, Ivory, Gold, Deep Gold, Ink, Warm Gray, Sand\
 **Initial scope:** Responsive frontend landing page, no backend.

@@ -22,7 +22,7 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
   return (
     <div
       className="sticky z-30 top-16 md:top-20 overflow-x-auto"
-      style={{ background: '#101010', borderBottom: '1px solid #2A2A2A' }}
+      style={{ background: '#FFFFFF', borderBottom: '1px solid #E6DECB' }}
     >
       {/* Styles cho hiệu ứng fill */}
       <style>{`
@@ -74,7 +74,7 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
               onKeyDown={(e) => handleKeyDown(e, i)}
               className="relative shrink-0 overflow-hidden px-5 py-4 font-display font-semibold text-xs tracking-widest uppercase transition-colors duration-300 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
               style={{
-                color: isActive ? '#101010' : '#E8E8E8',
+                color: isActive ? '#101010' : '#4A463E',
                 borderBottom: '2px solid transparent',
                 background: 'transparent',
               }}

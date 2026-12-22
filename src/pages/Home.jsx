@@ -116,7 +116,7 @@ function Hero() {
       <motion.div style={{ y, opacity }} className="relative z-10 h-full flex items-center">
         <div className="container-custom w-full">
           <motion.div variants={textVariants} initial="hidden" animate="visible" className="max-w-3xl">
-            <motion.p variants={line} className="section-label mb-4">
+            <motion.p variants={line} className="section-label mb-4" style={{ color: '#D4AF37' }}>
               Sài Gòn Auto Art - King Wrap Đà Nẵng
             </motion.p>
             <motion.h1
@@ -132,13 +132,13 @@ function Hero() {
             >
               Nội /ngoại thất ô tô, độ loa, độ đèn, lên đồ chơi xe hơi chính hãng.
             </motion.p>
-            <motion.p variants={line} className="text-[#E8E8E8] text-base md:text-lg max-w-lg leading-relaxed mb-10">
+            <motion.p variants={line} className="text-white/85 text-base md:text-lg max-w-lg leading-relaxed mb-10">
               Chuyên nâng cấp, bảo vệ và hoàn thiện trải nghiệm ô tô tại Đà Nẵng.
               Từ phim cách nhiệt, PPF đến âm thanh và nội thất cao cấp.
             </motion.p>
             <motion.div variants={line} className="flex flex-wrap gap-4">
               <Link to="/dich-vu" className="btn-primary">KHÁM PHÁ DỊCH VỤ</Link>
-              <Link to="/lien-he" className="btn-ghost">LIÊN HỆ TƯ VẤN</Link>
+              <Link to="/lien-he" className="btn-ghost btn-ghost-dark">LIÊN HỆ TƯ VẤN</Link>
             </motion.div>
           </motion.div>
         </div>
@@ -156,7 +156,7 @@ function Hero() {
         </motion.div>
       </motion.div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-28 z-10" style={{ background: 'linear-gradient(to top, #101010, transparent)' }} />
+      <div className="absolute bottom-0 left-0 right-0 h-28 z-10" style={{ background: 'linear-gradient(to top, #FFFFFF, transparent)' }} />
     </section>
   )
 }
@@ -164,7 +164,7 @@ function Hero() {
 // ── About ─────────────────────────────────────────────────────────────────────
 function About() {
   return (
-    <section className="section-padding" style={{ background: '#101010' }}>
+    <section className="section-padding" style={{ background: '#FFFFFF' }}>
       <div className="container-custom">
 
         {/* Main 2-col layout */}
@@ -189,7 +189,7 @@ function About() {
             </div>
             <div
               className="absolute -bottom-6 -right-4 md:-right-6 w-2/5 overflow-hidden aspect-square rounded-full"
-              style={{ border: '4px solid #101010' }}
+              style={{ border: '4px solid #FFFFFF' }}
             >
               <img
                 src={ABOUT_INSET}
@@ -211,22 +211,22 @@ function About() {
           >
             <SectionTitle label="Giới Thiệu" title="SaiGon AutoArt –" titleAccent="Nơi Xe Trở Thành Tác Phẩm" className="mb-7" />
 
-            <p className="leading-[1.85] mb-5" style={{ color: '#E8E8E8' }}>
+            <p className="leading-[1.85] mb-5" style={{ color: '#4A463E' }}>
               SaiGon AutoArt ra đời từ niềm đam mê thực sự với ô tô và khát vọng mang đến không gian
-              dịch vụ nâng cấp xe <span className="text-white font-medium">chuyên nghiệp, minh bạch và đáng tin cậy</span> tại TP.HCM.
+              dịch vụ nâng cấp xe <span className="text-[#1A1A1A] font-medium">chuyên nghiệp, minh bạch và đáng tin cậy</span> tại TP.HCM.
               Chúng tôi tin rằng mỗi chiếc xe đều xứng đáng được chăm sóc đúng cách – không phải theo kiểu
               làm cho xong, mà là làm để chủ xe thực sự hài lòng và yên tâm khi lăn bánh.
             </p>
 
-            <p className="leading-[1.85] mb-5" style={{ color: '#E8E8E8' }}>
-              Chúng tôi không chạy theo số lượng. Mỗi xe vào xưởng đều được <span className="text-white font-medium">kiểm tra kỹ, tư vấn thẳng thắn</span> và
+            <p className="leading-[1.85] mb-5" style={{ color: '#4A463E' }}>
+              Chúng tôi không chạy theo số lượng. Mỗi xe vào xưởng đều được <span className="text-[#1A1A1A] font-medium">kiểm tra kỹ, tư vấn thẳng thắn</span> và
               thi công đúng những gì đã cam kết. Vật liệu luôn chính hãng, có chứng từ rõ ràng –
               không dùng hàng thay thế mà không thông báo, không phát sinh chi phí giữa chừng.
             </p>
 
-            <p className="leading-[1.85] mb-10" style={{ color: '#E8E8E8' }}>
+            <p className="leading-[1.85] mb-10" style={{ color: '#4A463E' }}>
               Từ dán phim cách nhiệt, PPF bảo vệ sơn, wrap đổi màu đến nâng cấp âm thanh, nội thất và khung gầm –
-              <span className="text-white font-medium"> SaiGon AutoArt phục vụ mọi nhu cầu nâng cấp xe</span> với cùng một tiêu chuẩn:
+              <span className="text-[#1A1A1A] font-medium"> SaiGon AutoArt phục vụ mọi nhu cầu nâng cấp xe</span> với cùng một tiêu chuẩn:
               tỉ mỉ, trung thực và bảo hành đầy đủ.
             </p>
 
@@ -246,7 +246,7 @@ function About() {
           transition={{ duration: 0.65, delay: 0.1 }}
         >
           {STRIP_IMGS.map((img, i) => (
-            <div key={i} className="overflow-hidden aspect-[4/3]" style={{ border: '1px solid #2A2A2A' }}>
+            <div key={i} className="overflow-hidden aspect-[4/3]" style={{ border: '1px solid #E6DECB' }}>
               <img
                 src={img.src}
                 alt={img.alt}
@@ -265,7 +265,7 @@ function About() {
 // ── Why choose us ──────────────────────────────────────────────────────────────
 function WhyUs() {
   return (
-    <section className="section-padding" style={{ background: '#1C1C1C' }}>
+    <section className="section-padding" style={{ background: '#FAF7F0' }}>
       <div className="container-custom">
 
         <motion.div
@@ -294,22 +294,22 @@ function WhyUs() {
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.6, delay: i * 0.08 }}
                 className="p-7 group transition-colors duration-300"
-                style={{ background: '#101010', border: '1px solid #2A2A2A' }}
+                style={{ background: '#FFFFFF', border: '1px solid #E6DECB' }}
                 onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(212,175,55,0.35)'}
-                onMouseLeave={e => e.currentTarget.style.borderColor = '#2A2A2A'}
+                onMouseLeave={e => e.currentTarget.style.borderColor = '#E6DECB'}
               >
                 {/* Icon */}
                 <div
                   className="w-12 h-12 flex items-center justify-center mb-5 transition-colors duration-300"
                   style={{ background: 'rgba(212,175,55,0.08)', border: '1px solid rgba(212,175,55,0.2)' }}
                 >
-                  <Icon size={22} style={{ color: '#D4AF37' }} />
+                  <Icon size={22} style={{ color: '#8C6A1F' }} />
                 </div>
 
-                <h3 className="font-display font-bold text-white text-lg mb-3 leading-snug group-hover:text-[#D4AF37] transition-colors duration-300">
+                <h3 className="font-display font-bold text-[#1A1A1A] text-lg mb-3 leading-snug group-hover:text-[#8C6A1F] transition-colors duration-300">
                   {item.title}
                 </h3>
-                <p className="text-sm leading-[1.8]" style={{ color: '#E8E8E8' }}>
+                <p className="text-sm leading-[1.8]" style={{ color: '#4A463E' }}>
                   {item.body}
                 </p>
               </motion.div>
@@ -327,10 +327,10 @@ function WhyUs() {
           style={{ background: 'rgba(212,175,55,0.06)', border: '1px solid rgba(212,175,55,0.2)' }}
         >
           <div>
-            <p className="font-display font-bold text-white text-xl md:text-2xl mb-1">
+            <p className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-1">
               Vẫn còn băn khoăn?
             </p>
-            <p className="text-sm" style={{ color: '#E8E8E8' }}>
+            <p className="text-sm" style={{ color: '#4A463E' }}>
               Đội ngũ SaiGon AutoArt sẵn sàng giải đáp mọi thắc mắc – không mất phí tư vấn, không ràng buộc.
             </p>
           </div>
@@ -348,7 +348,7 @@ function WhyUs() {
 // ── Process ───────────────────────────────────────────────────────────────────
 function Process() {
   return (
-    <section className="section-padding" style={{ background: '#101010' }}>
+    <section className="section-padding" style={{ background: '#FFFFFF' }}>
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -366,7 +366,7 @@ function Process() {
         </motion.div>
 
         <div className="relative grid md:grid-cols-4 gap-8">
-          <div className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px" style={{ background: '#2A2A2A', zIndex: 0 }} />
+          <div className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px" style={{ background: '#E6DECB', zIndex: 0 }} />
 
           {PROCESS_STEPS.map((step, i) => (
             <motion.div
@@ -380,9 +380,9 @@ function Process() {
               <div className="relative mb-5">
                 <div
                   className="w-20 h-20 flex items-center justify-center font-display font-black text-2xl"
-                  style={{ border: '2px solid #2A2A2A', background: '#1C1C1C' }}
+                  style={{ border: '2px solid #E6DECB', background: '#FAF7F0' }}
                 >
-                  <span style={{ color: '#D4AF37' }}>{step.num}</span>
+                  <span style={{ color: '#8C6A1F' }}>{step.num}</span>
                 </div>
                 <div
                   className="absolute -top-2 -right-2 w-5 h-5 flex items-center justify-center font-display font-black text-[9px]"
@@ -391,8 +391,8 @@ function Process() {
                   {Number(step.num)}
                 </div>
               </div>
-              <h3 className="font-display font-bold text-white text-base mb-2 leading-snug">{step.title}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: '#E8E8E8' }}>{step.desc}</p>
+              <h3 className="font-display font-bold text-[#1A1A1A] text-base mb-2 leading-snug">{step.title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: '#4A463E' }}>{step.desc}</p>
             </motion.div>
           ))}
         </div>
@@ -404,7 +404,7 @@ function Process() {
 // ── Map ───────────────────────────────────────────────────────────────────────
 function LocationMap() {
   return (
-    <section className="section-padding" style={{ background: '#1C1C1C' }}>
+    <section className="section-padding" style={{ background: '#FAF7F0' }}>
       <div className="container-custom">
         <div className="grid lg:grid-cols-2 gap-12 items-start">
 
@@ -414,7 +414,7 @@ function LocationMap() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
             className="overflow-hidden aspect-video"
-            style={{ border: '1px solid #2A2A2A' }}
+            style={{ border: '1px solid #E6DECB' }}
           >
             <iframe
               src={CONTACT_INFO.googleMapsEmbed}
@@ -447,12 +447,12 @@ function LocationMap() {
                     className="w-10 h-10 shrink-0 flex items-center justify-center"
                     style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.2)' }}
                   >
-                    <Icon size={18} style={{ color: '#D4AF37' }} />
+                    <Icon size={18} style={{ color: '#8C6A1F' }} />
                   </div>
                   <div>
-                    <p className="font-display text-xs font-semibold tracking-[0.18em] uppercase mb-1" style={{ color: '#E8E8E8' }}>{label}</p>
-                    <p className="text-white">{value}</p>
-                    <p className="text-sm" style={{ color: '#E8E8E8' }}>{sub}</p>
+                    <p className="font-display text-xs font-semibold tracking-[0.18em] uppercase mb-1" style={{ color: '#4A463E' }}>{label}</p>
+                    <p className="text-[#1A1A1A]">{value}</p>
+                    <p className="text-sm" style={{ color: '#4A463E' }}>{sub}</p>
                   </div>
                 </li>
               ))}

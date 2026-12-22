@@ -37,6 +37,7 @@ export default function Navbar() {
   }, [mobileOpen])
 
   const isHome = location.pathname === '/'
+  const onHero = isHome && !scrolled
 
   return (
     <>
@@ -46,19 +47,21 @@ export default function Navbar() {
         transition={{ duration: 0.5 }}
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
-          background: scrolled || !isHome ? 'rgba(16,16,16,0.97)' : 'transparent',
-          backdropFilter: scrolled || !isHome ? 'blur(12px)' : 'none',
-          borderBottom: scrolled || !isHome ? '1px solid #2A2A2A' : 'none',
+          background: onHero ? 'transparent' : 'rgba(255,255,255,0.96)',
+          backdropFilter: onHero ? 'none' : 'blur(12px)',
+          borderBottom: onHero ? 'none' : '1px solid #E6DECB',
         }}
       >
         <div className="container-custom">
           <div className="flex items-center h-16 md:h-20">
             {/* Logo - Left */}
             <Link to="/" className="flex flex-col leading-none group shrink-0">
-              <span className="font-display font-black text-xl md:text-2xl tracking-wider text-white group-hover:text-[#D4AF37] transition-colors duration-300">
+              <span className={`font-display font-black text-xl md:text-2xl tracking-wider transition-colors duration-300 ${
+                onHero ? 'text-white group-hover:text-[#D4AF37]' : 'text-[#1A1A1A] group-hover:text-[#8C6A1F]'
+              }`}>
                 SAIGON
               </span>
-              <span className="font-display font-black text-xl md:text-2xl tracking-wider" style={{ color: '#D4AF37' }}>
+              <span className="font-display font-black text-xl md:text-2xl tracking-wider" style={{ color: onHero ? '#D4AF37' : '#8C6A1F' }}>
                 AUTOART
               </span>
             </Link>
@@ -72,7 +75,9 @@ export default function Navbar() {
                   end={link.to === '/'}
                   className={({ isActive }) =>
                     `font-display font-semibold text-sm tracking-widest uppercase relative group transition-colors duration-300 ${
-                      isActive ? 'text-white' : 'text-[#E8E8E8] hover:text-white'
+                      isActive
+                        ? (onHero ? 'text-white' : 'text-[#1A1A1A]')
+                        : (onHero ? 'text-[#E8E8E8] hover:text-white' : 'text-[#4A463E] hover:text-[#1A1A1A]')
                     }`
                   }
                 >
@@ -87,7 +92,7 @@ export default function Navbar() {
                         }}
                       />
                       {!isActive && (
-                        <span className="absolute -bottom-1 left-0 w-0 h-px bg-white/40 group-hover:w-full transition-all duration-300" />
+                        <span className={`absolute -bottom-1 left-0 w-0 h-px group-hover:w-full transition-all duration-300 ${onHero ? 'bg-white/40' : 'bg-[#1A1A1A]/30'}`} />
                       )}
                     </>
                   )}
@@ -101,7 +106,7 @@ export default function Navbar() {
               <div className="hidden lg:flex flex-col gap-2 text-right whitespace-nowrap">
                 <a
                   href={`tel:${CONTACT_INFO.hotline}`}
-                  className="flex items-center justify-end gap-1.5 font-display font-semibold text-xs tracking-wide text-white hover:text-[#D4AF37] transition-colors"
+                  className={`flex items-center justify-end gap-1.5 font-display font-semibold text-xs tracking-wide transition-colors ${onHero ? 'text-white hover:text-[#D4AF37]' : 'text-[#1A1A1A] hover:text-[#8C6A1F]'}`}
                 >
                   <Phone size={14} className="shrink-0" />
                   {CONTACT_INFO.hotline}
@@ -110,7 +115,7 @@ export default function Navbar() {
                   href={`https://maps.google.com/?q=${encodeURIComponent(CONTACT_INFO.address)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start justify-end gap-1.5 font-display text-xs tracking-wide text-white hover:text-[#D4AF37] transition-colors whitespace-nowrap"
+                  className={`flex items-start justify-end gap-1.5 font-display text-xs tracking-wide transition-colors whitespace-nowrap ${onHero ? 'text-white hover:text-[#D4AF37]' : 'text-[#1A1A1A] hover:text-[#8C6A1F]'}`}
                 >
                   <MapPin size={14} className="shrink-0 mt-0.5" />
                   <span className="text-right leading-tight truncate">{CONTACT_INFO.address}</span>
@@ -119,7 +124,7 @@ export default function Navbar() {
 
               {/* Hamburger */}
               <button
-                className="lg:hidden p-2 text-white hover:text-[#D4AF37] transition-colors"
+                className={`lg:hidden p-2 transition-colors ${onHero ? 'text-white hover:text-[#D4AF37]' : 'text-[#1A1A1A] hover:text-[#8C6A1F]'}`}
                 onClick={() => setMobileOpen(true)}
                 aria-label="Mở menu điều hướng"
                 aria-expanded={mobileOpen}
@@ -150,18 +155,18 @@ export default function Navbar() {
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.32, ease: [0.4, 0, 0.2, 1] }}
               className="fixed top-0 right-0 bottom-0 z-50 w-72 lg:hidden flex flex-col"
-              style={{ background: '#1C1C1C', borderLeft: '1px solid #2A2A2A' }}
+              style={{ background: '#FAF7F0', borderLeft: '1px solid #E6DECB' }}
               role="dialog"
               aria-label="Mobile menu"
             >
-              <div className="flex items-center justify-between p-6" style={{ borderBottom: '1px solid #2A2A2A' }}>
+              <div className="flex items-center justify-between p-6" style={{ borderBottom: '1px solid #E6DECB' }}>
                 <div className="flex flex-col leading-none">
-                  <span className="font-display font-black text-lg tracking-wider text-white">SAIGON</span>
-                  <span className="font-display font-black text-lg tracking-wider" style={{ color: '#D4AF37' }}>AUTOART</span>
+                  <span className="font-display font-black text-lg tracking-wider text-[#1A1A1A]">SAIGON</span>
+                  <span className="font-display font-black text-lg tracking-wider" style={{ color: '#8C6A1F' }}>AUTOART</span>
                 </div>
                 <button
                   onClick={() => setMobileOpen(false)}
-                  className="p-2 text-[#E8E8E8] hover:text-white transition-colors"
+                  className="p-2 text-[#4A463E] hover:text-[#1A1A1A] transition-colors"
                   aria-label="Đóng menu"
                 >
                   <X size={20} />
@@ -181,10 +186,10 @@ export default function Navbar() {
                       end={link.to === '/'}
                       className={({ isActive }) =>
                         `block font-display font-semibold text-base tracking-widest uppercase py-3 transition-colors duration-200 ${
-                          isActive ? 'text-[#D4AF37]' : 'text-[#E8E8E8] hover:text-white'
+                          isActive ? 'text-[#8C6A1F]' : 'text-[#4A463E] hover:text-[#1A1A1A]'
                         }`
                       }
-                      style={{ borderBottom: '1px solid rgba(42,42,42,0.6)' }}
+                      style={{ borderBottom: '1px solid #E6DECB' }}
                     >
                       {link.label}
                     </NavLink>

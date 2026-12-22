@@ -83,27 +83,27 @@ export default function AudioService({ service }) {
               title={service.label}
               className="mb-6"
             />
-            <p className="leading-relaxed whitespace-pre-line" style={{ color: '#E8E8E8', lineHeight: 1.8 }}>
+            <p className="leading-relaxed whitespace-pre-line" style={{ color: '#4A463E', lineHeight: 1.8 }}>
               {service.intro}
             </p>
             {service.target && (
-              <p className="mt-4 text-sm italic" style={{ color: '#E8E8E8' }}>
-                <span className="font-semibold text-white">Phù hợp cho: </span>{service.target}
+              <p className="mt-4 text-sm italic" style={{ color: '#4A463E' }}>
+                <span className="font-semibold text-[#1A1A1A]">Phù hợp cho: </span>{service.target}
               </p>
             )}
           </div>
           {service.benefits?.length > 0 && (
             <div
               className="p-6 lg:p-8"
-              style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+              style={{ background: '#FAF7F0', border: '1px solid #E6DECB' }}
             >
-              <p className="font-display font-semibold text-white text-sm tracking-widest uppercase mb-5">
+              <p className="font-display font-semibold text-[#1A1A1A] text-sm tracking-widest uppercase mb-5">
                 Lợi Ích Nổi Bật
               </p>
               <ul className="space-y-3">
                 {service.benefits.map((b, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#E8E8E8' }}>
-                    <span className="shrink-0 mt-0.5" style={{ color: '#D4AF37', fontWeight: 'bold' }}>✓</span>
+                  <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#4A463E' }}>
+                    <span className="shrink-0 mt-0.5" style={{ color: '#8C6A1F', fontWeight: 'bold' }}>✓</span>
                     {b}
                   </li>
                 ))}
@@ -116,9 +116,9 @@ export default function AudioService({ service }) {
         <motion.section {...fadeUp} aria-labelledby="audio-cats-heading">
           <h2
             id="audio-cats-heading"
-            className="font-display font-bold text-white text-xl md:text-2xl mb-6 uppercase tracking-widest"
+            className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-6 uppercase tracking-widest"
           >
-            Hạng Mục <span style={{ color: '#D4AF37' }}>Âm Thanh</span>
+            Hạng Mục <span style={{ color: '#8C6A1F' }}>Âm Thanh</span>
           </h2>
           <CategoryImageStrip
             categories={AUDIO_CATEGORIES}
@@ -137,10 +137,10 @@ export default function AudioService({ service }) {
         >
           <h2
             id="audio-table-heading"
-            className="font-display font-bold text-white text-xl md:text-2xl mb-4 uppercase tracking-widest"
+            className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-4 uppercase tracking-widest"
           >
             Hãng & Sản Phẩm{' '}
-            <span style={{ color: '#D4AF37' }}>
+            <span style={{ color: '#8C6A1F' }}>
               {activeCategory
                 ? `– ${AUDIO_CATEGORIES.find((c) => c.id === activeCategory)?.name ?? ''}`
                 : 'Tham Khảo'}

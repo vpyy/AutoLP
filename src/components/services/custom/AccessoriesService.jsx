@@ -108,27 +108,27 @@ export default function AccessoriesService({ service }) {
                 title={service.label}
                 className="mb-6"
               />
-              <p className="leading-relaxed whitespace-pre-line" style={{ color: '#E8E8E8', lineHeight: 1.8 }}>
+              <p className="leading-relaxed whitespace-pre-line" style={{ color: '#4A463E', lineHeight: 1.8 }}>
                 {service.intro}
               </p>
               {service.target && (
-                <p className="mt-4 text-sm italic" style={{ color: '#E8E8E8' }}>
-                  <span className="font-semibold text-white">Phù hợp cho: </span>{service.target}
+                <p className="mt-4 text-sm italic" style={{ color: '#4A463E' }}>
+                  <span className="font-semibold text-[#1A1A1A]">Phù hợp cho: </span>{service.target}
                 </p>
               )}
             </div>
             {service.benefits?.length > 0 && (
               <div
                 className="p-6 lg:p-8"
-                style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+                style={{ background: '#FAF7F0', border: '1px solid #E6DECB' }}
               >
-                <p className="font-display font-semibold text-white text-sm tracking-widest uppercase mb-5">
+                <p className="font-display font-semibold text-[#1A1A1A] text-sm tracking-widest uppercase mb-5">
                   Lợi Ích Nổi Bật
                 </p>
                 <ul className="space-y-3">
                   {service.benefits.map((b, i) => (
-                    <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#E8E8E8' }}>
-                      <span className="shrink-0 mt-0.5" style={{ color: '#D4AF37', fontWeight: 'bold' }}>✓</span>
+                    <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#4A463E' }}>
+                      <span className="shrink-0 mt-0.5" style={{ color: '#8C6A1F', fontWeight: 'bold' }}>✓</span>
                       {b}
                     </li>
                   ))}
@@ -145,17 +145,17 @@ export default function AccessoriesService({ service }) {
                 to={`/dich-vu#${tabId}`}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-2 transition-colors duration-200"
                 style={{
-                  background: '#1C1C1C',
-                  color: '#E8E8E8',
-                  border: '1px solid #2A2A2A',
+                  background: '#FAF7F0',
+                  color: '#4A463E',
+                  border: '1px solid #E6DECB',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#D4AF37'
-                  e.currentTarget.style.color = '#fff'
+                  e.currentTarget.style.borderColor = '#8C6A1F'
+                  e.currentTarget.style.color = '#1A1A1A'
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = '#2A2A2A'
-                  e.currentTarget.style.color = '#E8E8E8'
+                  e.currentTarget.style.borderColor = '#E6DECB'
+                  e.currentTarget.style.color = '#4A463E'
                 }}
               >
                 <ExternalLink size={12} />
@@ -169,14 +169,14 @@ export default function AccessoriesService({ service }) {
         <motion.section {...fadeUp} aria-labelledby="accessories-cats-heading">
           <h2
             id="accessories-cats-heading"
-            className="font-display font-bold text-white text-xl md:text-2xl mb-6 uppercase tracking-widest"
+            className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-6 uppercase tracking-widest"
           >
-            Hạng Mục <span style={{ color: '#D4AF37' }}>Phụ Kiện & Thiết Bị</span>
+            Hạng Mục <span style={{ color: '#8C6A1F' }}>Phụ Kiện & Thiết Bị</span>
           </h2>
-          <p className="mb-4 text-sm" style={{ color: '#E8E8E8' }}>
+          <p className="mb-4 text-sm" style={{ color: '#4A463E' }}>
             Nhấn vào{' '}
-            <strong className="text-white">Độ đèn</strong> hoặc{' '}
-            <strong className="text-white">Nâng cấp âm thanh</strong>{' '}
+            <strong className="text-[#1A1A1A]">Độ đèn</strong> hoặc{' '}
+            <strong className="text-[#1A1A1A]">Nâng cấp âm thanh</strong>{' '}
             để chuyển tới tab chi tiết tương ứng.
           </p>
           <CategoryImageStrip
@@ -195,10 +195,10 @@ export default function AccessoriesService({ service }) {
         >
           <h2
             id="accessories-table-heading"
-            className="font-display font-bold text-white text-xl md:text-2xl mb-4 uppercase tracking-widest"
+            className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-4 uppercase tracking-widest"
           >
             Hãng & Gói{' '}
-            <span style={{ color: '#D4AF37' }}>
+            <span style={{ color: '#8C6A1F' }}>
               {activeCatInfo ? `– ${activeCatInfo.name}` : 'Tham Khảo'}
             </span>
           </h2>

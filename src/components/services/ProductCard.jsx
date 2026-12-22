@@ -55,7 +55,7 @@ export default function ProductCard({ product, index = 0 }) {
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.55, delay: index * 0.08 }}
       className="group overflow-hidden"
-      style={{ background: '#101010', border: '1px solid #2A2A2A' }}
+      style={{ background: '#FFFFFF', border: '1px solid #E6DECB' }}
     >
       {/* Image Gallery */}
       <div className="relative overflow-hidden aspect-[4/3]">
@@ -125,16 +125,16 @@ export default function ProductCard({ product, index = 0 }) {
       <div className="p-5">
         <p
           className="text-xs font-display font-semibold tracking-[0.18em] uppercase mb-1"
-          style={{ color: '#D4AF37' }}
+          style={{ color: '#8C6A1F' }}
         >
           {product.brand}
         </p>
 
-        <h3 className="font-display font-bold text-white text-lg mb-2 leading-snug group-hover:text-[#D4AF37] transition-colors duration-300">
+        <h3 className="font-display font-bold text-[#1A1A1A] text-lg mb-2 leading-snug group-hover:text-[#8C6A1F] transition-colors duration-300">
           {product.name}
         </h3>
 
-        <p className="text-sm leading-relaxed" style={{ color: '#E8E8E8' }}>
+        <p className="text-sm leading-relaxed" style={{ color: '#4A463E' }}>
           {product.description}
         </p>
       </div>

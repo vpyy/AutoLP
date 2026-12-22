@@ -12,9 +12,9 @@ export default function DemoBadge({ variant = 'image', className = '' }) {
     <span
       className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-sm select-none ${className}`}
       style={{
-        background: 'rgba(28,28,28,0.85)',
-        color: '#E8E8E8',
-        border: '1px solid #2A2A2A',
+        background: 'rgba(255,255,255,0.92)',
+        color: '#4A463E',
+        border: '1px solid #E6DECB',
       }}
       aria-label={text}
     >

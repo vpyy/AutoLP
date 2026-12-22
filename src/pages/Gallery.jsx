@@ -20,7 +20,7 @@ function GalleryItem({ item, index, onClick }) {
       transition={{ duration: 0.4, delay: (index % 6) * 0.05 }}
       className="group relative overflow-hidden cursor-pointer"
       style={{
-        background: '#1C1C1C',
+        background: '#FAF7F0',
         aspectRatio: aspectMap[item.size] || '4/3',
         gridColumn: item.size === 'wide' ? 'span 2' : undefined,
       }}
@@ -79,7 +79,7 @@ export default function Gallery() {
         image="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1400&q=80"
       />
 
-      <section style={{ background: '#101010', paddingTop: '1.5rem', paddingBottom: '1.5rem' }}>
+      <section style={{ background: '#FFFFFF', paddingTop: '1.5rem', paddingBottom: '1.5rem' }}>
         <div className="container-custom">
           {/* Filter tabs */}
           <motion.div
@@ -100,8 +100,8 @@ export default function Gallery() {
                   className="font-display font-semibold text-sm tracking-widest uppercase px-6 py-3 transition-all duration-300"
                   style={{
                     background: isActive ? '#D4AF37' : 'transparent',
-                    border: `1px solid ${isActive ? '#D4AF37' : '#2A2A2A'}`,
-                    color: isActive ? '#101010' : '#E8E8E8',
+                    border: `1px solid ${isActive ? '#D4AF37' : '#E6DECB'}`,
+                    color: isActive ? '#101010' : '#4A463E',
                   }}
                 >
                   {cat.label}
@@ -114,7 +114,7 @@ export default function Gallery() {
           <motion.div
             layout
             className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 overflow-hidden"
-            style={{ gridAutoRows: '220px', border: '1px solid #2A2A2A' }}
+            style={{ gridAutoRows: '220px', border: '1px solid #E6DECB' }}
           >
             <AnimatePresence mode="popLayout">
               {filtered.map((item, i) => (
@@ -129,14 +129,14 @@ export default function Gallery() {
           </motion.div>
 
           {filtered.length === 0 && (
-            <div className="py-20 text-center" style={{ color: '#E8E8E8' }}>
+            <div className="py-20 text-center" style={{ color: '#4A463E' }}>
               <p className="font-display font-semibold text-lg">Chưa có hình ảnh cho hạng mục này.</p>
               <p className="text-sm mt-2">Vui lòng quay lại sau.</p>
             </div>
           )}
 
           <div style={{ paddingTop: '1.5rem' }}>
-            <p className="mt-8 text-xs text-center italic" style={{ color: '#E8E8E8' }}>
+            <p className="mt-8 text-xs text-center italic" style={{ color: '#4A463E' }}>
               * Hình ảnh thi công thực tế của SaiGon AutoArt.
             </p>
           </div>

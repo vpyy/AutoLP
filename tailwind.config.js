@@ -8,12 +8,12 @@ export default {
     extend: {
       colors: {
         brand: {
-          bg:      '#101010',
-          surface: '#1C1C1C',
+          bg:      '#FFFFFF',
+          surface: '#FAF7F0',
           accent:  '#D4AF37',
           dark:    '#B8912C',
-          muted:   '#E8E8E8',
-          border:  '#2A2A2A',
+          muted:   '#4A463E',
+          border:  '#E6DECB',
         },
       },
       fontFamily: {

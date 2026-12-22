@@ -14,20 +14,20 @@ export default function ServiceCTA({ serviceLabel }) {
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.6 }}
       className="p-8 md:p-12 text-center"
-      style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+      style={{ background: '#FAF7F0', border: '1px solid #E6DECB' }}
     >
       <p
         className="font-display text-xs font-semibold tracking-[0.22em] uppercase mb-3"
-        style={{ color: '#D4AF37' }}
+        style={{ color: '#8C6A1F' }}
       >
         Bạn Cần Tư Vấn Dịch Vụ?
       </p>
-      <h3 className="font-display font-bold text-white text-2xl md:text-3xl mb-3">
+      <h3 className="font-display font-bold text-[#1A1A1A] text-2xl md:text-3xl mb-3">
         {serviceLabel
-          ? <>Tư Vấn <span style={{ color: '#D4AF37' }}>{serviceLabel}</span></>
+          ? <>Tư Vấn <span style={{ color: '#8C6A1F' }}>{serviceLabel}</span></>
           : 'Liên Hệ Tư Vấn'}
       </h3>
-      <p className="mb-8 max-w-lg mx-auto leading-relaxed" style={{ color: '#E8E8E8' }}>
+      <p className="mb-8 max-w-lg mx-auto leading-relaxed" style={{ color: '#4A463E' }}>
         Liên hệ SaiGon AutoArt để được tư vấn giải pháp phù hợp với xe của bạn — không phát sinh chi phí ngoài cam kết.
       </p>
       <Link to="/lien-he" className="btn-primary inline-flex">

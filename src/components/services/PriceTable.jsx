@@ -14,7 +14,7 @@ export default function PriceTable({ prices = [], note, serviceLabel }) {
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.6 }}
     >
-      <div className="overflow-hidden" style={{ border: '1px solid #2A2A2A' }}>
+      <div className="overflow-hidden" style={{ border: '1px solid #E6DECB' }}>
         {/* Table header */}
         <div
           className="flex justify-between px-6 py-3"
@@ -34,14 +34,14 @@ export default function PriceTable({ prices = [], note, serviceLabel }) {
             key={i}
             className="flex justify-between items-center px-6 py-4 transition-colors duration-200"
             style={{
-              background: i % 2 === 0 ? '#101010' : '#1C1C1C',
-              borderTop: '1px solid #2A2A2A',
+              background: i % 2 === 0 ? '#FFFFFF' : '#FAF7F0',
+              borderTop: '1px solid #E6DECB',
             }}
           >
-            <span className="text-sm text-white/90">{row.item}</span>
+            <span className="text-sm text-[#1A1A1A]/90">{row.item}</span>
             <span
               className="text-sm font-display font-semibold tracking-wide shrink-0 ml-6"
-              style={{ color: row.price === 'Liên hệ' ? '#D4AF37' : '#fff' }}
+              style={{ color: row.price === 'Liên hệ' ? '#8C6A1F' : '#1A1A1A' }}
             >
               {row.price}
             </span>
@@ -50,7 +50,7 @@ export default function PriceTable({ prices = [], note, serviceLabel }) {
       </div>
 
       {note && (
-        <p className="mt-3 text-xs italic" style={{ color: '#E8E8E8' }}>
+        <p className="mt-3 text-xs italic" style={{ color: '#4A463E' }}>
           * {note}
         </p>
       )}

@@ -32,7 +32,7 @@ export default function DataTable({
       {/* Demo badge */}
       <div className="mb-3 flex items-center gap-2">
         <DemoBadge variant="data" />
-        <span className="text-[11px]" style={{ color: '#E8E8E8' }}>
+        <span className="text-[11px]" style={{ color: '#4A463E' }}>
           Dữ liệu mẫu – chủ dự án cập nhật giá chính xác trước khi ra mắt.
         </span>
       </div>
@@ -42,7 +42,7 @@ export default function DataTable({
         <table
           id={tableId}
           className="w-full text-sm border-collapse"
-          style={{ minWidth: '480px', background: '#1C1C1C' }}
+          style={{ minWidth: '480px', background: '#FAF7F0' }}
           aria-label={caption || 'Bảng dữ liệu dịch vụ'}
         >
           {caption && (
@@ -56,7 +56,7 @@ export default function DataTable({
                   scope="col"
                   className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-wider"
                   style={{
-                    color: '#E8E8E8',
+                    color: '#4A463E',
                     width: col.width || 'auto',
                     whiteSpace: 'nowrap',
                   }}
@@ -79,12 +79,12 @@ export default function DataTable({
                   onMouseEnter={() => setHoveredRow(i)}
                   onMouseLeave={() => setHoveredRow(null)}
                   style={{
-                    borderBottom: '1px solid #2A2A2A',
+                    borderBottom: '1px solid #E6DECB',
                     background:
                       isHighlighted
                         ? 'rgba(212,175,55,0.07)'
                         : hoveredRow === i
-                        ? 'rgba(255,255,255,0.03)'
+                        ? 'rgba(26,26,26,0.03)'
                         : 'transparent',
                     transition: 'background 150ms',
                   }}
@@ -94,7 +94,7 @@ export default function DataTable({
                       key={col.key}
                       className="px-4 py-3 align-top"
                       style={{
-                        color: col.key === 'price' ? '#FFFFFF' : '#E8E8E8',
+                        color: col.key === 'price' ? '#1A1A1A' : '#4A463E',
                         fontWeight: col.key === 'price' ? 600 : 400,
                       }}
                     >
@@ -107,7 +107,7 @@ export default function DataTable({
                       to="/lien-he"
                       className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1.5 transition-colors duration-200"
                       style={{
-                        color: '#D4AF37',
+                        color: '#8C6A1F',
                         border: '1px solid rgba(212,175,55,0.4)',
                       }}
                       onMouseEnter={(e) => {
@@ -116,7 +116,7 @@ export default function DataTable({
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.background = 'transparent'
-                        e.currentTarget.style.color = '#D4AF37'
+                        e.currentTarget.style.color = '#8C6A1F'
                       }}
                       aria-label={`Hỏi giá: ${row[columns[0]?.key] ?? ''}`}
                     >
@@ -132,7 +132,7 @@ export default function DataTable({
                 <td
                   colSpan={columns.length + 1}
                   className="px-4 py-6 text-center"
-                  style={{ color: '#E8E8E8' }}
+                  style={{ color: '#4A463E' }}
                 >
                   Chưa có dữ liệu.
                 </td>

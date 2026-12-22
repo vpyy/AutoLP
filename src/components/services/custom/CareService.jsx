@@ -37,7 +37,7 @@ function CareStepCard({ step, index }) {
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.5, delay: index * 0.06 }}
       className="relative overflow-hidden"
-      style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+      style={{ background: '#FAF7F0', border: '1px solid #E6DECB' }}
     >
       {/* Ảnh minh họa */}
       <div className="relative overflow-hidden" style={{ aspectRatio: '16/9' }}>
@@ -71,11 +71,11 @@ function CareStepCard({ step, index }) {
       {/* Nội dung */}
       <div className="p-4">
         <h3
-          className="font-display font-bold text-white text-sm md:text-base leading-tight mb-1.5"
+          className="font-display font-bold text-[#1A1A1A] text-sm md:text-base leading-tight mb-1.5"
         >
           {step.title}
         </h3>
-        <p className="text-xs md:text-sm leading-relaxed" style={{ color: '#E8E8E8' }}>
+        <p className="text-xs md:text-sm leading-relaxed" style={{ color: '#4A463E' }}>
           {step.description}
         </p>
       </div>
@@ -147,27 +147,27 @@ export default function CareService({ service }) {
                 title={service.label}
                 className="mb-6"
               />
-              <p className="leading-relaxed whitespace-pre-line" style={{ color: '#E8E8E8', lineHeight: 1.8 }}>
+              <p className="leading-relaxed whitespace-pre-line" style={{ color: '#4A463E', lineHeight: 1.8 }}>
                 {service.intro}
               </p>
               {service.target && (
-                <p className="mt-4 text-sm italic" style={{ color: '#E8E8E8' }}>
-                  <span className="font-semibold text-white">Phù hợp cho: </span>{service.target}
+                <p className="mt-4 text-sm italic" style={{ color: '#4A463E' }}>
+                  <span className="font-semibold text-[#1A1A1A]">Phù hợp cho: </span>{service.target}
                 </p>
               )}
             </div>
             {service.benefits?.length > 0 && (
               <div
                 className="p-6 lg:p-8"
-                style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+                style={{ background: '#FAF7F0', border: '1px solid #E6DECB' }}
               >
-                <p className="font-display font-semibold text-white text-sm tracking-widest uppercase mb-5">
+                <p className="font-display font-semibold text-[#1A1A1A] text-sm tracking-widest uppercase mb-5">
                   Lợi Ích Nổi Bật
                 </p>
                 <ul className="space-y-3">
                   {service.benefits.map((b, i) => (
-                    <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#E8E8E8' }}>
-                      <span className="shrink-0 mt-0.5" style={{ color: '#D4AF37', fontWeight: 'bold' }}>✓</span>
+                    <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#4A463E' }}>
+                      <span className="shrink-0 mt-0.5" style={{ color: '#8C6A1F', fontWeight: 'bold' }}>✓</span>
                       {b}
                     </li>
                   ))}
@@ -183,12 +183,12 @@ export default function CareService({ service }) {
             <div>
               <h2
                 id="care-steps-heading"
-                className="font-display font-bold text-white text-xl md:text-2xl uppercase tracking-widest"
+                className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl uppercase tracking-widest"
               >
                 Quy Trình Chăm Sóc{' '}
-                <span style={{ color: '#D4AF37' }}>8 Bước</span>
+                <span style={{ color: '#8C6A1F' }}>8 Bước</span>
               </h2>
-              <p className="mt-1 text-xs" style={{ color: '#E8E8E8' }}>
+              <p className="mt-1 text-xs" style={{ color: '#4A463E' }}>
                 Quy trình tham khảo – chủ dự án xác nhận trước khi ra mắt.
               </p>
             </div>
@@ -204,7 +204,7 @@ export default function CareService({ service }) {
 
           {/* CTA nhỏ sau bước 8 */}
           <div className="mt-8 text-center">
-            <p className="text-sm mb-2" style={{ color: '#E8E8E8' }}>
+            <p className="text-sm mb-2" style={{ color: '#4A463E' }}>
               Muốn đặt lịch chăm sóc xe?
             </p>
           </div>
@@ -219,9 +219,9 @@ export default function CareService({ service }) {
         >
           <h2
             id="care-table-heading"
-            className="font-display font-bold text-white text-xl md:text-2xl mb-4 uppercase tracking-widest"
+            className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-4 uppercase tracking-widest"
           >
-            Gói Dịch Vụ <span style={{ color: '#D4AF37' }}>Detailing</span>
+            Gói Dịch Vụ <span style={{ color: '#8C6A1F' }}>Detailing</span>
           </h2>
           <DataTable
             columns={CARE_TABLE_COLUMNS}

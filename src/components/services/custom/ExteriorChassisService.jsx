@@ -88,27 +88,27 @@ export default function ExteriorChassisService({ service }) {
               title={service.label}
               className="mb-6"
             />
-            <p className="leading-relaxed whitespace-pre-line" style={{ color: '#E8E8E8', lineHeight: 1.8 }}>
+            <p className="leading-relaxed whitespace-pre-line" style={{ color: '#4A463E', lineHeight: 1.8 }}>
               {service.intro}
             </p>
             {service.target && (
-              <p className="mt-4 text-sm italic" style={{ color: '#E8E8E8' }}>
-                <span className="font-semibold text-white">Phù hợp cho: </span>{service.target}
+              <p className="mt-4 text-sm italic" style={{ color: '#4A463E' }}>
+                <span className="font-semibold text-[#1A1A1A]">Phù hợp cho: </span>{service.target}
               </p>
             )}
           </div>
           {service.benefits?.length > 0 && (
             <div
               className="p-6 lg:p-8"
-              style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+              style={{ background: '#FAF7F0', border: '1px solid #E6DECB' }}
             >
-              <p className="font-display font-semibold text-white text-sm tracking-widest uppercase mb-5">
+              <p className="font-display font-semibold text-[#1A1A1A] text-sm tracking-widest uppercase mb-5">
                 Lợi Ích Nổi Bật
               </p>
               <ul className="space-y-3">
                 {service.benefits.map((b, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#E8E8E8' }}>
-                    <span className="shrink-0 mt-0.5" style={{ color: '#D4AF37', fontWeight: 'bold' }}>✓</span>
+                  <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#4A463E' }}>
+                    <span className="shrink-0 mt-0.5" style={{ color: '#8C6A1F', fontWeight: 'bold' }}>✓</span>
                     {b}
                   </li>
                 ))}
@@ -120,14 +120,14 @@ export default function ExteriorChassisService({ service }) {
         {/* C. Nhóm KHUNG GẦM */}
         <motion.section {...fadeUp} aria-labelledby="chassis-heading">
           <div className="mb-6 flex items-center gap-4">
-            <div className="h-px flex-1" style={{ background: '#2A2A2A' }} />
+            <div className="h-px flex-1" style={{ background: '#E6DECB' }} />
             <h2
               id="chassis-heading"
-              className="font-display font-bold text-white text-xl uppercase tracking-widest"
+              className="font-display font-bold text-[#1A1A1A] text-xl uppercase tracking-widest"
             >
               Khung Gầm
             </h2>
-            <div className="h-px flex-1" style={{ background: '#2A2A2A' }} />
+            <div className="h-px flex-1" style={{ background: '#E6DECB' }} />
           </div>
           <CategoryImageStrip
             categories={CHASSIS_CATEGORIES}
@@ -139,14 +139,14 @@ export default function ExteriorChassisService({ service }) {
         {/* B2. Nhóm NGOẠI THẤT */}
         <motion.section {...fadeUp} aria-labelledby="exterior-heading">
           <div className="mb-6 flex items-center gap-4">
-            <div className="h-px flex-1" style={{ background: '#2A2A2A' }} />
+            <div className="h-px flex-1" style={{ background: '#E6DECB' }} />
             <h2
               id="exterior-heading"
-              className="font-display font-bold text-white text-xl uppercase tracking-widest"
+              className="font-display font-bold text-[#1A1A1A] text-xl uppercase tracking-widest"
             >
               Ngoại Thất
             </h2>
-            <div className="h-px flex-1" style={{ background: '#2A2A2A' }} />
+            <div className="h-px flex-1" style={{ background: '#E6DECB' }} />
           </div>
 
           {/* Badge "Được quan tâm nhiều" cho mâm&lốp và đèn */}
@@ -157,7 +157,7 @@ export default function ExteriorChassisService({ service }) {
                 className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1"
                 style={{
                   background: 'rgba(212,175,55,0.12)',
-                  color: '#D4AF37',
+                  color: '#8C6A1F',
                   border: '1px solid rgba(212,175,55,0.35)',
                 }}
               >
@@ -182,10 +182,10 @@ export default function ExteriorChassisService({ service }) {
         >
           <h2
             id="exterior-table-heading"
-            className="font-display font-bold text-white text-xl md:text-2xl mb-4 uppercase tracking-widest"
+            className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-4 uppercase tracking-widest"
           >
             Hãng & Sản Phẩm{' '}
-            <span style={{ color: '#D4AF37' }}>
+            <span style={{ color: '#8C6A1F' }}>
               {activeCatInfo ? `– ${activeCatInfo.name}` : 'Tham Khảo'}
             </span>
           </h2>
