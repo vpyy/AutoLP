@@ -17,14 +17,17 @@ export default function PriceTable({ prices = [], note, serviceLabel }) {
       <div className="overflow-hidden" style={{ border: '1px solid #2A2A2A' }}>
         {/* Table header */}
         <div
-          className="flex justify-between px-6 py-3"
+          className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] gap-x-4 px-6 py-3"
           style={{ background: '#D71920' }}
         >
           <span className="font-display font-semibold text-sm tracking-widest uppercase text-white">
             Hạng Mục
           </span>
-          <span className="font-display font-semibold text-sm tracking-widest uppercase text-white">
-            Báo Giá
+          <span className="hidden sm:block font-display font-semibold text-sm tracking-widest uppercase text-white">
+            Mô Tả
+          </span>
+          <span className="font-display font-semibold text-sm tracking-widest uppercase text-white text-right">
+            Giá
           </span>
         </div>
 
@@ -32,18 +35,24 @@ export default function PriceTable({ prices = [], note, serviceLabel }) {
         {prices.map((row, i) => (
           <div
             key={i}
-            className="flex justify-between items-center px-6 py-4 transition-colors duration-200"
+            className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] gap-x-4 gap-y-1 px-6 py-4 items-start transition-colors duration-200"
             style={{
               background: i % 2 === 0 ? '#101010' : '#1C1C1C',
               borderTop: '1px solid #2A2A2A',
             }}
           >
-            <span className="text-sm text-white/90">{row.item}</span>
+            <span className="text-sm text-white/90 order-1">{row.item}</span>
             <span
-              className="text-sm font-display font-semibold tracking-wide shrink-0 ml-6"
-              style={{ color: row.price === 'Liên hệ' ? '#D71920' : '#fff' }}
+              className="text-sm leading-relaxed order-3 sm:order-2 col-span-2 sm:col-span-1"
+              style={{ color: '#A3A3A3' }}
             >
-              {row.price}
+              {row.description || '—'}
+            </span>
+            <span
+              className="text-sm font-display font-semibold tracking-wide whitespace-nowrap order-2 sm:order-3 text-right"
+              style={{ color: row.price === 'Liên hệ' ? '#D71920' : '#FFFFFF' }}
+            >
+              {row.price ?? 'Liên hệ'}
             </span>
           </div>
         ))}
