@@ -176,3 +176,62 @@ export const SOUNDDEADENING_CATEGORIES = [
     imageAlt: 'Cách âm cốp xe ô tô – ảnh minh họa',
   },
 ]
+
+export const SOUNDDEADENING_TABLE_COLUMNS = [
+  { key: 'location', label: 'Vị trí' },
+  { key: 'material', label: 'Chất liệu' },
+  { key: 'package', label: 'Gói' },
+  { key: 'price', label: 'Giá' },
+]
+
+export const SOUNDDEADENING_TABLE_ROWS = [
+  {
+    group: 'san-cach-am',
+    location: 'Cách âm sàn xe',
+    material: 'Bitumen Noico 2mm / STP',
+    package: 'Sàn toàn bộ xe',
+    price: 'Liên hệ',
+  },
+  {
+    group: 'san-cach-am',
+    location: 'Cách âm sàn – Gói cơ bản',
+    material: 'Bitumen tiêu chuẩn',
+    package: 'Các vị trí chủ lực',
+    price: 'Liên hệ',
+  },
+  {
+    group: 'cua-cach-am',
+    location: 'Cách âm cánh cửa (4 cửa)',
+    material: 'Bitumen Noico / Dynamat',
+    package: 'Bộ 4 cánh cửa',
+    price: 'Liên hệ',
+  },
+  {
+    group: 'tran-cach-am',
+    location: 'Cách âm trần xe',
+    material: 'Vật liệu bitumen + foam',
+    package: 'Trần toàn bộ',
+    price: 'Liên hệ',
+  },
+  {
+    group: 'capo-cach-am',
+    location: 'Cách âm capo',
+    material: 'Bitumen Noico 2mm',
+    package: 'Capo & vách động cơ',
+    price: 'Liên hệ',
+  },
+  {
+    group: 'hoc-banh-cach-am',
+    location: 'Cách âm hốc bánh',
+    material: 'Bitumen + foam chống nước',
+    package: 'Bộ 4 bánh',
+    price: 'Liên hệ',
+  },
+  {
+    group: 'cop-cach-am',
+    location: 'Cách âm cốp xe',
+    material: 'Bitumen Noico',
+    package: 'Cốp toàn bộ',
+    price: 'Liên hệ',
+  },
+]

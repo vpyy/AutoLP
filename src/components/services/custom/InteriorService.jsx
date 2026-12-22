@@ -13,6 +13,8 @@ import {
   INTERIOR_TABLE_COLUMNS,
   INTERIOR_TABLE_ROWS,
   SOUNDDEADENING_CATEGORIES,
+  SOUNDDEADENING_TABLE_COLUMNS,
+  SOUNDDEADENING_TABLE_ROWS,
 } from '../../../data/services/interior'
 
 const fadeUp = {
@@ -33,6 +35,9 @@ export default function InteriorService({ service }) {
       }, 50)
     }
   }
+
+  // Lấy nhãn nhóm hiện tại
+  const activeCategoryInfo = [...INTERIOR_CATEGORIES.filter(c => !c.id.includes('cach-am')), ...SOUNDDEADENING_CATEGORIES].find((c) => c.id === activeCategory)
 
   return (
     <div>
@@ -112,51 +117,29 @@ export default function InteriorService({ service }) {
           )}
         </motion.div>
 
-        {/* C. Dải ảnh hạng mục */}
+        {/* C. Dải ảnh hạng mục NỘI THẤT */}
         <motion.section {...fadeUp} aria-labelledby="interior-cats-heading">
-          <h2
-            id="interior-cats-heading"
-            className="font-display font-bold text-white text-xl md:text-2xl mb-6 uppercase tracking-widest"
-          >
-            Hạng Mục <span style={{ color: '#D71920' }}>Nội Thất</span>
-          </h2>
+          <div className="mb-6 flex items-center gap-4">
+            <div className="h-px flex-1" style={{ background: '#2A2A2A' }} />
+            <h2
+              id="interior-cats-heading"
+              className="font-display font-bold text-white text-xl uppercase tracking-widest whitespace-nowrap"
+            >
+              Nội Thất
+            </h2>
+            <div className="h-px flex-1" style={{ background: '#2A2A2A' }} />
+          </div>
           <p className="mb-4 text-sm italic" style={{ color: '#A3A3A3' }}>
-            Tại tab này, trọng tâm là <strong className="text-white">chất liệu</strong> — không phải hãng. Bọc da Nappa khác biệt hoàn toàn với da PU về cảm giác và độ bền; sàn gỗ Limousine cắt CNC khác hẳn thảm generic.
+            Trọng tâm là <strong className="text-white">chất liệu</strong> — không phải hãng. Bọc da Nappa khác biệt hoàn toàn với da PU về cảm giác và độ bền; sàn gỗ Limousine cắt CNC khác hẳn thảm generic.
           </p>
           <CategoryImageStrip
-            categories={INTERIOR_CATEGORIES}
+            categories={INTERIOR_CATEGORIES.filter(c => !c.id.includes('cach-am'))}
             activeId={activeCategory}
             onSelect={handleCategorySelect}
           />
         </motion.section>
 
-        {/* D. Bảng DataTable */}
-        <motion.section
-          {...fadeUp}
-          id="interior-table"
-          aria-labelledby="interior-table-heading"
-          style={{ scrollMarginTop: '100px' }}
-        >
-          <h2
-            id="interior-table-heading"
-            className="font-display font-bold text-white text-xl md:text-2xl mb-4 uppercase tracking-widest"
-          >
-            Chất Liệu & Gói{' '}
-            <span style={{ color: '#D71920' }}>
-              {activeCategory
-                ? `– ${INTERIOR_CATEGORIES.find((c) => c.id === activeCategory)?.name ?? ''}`
-                : 'Nội Thất'}
-            </span>
-          </h2>
-          <DataTable
-            columns={INTERIOR_TABLE_COLUMNS}
-            rows={INTERIOR_TABLE_ROWS}
-            highlightGroup={activeCategory}
-            caption="Bảng chất liệu, gói nội thất và cách âm tham khảo"
-          />
-        </motion.section>
-
-        {/* E. Cách âm */}
+        {/* D. Dải ảnh CÁCH ÂM – ngay dưới Nội thất */}
         <motion.section {...fadeUp} aria-labelledby="sounddeadening-heading">
           <div className="mb-6 flex items-center gap-4">
             <div className="h-px flex-1" style={{ background: '#2A2A2A' }} />
@@ -169,7 +152,7 @@ export default function InteriorService({ service }) {
             <div className="h-px flex-1" style={{ background: '#2A2A2A' }} />
           </div>
           <p className="mb-4 text-sm leading-relaxed" style={{ color: '#A3A3A3' }}>
-            Chọn vị trí để xem thông tin gói cách âm tương ứng bên trên bảng.
+            Chọn hạng mục để xem thông tin gói cách âm trong bảng bên dưới.
           </p>
           <CategoryImageStrip
             categories={SOUNDDEADENING_CATEGORIES}
@@ -178,7 +161,31 @@ export default function InteriorService({ service }) {
           />
         </motion.section>
 
-        {/* F. CTA */}
+        {/* E. Bảng DataTable CHUNG (NỘI THẤT + CÁCH ÂM) */}
+        <motion.section
+          {...fadeUp}
+          id="interior-table"
+          aria-labelledby="interior-table-heading"
+          style={{ scrollMarginTop: '100px' }}
+        >
+          <h2
+            id="interior-table-heading"
+            className="font-display font-bold text-white text-xl md:text-2xl mb-4 uppercase tracking-widest"
+          >
+            Chất Liệu & Gói{' '}
+            <span style={{ color: '#D71920' }}>
+              {activeCategoryInfo ? `– ${activeCategoryInfo.name}` : 'Nội Thất & Cách Âm'}
+            </span>
+          </h2>
+          <DataTable
+            columns={activeCategory?.includes('cach-am') ? SOUNDDEADENING_TABLE_COLUMNS : INTERIOR_TABLE_COLUMNS}
+            rows={activeCategory?.includes('cach-am') ? SOUNDDEADENING_TABLE_ROWS : INTERIOR_TABLE_ROWS}
+            highlightGroup={activeCategory}
+            caption="Bảng chất liệu, gói nội thất và cách âm tham khảo"
+          />
+        </motion.section>
+
+        {/* G. CTA */}
         <ServiceCTA serviceLabel={service.label} />
       </div>
     </div>
