@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import SeoHead from '../components/common/SeoHead'
 import ServiceTabs from '../components/services/ServiceTabs'
 import ServiceContent from '../components/services/ServiceContent'
+import BrandMarquee from '../components/common/BrandMarquee'
 import { SERVICE_TABS } from '../data/services'
 import { SEO_CONFIG } from '../utils/seoConfig'
 
@@ -47,6 +48,8 @@ export default function Services() {
         activeId={activeTab}
         onChange={handleTabChange}
       />
+
+      <BrandMarquee />
 
       {/* Panel */}
       <div
