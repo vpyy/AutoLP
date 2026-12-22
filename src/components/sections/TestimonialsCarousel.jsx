@@ -1,12 +1,14 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
 import { Star } from 'lucide-react'
 import SectionTitle from '../common/SectionTitle'
 import { TESTIMONIALS } from '../../data/testimonials'
 
+const GAP = 20 // = gap-5
+
 const TestimonialCard = ({ testimonial }) => (
   <div
-    className="p-5 text-center"
+    className="p-5 text-center h-full"
     style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
   >
     {/* Avatar */}
@@ -53,34 +55,54 @@ const TestimonialCard = ({ testimonial }) => (
 )
 
 export default function TestimonialsCarousel() {
-  const [current, setCurrent] = useState(0)
-  const [direction, setDirection] = useState(1)
+  const N = TESTIMONIALS.length
+  const viewportRef = useRef(null)
+  const [width, setWidth] = useState(0)
+  const [index, setIndex] = useState(0)
+  const [instant, setInstant] = useState(false)
 
-  // Auto-rotate every 5 seconds
+  // Đo bề rộng khung để tính kích thước card (sm trở lên: 2 card, nhỏ hơn: 1 card)
+  useEffect(() => {
+    const el = viewportRef.current
+    if (!el) return
+    const update = () => setWidth(el.clientWidth)
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  const perView = width >= 640 ? 2 : 1
+  const cardWidth = width ? (width - GAP * (perView - 1)) / perView : 0
+  const step = cardWidth + GAP
+
+  // Nối thêm các card đầu vào cuối dải để trượt vòng liền mạch
+  const extended = [...TESTIMONIALS, ...TESTIMONIALS.slice(0, perView)]
+
+  // Tự trượt mỗi 5 giây, mỗi lần 1 card
   useEffect(() => {
     const interval = setInterval(() => {
-      setDirection(1)
-      setCurrent((prev) => (prev + 1) % TESTIMONIALS.length)
+      setIndex((prev) => prev + 1)
     }, 5000)
     return () => clearInterval(interval)
   }, [])
 
-  const slideVariants = {
-    enter: (dir) => ({
-      x: dir > 0 ? 500 : -500,
-      opacity: 0,
-    }),
-    center: {
-      zIndex: 1,
-      x: 0,
-      opacity: 1,
-    },
-    exit: (dir) => ({
-      zIndex: 0,
-      x: dir > 0 ? -500 : 500,
-      opacity: 0,
-    }),
+  // Sau khi bật "nhảy tức thì" về đầu thì tắt lại ở khung hình kế
+  useEffect(() => {
+    if (!instant) return
+    const id = requestAnimationFrame(() => setInstant(false))
+    return () => cancelAnimationFrame(id)
+  }, [instant])
+
+  // Khi trượt tới đoạn nối thêm thì nhảy ngầm về đầu (nhìn giống hệt nên không thấy giật)
+  const handleAnimationComplete = () => {
+    if (index >= N) {
+      setInstant(true)
+      setIndex(0)
+    }
   }
+
+  const current = index % N
 
   return (
     <section style={{ background: '#101010', paddingTop: '3rem', paddingBottom: '3rem' }}>
@@ -100,39 +122,43 @@ export default function TestimonialsCarousel() {
         </motion.div>
 
         {/* Carousel Slider */}
-        <div className="mt-10 overflow-hidden">
-          <AnimatePresence mode="wait" initial={false} custom={direction}>
+        <div className="mt-10 overflow-hidden" ref={viewportRef}>
+          {width > 0 && (
             <motion.div
-              key={current}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{
-                x: { type: 'spring', stiffness: 300, damping: 30 },
-                opacity: { duration: 0.3 },
-              }}
-              className="grid sm:grid-cols-2 gap-5"
+              className="flex"
+              style={{ gap: GAP }}
+              animate={{ x: -index * step }}
+              transition={
+                instant
+                  ? { duration: 0 }
+                  : { type: 'spring', stiffness: 300, damping: 30 }
+              }
+              onAnimationComplete={handleAnimationComplete}
             >
-              <TestimonialCard testimonial={TESTIMONIALS[current]} />
-              <TestimonialCard testimonial={TESTIMONIALS[(current + 1) % TESTIMONIALS.length]} />
+              {extended.map((t, i) => (
+                <div key={i} style={{ width: cardWidth, flexShrink: 0 }}>
+                  <TestimonialCard testimonial={t} />
+                </div>
+              ))}
             </motion.div>
-          </AnimatePresence>
+          )}
         </div>
 
         {/* Indicators */}
         <div className="flex justify-center gap-2 mt-8 flex-wrap">
-          {TESTIMONIALS.map((_, i) => (
-            <div
-              key={i}
-              className="h-1 rounded-full transition-all duration-300"
-              style={{
-                background: i === current || i === (current + 1) % TESTIMONIALS.length ? '#D71920' : '#2A2A2A',
-                width: i === current || i === (current + 1) % TESTIMONIALS.length ? '20px' : '6px',
-              }}
-            />
-          ))}
+          {TESTIMONIALS.map((_, i) => {
+            const active = i === current || i === (current + 1) % N
+            return (
+              <div
+                key={i}
+                className="h-1 rounded-full transition-all duration-300"
+                style={{
+                  background: active ? '#D71920' : '#2A2A2A',
+                  width: active ? '20px' : '6px',
+                }}
+              />
+            )
+          })}
         </div>
       </div>
     </section>

@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import SeoHead from '../components/common/SeoHead'
 import ServiceTabs from '../components/services/ServiceTabs'
 import ServiceContent from '../components/services/ServiceContent'
 import { SERVICE_TABS } from '../data/services'
+import { SEO_CONFIG } from '../utils/seoConfig'
 
 const DEFAULT_TAB = SERVICE_TABS[0].slug
 
@@ -34,11 +36,7 @@ export default function Services() {
 
   return (
     <>
-      <title>Dịch Vụ – SaiGon AutoArt | Phim Cách Nhiệt, PPF, Wrap, Âm Thanh, Nội Thất</title>
-      <meta
-        name="description"
-        content="8 dịch vụ nâng cấp ô tô chuyên nghiệp tại SaiGon AutoArt: phim cách nhiệt, dán PPF, wrap đổi màu, âm thanh, nội thất, ngoại thất, màn hình và cách âm."
-      />
+      <SeoHead {...SEO_CONFIG.services} />
 
       {/* Offset cho navbar fixed – tab strip là element đầu tiên */}
       <div className="pt-16 md:pt-20" />

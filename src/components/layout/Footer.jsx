@@ -14,10 +14,10 @@ const SERVICES_QUICK = [
   { label: 'Dán PPF',         hash: '#ppf' },
   { label: 'Wrap Đổi Màu',   hash: '#wrap' },
   { label: 'Âm Thanh Ô Tô',  hash: '#am-thanh' },
-  { label: 'Nội Thất',        hash: '#noi-that' },
-  { label: 'Ngoại Thất',      hash: '#ngoai-that' },
-  { label: 'Màn Hình',        hash: '#man-hinh' },
-  { label: 'Cách Âm',         hash: '#cach-am' },
+  { label: 'Nội Thất & Cách Âm',        hash: '#noi-that' },
+  { label: 'Ngoại Thất & Khung Gầm',      hash: '#ngoai-that' },
+  { label: 'Phụ kiện & Thiết Bị',        hash: '#man-hinh' },
+  { label: 'Detailing',         hash: '#cach-am' },
 ]
 
 export default function Footer() {

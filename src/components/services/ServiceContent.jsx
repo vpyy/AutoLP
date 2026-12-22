@@ -1,16 +1,54 @@
 /**
  * ServiceContent – renders the full content block for one service tab.
  * Sections: banner, intro, products, price table, gallery images, CTA.
+ *
+ * Tab 1–3 (phim-cach-nhiet, ppf, wrap): layout cũ + thêm section dải ảnh thương hiệu để lọc bảng giá.
+ * Tab 4–8: dispatch sang component riêng trong custom/.
  */
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, Phone } from 'lucide-react'
 import ProductCard from './ProductCard'
 import PriceTable from './PriceTable'
 import SectionTitle from '../common/SectionTitle'
+import BrandFilter from './custom/BrandFilter'
+
+// --- Import các component tùy chỉnh cho tab 4–8 ---
+import AudioService from './custom/AudioService'
+import InteriorService from './custom/InteriorService'
+import ExteriorChassisService from './custom/ExteriorChassisService'
+import AccessoriesService from './custom/AccessoriesService'
+import CareService from './custom/CareService'
+
+/** Tab 4–8 dùng layout riêng */
+const CUSTOM_TAB_IDS = ['am-thanh', 'noi-that', 'ngoai-that', 'man-hinh', 'cach-am']
+
+const CUSTOM_COMPONENTS = {
+  'am-thanh': AudioService,
+  'noi-that': InteriorService,
+  'ngoai-that': ExteriorChassisService,
+  'man-hinh': AccessoriesService,
+  'cach-am': CareService,
+}
+
+const fadeUp = {
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-60px' },
+  transition: { duration: 0.6 },
+}
 
 export default function ServiceContent({ service }) {
+  const [activeBrand, setActiveBrand] = useState(null)
+
   if (!service) return null
+
+  // --- Dispatch cho tab 4–8 ---
+  if (CUSTOM_TAB_IDS.includes(service.id)) {
+    const CustomComponent = CUSTOM_COMPONENTS[service.id]
+    return <CustomComponent service={service} />
+  }
 
   const fadeUp = {
     initial: { opacity: 0, y: 28 },
@@ -97,12 +135,29 @@ export default function ServiceContent({ service }) {
           </motion.div>
         )}
 
-        {/* D. Price Table */}
+        {/* D. Price Table with Brand Filter */}
         {service.prices?.length > 0 && (
           <motion.div {...fadeUp}>
-            <SectionTitle label="Bảng Giá" title="Tham Khảo" titleAccent="Dịch Vụ" className="mb-10" />
-            <div className="max-w-2xl">
-              <PriceTable prices={service.prices} note={service.priceNote} serviceLabel={service.label} />
+            <SectionTitle label="Bảng Giá" title="Tham Khảo" titleAccent="Dịch Vụ" className="mb-8" />
+            
+            {/* Brand Filter */}
+            {service.brands?.length > 0 && (
+              <div className="mb-8 pb-6" style={{ borderBottom: '1px solid #2A2A2A' }}>
+                <BrandFilter
+                  brands={service.brands}
+                  activeId={activeBrand}
+                  onSelect={setActiveBrand}
+                />
+              </div>
+            )}
+
+            {/* Price Table – Full width, responsive */}
+            <div className="w-full overflow-x-auto">
+              <PriceTable 
+                prices={service.prices.filter(p => !activeBrand || p.brand === service.brands.find(b => b.id === activeBrand)?.name)} 
+                note={service.priceNote} 
+                serviceLabel={service.label} 
+              />
             </div>
           </motion.div>
         )}

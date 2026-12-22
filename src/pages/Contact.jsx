@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion'
 import { MapPin, Phone, Clock, Facebook, MessageCircle, ExternalLink, Info, ArrowRight } from 'lucide-react'
+import SeoHead from '../components/common/SeoHead'
 import PageBanner from '../components/common/PageBanner'
 import SectionTitle from '../components/common/SectionTitle'
 import { CONTACT_INFO } from '../data/contact'
+import { SEO_CONFIG } from '../utils/seoConfig'
 import logoSGAA from '../data/sgaa_logo.png'
 
 const QUICK_CHANNELS = [
@@ -71,10 +73,9 @@ export default function Contact() {
 
   return (
     <>
-      <title>Liên Hệ – SaiGon AutoArt | Đặt Lịch Tư Vấn</title>
-      <meta name="description" content="Liên hệ SaiGon AutoArt qua hotline, Zalo, Facebook hoặc chỉ đường. Tư vấn dịch vụ nâng cấp xe nhanh chóng và minh bạch." />
+      <SeoHead {...SEO_CONFIG.contact} />
 
-     <PageBanner
+      <PageBanner
   label="Contact Us"
   title={<>LIÊN HỆ<br /></>}
   titleAccent="NHANH CHÓNG"

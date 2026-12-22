@@ -1,10 +1,12 @@
 import { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ZoomIn } from 'lucide-react'
+import SeoHead from '../components/common/SeoHead'
 import PageBanner from '../components/common/PageBanner'
 import Lightbox from '../components/ui/Lightbox'
 import TestimonialsCarousel from '../components/sections/TestimonialsCarousel'
 import { GALLERY_ITEMS, GALLERY_CATEGORIES } from '../data/gallery'
+import { SEO_CONFIG } from '../utils/seoConfig'
 
 function GalleryItem({ item, index, onClick }) {
   const aspectMap = { wide: '16/8', tall: '3/4', normal: '4/3' }
@@ -67,8 +69,7 @@ export default function Gallery() {
 
   return (
     <>
-      <title>Thư Viện Hình Ảnh – SaiGon AutoArt</title>
-      <meta name="description" content="Thư viện hình ảnh thi công thực tế của SaiGon AutoArt: phim cách nhiệt, PPF, wrap, nội thất, ngoại thất và nhiều hơn nữa." />
+      <SeoHead {...SEO_CONFIG.gallery} />
 
       <PageBanner
         label="Our Gallery"

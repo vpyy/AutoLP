@@ -6,13 +6,16 @@ import {
   MapPin, Phone, Clock, ExternalLink,
   ShieldCheck, Wrench, BadgeCheck, Users, Gem, HeartHandshake,
 } from 'lucide-react'
+import SeoHead from '../components/common/SeoHead'
 import SectionTitle from '../components/common/SectionTitle'
 import { CONTACT_INFO } from '../data/contact'
+import { SEO_CONFIG } from '../utils/seoConfig'
+import sgaaLogo from '../data/sgaa_logo.png'
 
 // ── Images ────────────────────────────────────────────────────────────────────
 const HERO_IMAGE    = 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1920&q=85'
 const ABOUT_MAIN    = 'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=1000&q=80'
-const ABOUT_INSET   = 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=700&q=80'
+const ABOUT_INSET   = sgaaLogo
 const STRIP_IMGS    = [
   { src: 'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=800&q=80', alt: 'Dán PPF bảo vệ sơn xe' },
   { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80',   alt: 'Nâng cấp nội thất da cao cấp' },
@@ -121,14 +124,7 @@ function Hero() {
               className="font-display font-black text-white leading-[0.93] mb-1"
               style={{ fontSize: 'clamp(3rem, 7.5vw, 7rem)' }}
             >
-              SAIGON
-            </motion.h1>
-            <motion.h1
-              variants={line}
-              className="font-display font-black leading-[0.93] mb-6"
-              style={{ fontSize: 'clamp(3rem, 7.5vw, 7rem)', color: '#D71920' }}
-            >
-              AUTOART
+              SAIGON <span style={{ color: '#D71920' }}>AUTOART</span>
             </motion.h1>
             <motion.p
               variants={line}
@@ -192,13 +188,13 @@ function About() {
               <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.45), transparent)' }} />
             </div>
             <div
-              className="absolute -bottom-6 -right-4 md:-right-6 w-2/5 overflow-hidden aspect-square"
+              className="absolute -bottom-6 -right-4 md:-right-6 w-2/5 overflow-hidden aspect-square rounded-full"
               style={{ border: '4px solid #101010' }}
             >
               <img
                 src={ABOUT_INSET}
-                alt="Kỹ thuật viên SaiGon AutoArt thi công tỉ mỉ"
-                className="w-full h-full object-cover"
+                alt="Logo SaiGon AutoArt"
+                className="w-full h-full object-contain bg-white"
                 loading="lazy"
               />
             </div>
@@ -438,7 +434,7 @@ function LocationMap() {
             viewport={{ once: true }}
             transition={{ duration: 0.65, delay: 0.1 }}
           >
-            <SectionTitle label="Vị Trí" title="Tìm Chúng" titleAccent="Tôi" className="mb-8" />
+            <SectionTitle label="Vị Trí" title="Địa Chỉ Của" titleAccent=" Chúng Tôi" className="mb-8" />
 
             <ul className="space-y-5 mb-8">
               {[
@@ -483,7 +479,7 @@ function LocationMap() {
 export default function Home() {
   return (
     <>
-      <title>SaiGon AutoArt – Nâng Cấp & Độ Xe TP.HCM | Elevate Your Drive</title>
+      <SeoHead {...SEO_CONFIG.home} />
       <Hero />
       <About />
       <WhyUs />

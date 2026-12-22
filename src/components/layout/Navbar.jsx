@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Phone } from 'lucide-react'
+import { Menu, X, Phone, MapPin } from 'lucide-react'
+import { CONTACT_INFO } from '../../data/contact'
 
 const NAV_LINKS = [
   { label: 'Giới thiệu',  to: '/' },
   { label: 'Dịch Vụ Nổi Bật',   to: '/dich-vu' },
   { label: 'Thư Viện',  to: '/thu-vien' },
-  { label: 'Liên Hệ',   to: '/lien-he' },
+  { label: 'Thông Tin Liên Hệ',   to: '/lien-he' },
 ]
 
 export default function Navbar() {
@@ -51,9 +52,9 @@ export default function Navbar() {
         }}
       >
         <div className="container-custom">
-          <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Logo */}
-            <Link to="/" className="flex flex-col leading-none group">
+          <div className="flex items-center h-16 md:h-20">
+            {/* Logo - Left */}
+            <Link to="/" className="flex flex-col leading-none group shrink-0">
               <span className="font-display font-black text-xl md:text-2xl tracking-wider text-white group-hover:text-[#D71920] transition-colors duration-300">
                 SAIGON
               </span>
@@ -62,8 +63,8 @@ export default function Navbar() {
               </span>
             </Link>
 
-            {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-8" role="navigation" aria-label="Main navigation">
+            {/* Desktop Nav - Center */}
+            <nav className="hidden lg:flex items-center gap-8 flex-1 justify-center lg:ml-16" role="navigation" aria-label="Main navigation">
               {NAV_LINKS.map((link) => (
                 <NavLink
                   key={link.to}
@@ -94,15 +95,29 @@ export default function Navbar() {
               ))}
             </nav>
 
-            {/* CTA + Hamburger */}
-            <div className="flex items-center gap-4">
-              <Link
-                to="/lien-he"
-                className="hidden sm:inline-flex btn-primary text-xs"
-              >
-                <Phone size={14} />
-                Liên Hệ Ngay
-              </Link>
+            {/* Contact Info + Hamburger - Right */}
+            <div className="flex items-center gap-6 lg:gap-8 shrink-0 lg:-pr-550">
+              {/* Contact info – hidden on mobile */}
+              <div className="hidden lg:flex flex-col gap-2 text-right whitespace-nowrap">
+                <a
+                  href={`tel:${CONTACT_INFO.hotline}`}
+                  className="flex items-center justify-end gap-1.5 font-display font-semibold text-xs tracking-wide text-white hover:text-[#D71920] transition-colors"
+                >
+                  <Phone size={14} className="shrink-0" />
+                  {CONTACT_INFO.hotline}
+                </a>
+                <a
+                  href={`https://maps.google.com/?q=${encodeURIComponent(CONTACT_INFO.address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start justify-end gap-1.5 font-display text-xs tracking-wide text-white hover:text-[#D71920] transition-colors whitespace-nowrap"
+                >
+                  <MapPin size={14} className="shrink-0 mt-0.5" />
+                  <span className="text-right leading-tight truncate">{CONTACT_INFO.address}</span>
+                </a>
+              </div>
+
+              {/* Hamburger */}
               <button
                 className="lg:hidden p-2 text-white hover:text-[#D71920] transition-colors"
                 onClick={() => setMobileOpen(true)}
@@ -180,7 +195,7 @@ export default function Navbar() {
               <div className="p-6">
                 <Link to="/lien-he" className="btn-primary w-full justify-center">
                   <Phone size={14} />
-                  ĐẶT LỊCH TƯ VẤN
+                  LIÊN HỆ NGAY
                 </Link>
               </div>
             </motion.div>
