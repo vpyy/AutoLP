@@ -13,6 +13,8 @@ import {
   INTERIOR_TABLE_COLUMNS,
   INTERIOR_TABLE_ROWS,
   SOUNDDEADENING_CATEGORIES,
+  SOUNDDEADENING_TABLE_COLUMNS,
+  SOUNDDEADENING_TABLE_ROWS,
 } from '../../../data/services/interior'
 
 const fadeUp = {
@@ -23,16 +25,32 @@ const fadeUp = {
 }
 
 export default function InteriorService({ service }) {
+  const [activeGroup, setActiveGroup] = useState('interior')
   const [activeCategory, setActiveCategory] = useState(null)
 
-  const handleCategorySelect = (id) => {
-    setActiveCategory(id)
-    if (id) {
-      setTimeout(() => {
-        document.getElementById('interior-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 50)
-    }
+  const scrollToTable = () => {
+    setTimeout(() => {
+      document.getElementById('interior-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 50)
   }
+
+  const handleInteriorSelect = (id) => {
+    setActiveGroup('interior')
+    setActiveCategory(id)
+    if (id) scrollToTable()
+  }
+
+  const handleSounddeadeningSelect = (id) => {
+    setActiveGroup('sound')
+    setActiveCategory(id)
+    if (id) scrollToTable()
+  }
+
+  const isSound = activeGroup === 'sound'
+  const activeColumns = isSound ? SOUNDDEADENING_TABLE_COLUMNS : INTERIOR_TABLE_COLUMNS
+  const activeRows = isSound ? SOUNDDEADENING_TABLE_ROWS : INTERIOR_TABLE_ROWS
+  const activeCategories = isSound ? SOUNDDEADENING_CATEGORIES : INTERIOR_CATEGORIES
+  const activeName = activeCategories.find((c) => c.id === activeCategory)?.name
 
   return (
     <div>
@@ -112,51 +130,29 @@ export default function InteriorService({ service }) {
           )}
         </motion.div>
 
-        {/* C. Dải ảnh hạng mục */}
+        {/* C. Dải ảnh hạng mục nội thất */}
         <motion.section {...fadeUp} aria-labelledby="interior-cats-heading">
-          <h2
-            id="interior-cats-heading"
-            className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-6 uppercase tracking-widest"
-          >
-            Hạng Mục <span style={{ color: '#8C6A1F' }}>Nội Thất</span>
-          </h2>
+          <div className="mb-6 flex items-center gap-4">
+            <div className="h-px flex-1" style={{ background: '#E6DECB' }} />
+            <h2
+              id="interior-cats-heading"
+              className="font-display font-bold text-[#1A1A1A] text-xl uppercase tracking-widest whitespace-nowrap"
+            >
+              Hạng Mục Nội Thất
+            </h2>
+            <div className="h-px flex-1" style={{ background: '#E6DECB' }} />
+          </div>
           <p className="mb-4 text-sm italic" style={{ color: '#4A463E' }}>
             Tại tab này, trọng tâm là <strong className="text-[#1A1A1A]">chất liệu</strong> — không phải hãng. Bọc da Nappa khác biệt hoàn toàn với da PU về cảm giác và độ bền; sàn gỗ Limousine cắt CNC khác hẳn thảm generic.
           </p>
           <CategoryImageStrip
             categories={INTERIOR_CATEGORIES}
-            activeId={activeCategory}
-            onSelect={handleCategorySelect}
+            activeId={activeGroup === 'interior' ? activeCategory : null}
+            onSelect={handleInteriorSelect}
           />
         </motion.section>
 
-        {/* D. Bảng DataTable */}
-        <motion.section
-          {...fadeUp}
-          id="interior-table"
-          aria-labelledby="interior-table-heading"
-          style={{ scrollMarginTop: '100px' }}
-        >
-          <h2
-            id="interior-table-heading"
-            className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-4 uppercase tracking-widest"
-          >
-            Chất Liệu & Gói{' '}
-            <span style={{ color: '#8C6A1F' }}>
-              {activeCategory
-                ? `– ${INTERIOR_CATEGORIES.find((c) => c.id === activeCategory)?.name ?? ''}`
-                : 'Nội Thất'}
-            </span>
-          </h2>
-          <DataTable
-            columns={INTERIOR_TABLE_COLUMNS}
-            rows={INTERIOR_TABLE_ROWS}
-            highlightGroup={activeCategory}
-            caption="Bảng chất liệu, gói nội thất và cách âm tham khảo"
-          />
-        </motion.section>
-
-        {/* E. Cách âm */}
+        {/* D. Cách âm */}
         <motion.section {...fadeUp} aria-labelledby="sounddeadening-heading">
           <div className="mb-6 flex items-center gap-4">
             <div className="h-px flex-1" style={{ background: '#E6DECB' }} />
@@ -169,12 +165,40 @@ export default function InteriorService({ service }) {
             <div className="h-px flex-1" style={{ background: '#E6DECB' }} />
           </div>
           <p className="mb-4 text-sm leading-relaxed" style={{ color: '#4A463E' }}>
-            Chọn vị trí để xem thông tin gói cách âm tương ứng bên trên bảng.
+            Chọn vị trí để xem thông tin gói cách âm tương ứng trong bảng bên dưới.
           </p>
           <CategoryImageStrip
             categories={SOUNDDEADENING_CATEGORIES}
-            activeId={activeCategory}
-            onSelect={handleCategorySelect}
+            activeId={activeGroup === 'sound' ? activeCategory : null}
+            onSelect={handleSounddeadeningSelect}
+          />
+        </motion.section>
+
+        {/* E. Bảng DataTable chung */}
+        <motion.section
+          {...fadeUp}
+          id="interior-table"
+          aria-labelledby="interior-table-heading"
+          style={{ scrollMarginTop: '100px' }}
+        >
+          <h2
+            id="interior-table-heading"
+            className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-4 uppercase tracking-widest"
+          >
+            {isSound ? 'Vật Liệu & Gói Cách Âm' : 'Chất Liệu & Gói Nội Thất'}{' '}
+            <span style={{ color: '#8C6A1F' }}>
+              {activeName ? `– ${activeName}` : isSound ? '– Cách Âm' : '– Nội Thất'}
+            </span>
+          </h2>
+          <DataTable
+            columns={activeColumns}
+            rows={activeRows}
+            highlightGroup={activeCategory}
+            caption={
+              isSound
+                ? 'Bảng vật liệu, gói cách âm theo vị trí tham khảo'
+                : 'Bảng chất liệu, gói nội thất tham khảo'
+            }
           />
         </motion.section>
 

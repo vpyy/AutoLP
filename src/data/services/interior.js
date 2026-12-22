@@ -48,14 +48,6 @@ export const INTERIOR_CATEGORIES = [
     image: imgTranDen,
     imageAlt: 'Trần sao đèn viền nội thất ô tô – ảnh minh họa',
   },
-  // Cách âm
-  {
-    id: 'san-cach-am',
-    name: 'Cách âm',
-    description: 'Vị trí: sàn, cửa, trần, capo, hốc bánh, cốp',
-    image: imgSanLimousine, // Dùng lại ảnh sàn
-    imageAlt: 'Cách âm nội thất ô tô – ảnh minh họa',
-  },
 ]
 
 export const INTERIOR_TABLE_COLUMNS = [
@@ -108,26 +100,63 @@ export const INTERIOR_TABLE_ROWS = [
     package: 'Theo dòng xe – cần cập nhật',
     price: 'Liên hệ',
   },
-  // Cách âm
+]
+
+export const SOUNDDEADENING_TABLE_COLUMNS = [
+  { key: 'location', label: 'Vị trí' },
+  { key: 'material', label: 'Vật liệu / Hãng' },
+  { key: 'package', label: 'Gói' },
+  { key: 'price', label: 'Giá' },
+]
+
+export const SOUNDDEADENING_TABLE_ROWS = [
   {
     group: 'san-cach-am',
-    category: 'Cách âm 4 cánh cửa',
+    location: 'Sàn xe',
     material: 'Vật liệu bitumen (Noico/STP)',
-    package: 'Bộ 4 cánh cửa',
+    package: 'Sàn toàn bộ – cần cập nhật',
     price: 'Liên hệ',
   },
   {
-    group: 'san-cach-am',
-    category: 'Cách âm sàn xe',
-    material: 'Vật liệu bitumen cao cấp',
-    package: 'Sàn toàn bộ',
+    group: 'cua-cach-am',
+    location: 'Cánh cửa',
+    material: 'Vật liệu bitumen (Noico/STP)',
+    package: 'Bộ 4 cánh cửa – cần cập nhật',
     price: 'Liên hệ',
   },
   {
-    group: 'san-cach-am',
-    category: 'Cách âm Full xe',
-    material: 'Vật liệu bitumen (Noico/Dynamat/STP)',
-    package: 'Cửa + Sàn + Trần – cần cập nhật',
+    group: 'tran-cach-am',
+    location: 'Trần xe',
+    material: 'Vật liệu tiêu âm / cách nhiệt',
+    package: 'Trần toàn bộ – cần cập nhật',
+    price: 'Liên hệ',
+  },
+  {
+    group: 'capo-cach-am',
+    location: 'Capo',
+    material: 'Vật liệu tiêu âm chịu nhiệt',
+    package: 'Capo – cần cập nhật',
+    price: 'Liên hệ',
+  },
+  {
+    group: 'capo-cach-am',
+    location: 'Vách khoang máy',
+    material: 'Vật liệu tiêu âm chịu nhiệt',
+    package: 'Vách động cơ – cần cập nhật',
+    price: 'Liên hệ',
+  },
+  {
+    group: 'hoc-banh-cach-am',
+    location: 'Hốc bánh',
+    material: 'Vật liệu bitumen (Noico/STP)',
+    package: 'Bộ 4 hốc bánh – cần cập nhật',
+    price: 'Liên hệ',
+  },
+  {
+    group: 'cop-cach-am',
+    location: 'Cốp xe',
+    material: 'Vật liệu bitumen (Noico/STP)',
+    package: 'Cốp toàn bộ – cần cập nhật',
     price: 'Liên hệ',
   },
 ]

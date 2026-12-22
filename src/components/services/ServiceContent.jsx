@@ -44,6 +44,8 @@ export default function ServiceContent({ service }) {
 
   if (!service) return null
 
+  const activeBrandInfo = service.brands?.find((b) => b.id === activeBrand)
+
   // --- Dispatch cho tab 4–8 ---
   if (CUSTOM_TAB_IDS.includes(service.id)) {
     const CustomComponent = CUSTOM_COMPONENTS[service.id]
@@ -60,8 +62,7 @@ export default function ServiceContent({ service }) {
   return (
     <div>
       {/* A. Service Banner */}
-      <div className="relative overflow-hidden" style={{ minHeight: '260px' }}>
-        <img
+      <div className="relative overflow-hidden" style={{ minHeight: '260px' }}>        <img
           src={service.bannerImage}
           alt={`${service.label} – SaiGon AutoArt`}
           className="w-full h-full object-cover absolute inset-0"
@@ -151,13 +152,80 @@ export default function ServiceContent({ service }) {
               </div>
             )}
 
-            {/* Price Table – Full width, responsive */}
-            <div className="w-full overflow-x-auto">
-              <PriceTable 
-                prices={service.prices.filter(p => !activeBrand || p.brand === service.brands.find(b => b.id === activeBrand)?.name)} 
-                note={service.priceNote} 
-                serviceLabel={service.label} 
-              />
+            {/* Price Table + ảnh thương hiệu khi đã chọn brand */}
+            <div
+              className={
+                activeBrandInfo
+                  ? 'grid grid-cols-1 lg:grid-cols-4 gap-6 items-start'
+                  : 'w-full'
+              }
+            >
+              <div
+                className={
+                  activeBrandInfo
+                    ? 'lg:col-span-3 min-w-0 overflow-x-auto'
+                    : 'w-full overflow-x-auto'
+                }
+              >
+                <PriceTable
+                  prices={service.prices.filter(p => !activeBrand || p.brand === activeBrandInfo?.name)}
+                  note={service.priceNote}
+                  serviceLabel={service.label}
+                />
+              </div>
+
+              {activeBrandInfo && (
+                <motion.aside
+                  key={activeBrandInfo.id}
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+                  className="lg:col-span-1 lg:sticky lg:top-36"
+                  aria-label={`Ảnh minh họa thương hiệu ${activeBrandInfo.name}`}
+                >
+                  <div
+                    className="overflow-hidden"
+                    style={{ border: '1px solid #E6DECB', background: '#FAF7F0' }}
+                  >
+                    <div className="relative overflow-hidden aspect-[4/3] lg:aspect-[3/4]">
+                      <img
+                        src={activeBrandInfo.image}
+                        alt={activeBrandInfo.imageAlt || activeBrandInfo.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                        style={{ display: 'block' }}
+                      />
+                      <div
+                        className="absolute inset-0 pointer-events-none"
+                        style={{
+                          background:
+                            'linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.15) 45%, transparent 100%)',
+                        }}
+                      />
+                      <div className="absolute bottom-0 left-0 right-0 p-4">
+                        <p
+                          className="font-display font-black text-white text-lg leading-tight uppercase tracking-wide"
+                        >
+                          {activeBrandInfo.name}
+                        </p>
+                      </div>
+                    </div>
+                    {activeBrandInfo.description && (
+                      <div className="p-4">
+                        <p
+                          className="font-display font-semibold text-xs uppercase tracking-widest mb-1"
+                          style={{ color: '#8C6A1F' }}
+                        >
+                          Thương hiệu đã chọn
+                        </p>
+                        <p className="text-sm leading-relaxed" style={{ color: '#4A463E' }}>
+                          {activeBrandInfo.description}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </motion.aside>
+              )}
             </div>
           </motion.div>
         )}

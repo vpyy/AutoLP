@@ -53,7 +53,7 @@ export default function Navbar() {
         }}
       >
         <div className="container-custom">
-          <div className="flex items-center h-16 md:h-20">
+          <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo - Left */}
             <Link to="/" className="flex flex-col leading-none group shrink-0">
               <span className={`font-display font-black text-xl md:text-2xl tracking-wider transition-colors duration-300 ${
@@ -101,7 +101,7 @@ export default function Navbar() {
             </nav>
 
             {/* Contact Info + Hamburger - Right */}
-            <div className="flex items-center gap-6 lg:gap-8 shrink-0 lg:-pr-550">
+            <div className="flex items-center gap-6 lg:gap-8 shrink-0">
               {/* Contact info – hidden on mobile */}
               <div className="hidden lg:flex flex-col gap-2 text-right whitespace-nowrap">
                 <a
@@ -124,7 +124,7 @@ export default function Navbar() {
 
               {/* Hamburger */}
               <button
-                className={`lg:hidden p-2 transition-colors ${onHero ? 'text-white hover:text-[#D4AF37]' : 'text-[#1A1A1A] hover:text-[#8C6A1F]'}`}
+                className={`ml-auto lg:hidden p-2 transition-colors ${onHero ? 'text-white hover:text-[#D4AF37]' : 'text-[#1A1A1A] hover:text-[#8C6A1F]'}`}
                 onClick={() => setMobileOpen(true)}
                 aria-label="Mở menu điều hướng"
                 aria-expanded={mobileOpen}

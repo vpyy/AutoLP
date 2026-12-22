@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, forwardRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ZoomIn } from 'lucide-react'
 import SeoHead from '../components/common/SeoHead'
@@ -8,11 +8,12 @@ import TestimonialsCarousel from '../components/sections/TestimonialsCarousel'
 import { GALLERY_ITEMS, GALLERY_CATEGORIES } from '../data/gallery'
 import { SEO_CONFIG } from '../utils/seoConfig'
 
-function GalleryItem({ item, index, onClick }) {
+const GalleryItem = forwardRef(function GalleryItem({ item, index, onClick }, ref) {
   const aspectMap = { wide: '16/8', tall: '3/4', normal: '4/3' }
 
   return (
     <motion.div
+      ref={ref}
       layout
       initial={{ opacity: 0, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -50,7 +51,7 @@ function GalleryItem({ item, index, onClick }) {
       </div>
     </motion.div>
   )
-}
+})
 
 export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState('all')
