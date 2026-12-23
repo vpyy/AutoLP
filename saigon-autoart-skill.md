@@ -37,34 +37,35 @@ consistent spacing.
 
 ### 2.1 Approved color system
 
-The approved accent is **Sport Red**, reflecting the brand's sporty and
-high-energy automotive identity.
+The theme is **bright / light mode** restricted to **four colors only**:
+**Sport Red, Black, White, and neutral Gray**. Do not use yellow or other
+accent hues.
 
   Role                   Color       Hex
   ---------------------- ----------- -----------
-  Primary background     Black       `#101010`
-  Secondary background   Charcoal    `#1C1C1C`
+  Primary background     White       `#FFFFFF`
+  Secondary background   Neutral gray `#F5F5F5`
   Primary accent         Sport Red   `#D71920`
   Accent hover           Dark Red    `#B01018`
-  Primary text           White       `#FFFFFF`
-  Secondary text         Light gray  `#A3A3A3`
+  Primary text           Black       `#1A1A1A` (or `#141414`)
+  Secondary text         Neutral gray `#595959` (or `#4A4A4A`)
+  Borders / dividers     Neutral gray `#E5E5E5`
 
-Use the colors with restraint: - Black is the dominant page
-background. - Charcoal separates cards and alternate content areas. -
-Sport Red is for key calls to action, selected links, small highlights,
-icons, subtle borders, and interactive states. - White and light gray
-provide the main text hierarchy.
+Use the colors with restraint: - White is the dominant page background
+with light neutral gray alternating sections/cards. - Sport Red is for
+key CTAs, active links/tabs, rating stars, highlights, icons and
+interactive states. - Black/near-black text is used on light surfaces;
+white text is kept only on dark photo overlays, red buttons/badges, or
+the transparent navbar over the hero photo.
 
-Red should feel assertive but controlled. Avoid large red-filled areas
-outside primary CTA blocks, excessive red borders, or glowing effects.
 Maintain accessible contrast and clear focus states.
-
-**Approximate visual balance:** 65% black, 20% charcoal, 10% red, 5%
-white / light details. This is a guide, not a rigid rule.
 
 ### 2.2 Typography and layout
 
--   Use a modern, highly legible sans-serif typeface.
+-   Use **Google Sans** (weights 400–700, loaded from Google Fonts with
+    Vietnamese subset) as the single typeface across the entire UI
+    (both body `font-sans` and headings `font-display` map to Google Sans).
+    Do not reintroduce Barlow, Inter or Barlow Condensed.
 -   Use bold, confident headings and restrained body text.
 -   Keep line lengths comfortable and spacing consistent.
 -   Use large automotive photography and editorial-style compositions.
@@ -86,9 +87,9 @@ Use a fixed or sticky header with these navigation items:
 
 Include a prominent **ĐẶT LỊCH / TƯ VẤN** call-to-action.
 
-Behavior: - Header may be transparent over the hero at the top of the
-page. - On scroll, transition to a dark solid or subtly translucent
-background. - Navigation links smoothly scroll to their corresponding
+Behavior: - Header always has a white (subtly translucent) background
+with dark text on every page, including Home, and hero/banner content
+starts below the header. - Navigation links smoothly scroll to their corresponding
 sections. - Provide a usable mobile hamburger menu. - Keep the header
 readable and unobtrusive.
 

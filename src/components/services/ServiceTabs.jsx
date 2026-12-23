@@ -4,6 +4,16 @@
  */
 import { useRef } from 'react'
 
+function sentenceCaseLabel(label) {
+  return label
+    .split(' ')
+    .map((word, i) => {
+      if (i === 0) return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+      return word.length > 1 && word === word.toUpperCase() ? word : word.toLowerCase()
+    })
+    .join(' ')
+}
+
 export default function ServiceTabs({ tabs, activeId, onChange }) {
   const tabRefs = useRef([])
 
@@ -22,7 +32,7 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
   return (
     <div
       className="sticky z-30 top-16 md:top-20 overflow-x-auto"
-      style={{ background: '#101010', borderBottom: '1px solid #2A2A2A' }}
+      style={{ background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(10px)', borderBottom: '1px solid #E5E5E5', boxShadow: '0 4px 16px rgba(26,26,26,0.05)' }}
     >
       {/* Styles cho hiệu ứng fill */}
       <style>{`
@@ -72,9 +82,9 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
               tabIndex={isActive ? 0 : -1}
               onClick={() => onChange(tab.slug)}
               onKeyDown={(e) => handleKeyDown(e, i)}
-              className="relative shrink-0 overflow-hidden px-5 py-4 font-display font-semibold text-xs tracking-widest uppercase transition-colors duration-300 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[#D71920]"
+              className="relative shrink-0 overflow-hidden px-5 py-4 font-display font-bold text-sm tracking-wider transition-colors duration-300 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[#D71920]"
               style={{
-                color: isActive ? '#fff' : '#A3A3A3',
+                color: isActive ? '#fff' : '#000000',
                 borderBottom: '2px solid transparent',
                 background: 'transparent',
               }}
@@ -86,7 +96,7 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
                 aria-hidden="true"
                 className={`tab-fill ${isActive ? 'is-active' : ''}`}
               />
-              <span className="relative z-10">{tab.label}</span>
+              <span className="relative z-10">{sentenceCaseLabel(tab.label)}</span>
             </button>
           )
         })}

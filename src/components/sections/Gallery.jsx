@@ -18,7 +18,7 @@ function GalleryItem({ item, index, onClick }) {
       layout
       className="group relative overflow-hidden cursor-pointer"
       style={{
-        background: '#1C1C1C',
+        background: '#F5F5F5',
         aspectRatio: aspectMap[item.size] || '4/3',
         gridColumn: item.size === 'wide' ? 'span 2' : undefined,
         gridRow: item.size === 'tall' ? 'span 2' : undefined,
@@ -58,7 +58,7 @@ export default function Gallery() {
   )
 
   return (
-    <section id="gallery" className="section-padding" style={{ background: '#1C1C1C' }}>
+    <section id="gallery" className="section-padding" style={{ background: '#F5F5F5' }}>
       <div className="container-custom">
         <motion.div
           ref={headRef}
@@ -89,8 +89,8 @@ export default function Gallery() {
               className="font-display font-semibold text-xs tracking-widest uppercase px-4 py-2 transition-all duration-300"
               style={{
                 background: activeCategory === cat.id ? '#D71920' : 'transparent',
-                border: `1px solid ${activeCategory === cat.id ? '#D71920' : '#2A2A2A'}`,
-                color: activeCategory === cat.id ? 'white' : '#A3A3A3',
+                border: `1px solid ${activeCategory === cat.id ? '#D71920' : '#141414'}`,
+                color: activeCategory === cat.id ? 'white' : '#4A4A4A',
               }}
             >
               {cat.label}

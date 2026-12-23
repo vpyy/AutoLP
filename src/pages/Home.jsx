@@ -114,7 +114,6 @@ function Hero() {
   });
   const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
 
   const textVariants = {
     hidden: { opacity: 0 },
@@ -133,10 +132,12 @@ function Hero() {
   };
 
   return (
-    <section
-      ref={ref}
-      className="relative h-screen min-h-[600px] overflow-hidden"
-    >
+    <>
+      <div className="pt-16 md:pt-20" />
+      <section
+        ref={ref}
+        className="relative h-[calc(100vh-8rem)] md:h-[calc(100vh-10rem)] min-h-[480px] overflow-hidden"
+      >
       <motion.div className="absolute inset-0" style={{ scale: imgScale }}>
         <img
           src={HERO_IMAGE}
@@ -162,7 +163,7 @@ function Hero() {
       />
 
       <motion.div
-        style={{ y, opacity }}
+        style={{ y }}
         className="relative z-10 h-full flex items-center"
       >
         <div className="container-custom w-full">
@@ -180,18 +181,18 @@ function Hero() {
               className="font-display font-black text-white leading-[0.93] mb-1"
               style={{ fontSize: "clamp(3rem, 7.5vw, 7rem)" }}
             >
-              SAIGON <span style={{ color: "#D71920" }}>AUTOART</span>
+              SAIGON <span style={{ color: "#D71920" }}>AUTO ART</span>
             </motion.h1>
             <motion.p
               variants={line}
-              className="font-display font-semibold text-white/75 tracking-[0.28em] uppercase text-sm md:text-base mb-6"
+              className="font-display font-semibold text-white/80 tracking-[0.28em] uppercase text-sm md:text-base mb-6"
             >
               Nội /ngoại thất ô tô, độ loa, độ đèn, lên đồ chơi xe hơi chính
               hãng.
             </motion.p>
             <motion.p
               variants={line}
-              className="text-[#A3A3A3] text-base md:text-lg max-w-lg leading-relaxed mb-10"
+              className="text-white/80 text-base md:text-lg max-w-lg leading-relaxed mb-10"
             >
               Chuyên nâng cấp, bảo vệ và hoàn thiện trải nghiệm ô tô tại Đà
               Nẵng. Từ phim cách nhiệt, PPF đến âm thanh và nội thất cao cấp.
@@ -200,7 +201,7 @@ function Hero() {
               <Link to="/dich-vu" className="btn-primary">
                 KHÁM PHÁ DỊCH VỤ
               </Link>
-              <Link to="/lien-he" className="btn-ghost">
+              <Link to="/lien-he" className="btn-ghost-light">
                 LIÊN HỆ TƯ VẤN
               </Link>
             </motion.div>
@@ -208,35 +209,27 @@ function Hero() {
         </div>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-white/40"
-      >
-        <span className="font-display text-xs tracking-[0.2em] uppercase">
+      </section>
+
+      <div className="flex flex-col items-center justify-center gap-0.5 py-3 bg-white text-black">
+        <span className="font-display text-xs font-semibold tracking-[0.2em] uppercase">
           Scroll
         </span>
         <motion.div
           animate={{ y: [0, 5, 0] }}
           transition={{ repeat: Infinity, duration: 1.5 }}
         >
-          <ChevronDown size={18} />
+          <ChevronDown size={18} className="text-[#D71920]" />
         </motion.div>
-      </motion.div>
-
-      <div
-        className="absolute bottom-0 left-0 right-0 h-28 z-10"
-        style={{ background: "linear-gradient(to top, #101010, transparent)" }}
-      />
-    </section>
+      </div>
+    </>
   );
 }
 
 // ── About ─────────────────────────────────────────────────────────────────────
 function About() {
   return (
-    <section className="section-padding" style={{ background: "#101010" }}>
+    <section className="section-padding" style={{ background: "#FFFFFF" }}>
       <div className="container-custom">
         {/* Main 2-col layout */}
         <div className="grid lg:grid-cols-2 gap-12 xl:gap-20 items-center mb-16">
@@ -251,7 +244,7 @@ function About() {
             <div className="relative overflow-hidden aspect-[4/3]">
               <img
                 src={ABOUT_MAIN}
-                alt="Không gian xưởng SaiGon AutoArt – chuyên nghiệp, sạch sẽ"
+                alt="Không gian xưởng SaiGon Auto Art – chuyên nghiệp, sạch sẽ"
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
@@ -265,11 +258,11 @@ function About() {
             </div>
             <div
               className="absolute -bottom-6 -right-4 md:-right-6 w-2/5 overflow-hidden aspect-square rounded-full"
-              style={{ border: "4px solid #101010" }}
+              style={{ border: "4px solid #FFFFFF" }}
             >
               <img
                 src={ABOUT_INSET}
-                alt="Logo SaiGon AutoArt"
+                alt="Logo SaiGon Auto Art"
                 className="w-full h-full object-contain bg-white"
                 loading="lazy"
               />
@@ -290,41 +283,31 @@ function About() {
           >
             <SectionTitle
               label="Giới Thiệu"
-              title="SaiGon AutoArt –"
+              title="SaiGon Auto Art –"
               titleAccent="Nơi Xe Trở Thành Tác Phẩm"
               className="mb-7"
             />
 
-            <p className="leading-[1.85] mb-5" style={{ color: "#A3A3A3" }}>
-              SaiGon AutoArt ra đời từ niềm đam mê thực sự với ô tô và khát vọng
-              mang đến không gian dịch vụ nâng cấp xe{" "}
-              <span className="text-white font-medium">
-                chuyên nghiệp, minh bạch và đáng tin cậy
-              </span>{" "}
-              tại TP.Đà Nẵng. Chúng tôi tin rằng mỗi chiếc xe đều xứng đáng được
-              chăm sóc đúng cách – không phải theo kiểu làm cho xong, mà là làm
-              để chủ xe thực sự hài lòng và yên tâm khi lăn bánh.
-            </p>
+            <p className="leading-[1.85] mb-5 font-medium text-[#1A1A1A]">
+  SaiGon Auto Art ra đời từ niềm đam mê thực sự với ô tô và khát vọng mang đến
+  không gian dịch vụ nâng cấp xe chuyên nghiệp, minh bạch và đáng tin cậy tại
+  TP.Đà Nẵng. Chúng tôi tin rằng mỗi chiếc xe đều xứng đáng được chăm sóc đúng
+  cách – không phải theo kiểu làm cho xong, mà là làm để chủ xe thực sự hài
+  lòng và yên tâm khi lăn bánh.
+</p>
 
-            <p className="leading-[1.85] mb-5" style={{ color: "#A3A3A3" }}>
-              Chúng tôi không chạy theo số lượng. Mỗi xe vào xưởng đều được{" "}
-              <span className="text-white font-medium">
-                kiểm tra kỹ, tư vấn thẳng thắn
-              </span>{" "}
-              và thi công đúng những gì đã cam kết. Vật liệu luôn chính hãng, có
-              chứng từ rõ ràng – không dùng hàng thay thế mà không thông báo,
-              không phát sinh chi phí giữa chừng.
-            </p>
+<p className="leading-[1.85] mb-5 font-medium text-[#1A1A1A]">
+  Chúng tôi không chạy theo số lượng. Mỗi xe vào xưởng đều được kiểm tra kỹ, tư
+  vấn thẳng thắn và thi công đúng những gì đã cam kết. Vật liệu luôn chính
+  hãng, có chứng từ rõ ràng – không dùng hàng thay thế mà không thông báo,
+  không phát sinh chi phí giữa chừng.
+</p>
 
-            <p className="leading-[1.85] mb-10" style={{ color: "#A3A3A3" }}>
-              Từ dán phim cách nhiệt, PPF bảo vệ sơn, wrap đổi màu đến nâng cấp
-              âm thanh, nội thất và khung gầm –
-              <span className="text-white font-medium">
-                {" "}
-                SaiGon AutoArt phục vụ mọi nhu cầu nâng cấp xe
-              </span>{" "}
-              với cùng một tiêu chuẩn: tỉ mỉ, trung thực và bảo hành đầy đủ.
-            </p>
+<p className="leading-[1.85] mb-10 font-medium text-[#1A1A1A]">
+  Từ dán phim cách nhiệt, PPF bảo vệ sơn, wrap đổi màu đến nâng cấp âm thanh,
+  nội thất và khung gầm – SaiGon Auto Art phục vụ mọi nhu cầu nâng cấp xe với
+  cùng một tiêu chuẩn: tỉ mỉ, trung thực và bảo hành đầy đủ.
+</p>
 
             <Link to="/dich-vu" className="btn-primary inline-flex">
               XEM DỊCH VỤ
@@ -345,7 +328,7 @@ function About() {
             <div
               key={i}
               className="overflow-hidden aspect-[4/3]"
-              style={{ border: "1px solid #2A2A2A" }}
+              style={{ border: "1px solid #E5E5E5" }}
             >
               <img
                 src={img.src}
@@ -364,7 +347,7 @@ function About() {
 // ── Why choose us ──────────────────────────────────────────────────────────────
 function WhyUs() {
   return (
-    <section className="section-padding" style={{ background: "#1C1C1C" }}>
+    <section className="section-padding" style={{ background: "#F5F5F5" }}>
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -376,7 +359,7 @@ function WhyUs() {
           <SectionTitle
             label="Lý Do Chọn Chúng Tôi"
             title="Tại Sao Nên Chọn"
-            titleAccent="SaiGon AutoArt?"
+            titleAccent="SaiGon Auto Art?"
             subtitle="Chúng tôi không yêu cầu bạn tin ngay. Hãy để những cam kết dưới đây tự nói lên điều đó."
           />
         </motion.div>
@@ -392,31 +375,31 @@ function WhyUs() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: i * 0.08 }}
                 className="p-7 group transition-colors duration-300"
-                style={{ background: "#101010", border: "1px solid #2A2A2A" }}
+                style={{ background: "#FFFFFF", border: "1px solid #E5E5E5" }}
                 onMouseEnter={(e) =>
                   (e.currentTarget.style.borderColor = "rgba(215,25,32,0.35)")
                 }
                 onMouseLeave={(e) =>
-                  (e.currentTarget.style.borderColor = "#2A2A2A")
+                  (e.currentTarget.style.borderColor = "#E5E5E5")
                 }
               >
                 {/* Icon */}
                 <div
                   className="w-12 h-12 flex items-center justify-center mb-5 transition-colors duration-300"
                   style={{
-                    background: "rgba(215,25,32,0.08)",
-                    border: "1px solid rgba(215,25,32,0.2)",
+                    background: "rgba(215,25,32,0.06)",
+                    border: "1px solid rgba(215,25,32,0.18)",
                   }}
                 >
                   <Icon size={22} style={{ color: "#D71920" }} />
                 </div>
 
-                <h3 className="font-display font-bold text-white text-lg mb-3 leading-snug group-hover:text-[#D71920] transition-colors duration-300">
+                <h3 className="font-display font-bold text-[#1A1A1A] text-lg mb-3 leading-snug group-hover:text-[#D71920] transition-colors duration-300">
                   {item.title}
                 </h3>
                 <p
                   className="text-sm leading-[1.8]"
-                  style={{ color: "#A3A3A3" }}
+                  style={{ color: "#595959" }}
                 >
                   {item.body}
                 </p>
@@ -438,11 +421,11 @@ function WhyUs() {
           }}
         >
           <div>
-            <p className="font-display font-bold text-white text-xl md:text-2xl mb-1">
+            <p className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-1">
               Vẫn còn băn khoăn?
             </p>
-            <p className="text-sm" style={{ color: "#A3A3A3" }}>
-              Đội ngũ SaiGon AutoArt sẵn sàng giải đáp mọi thắc mắc – không mất
+            <p className="text-sm" style={{ color: "#595959" }}>
+              Đội ngũ SaiGon Auto Art sẵn sàng giải đáp mọi thắc mắc – không mất
               phí tư vấn, không ràng buộc.
             </p>
           </div>
@@ -462,7 +445,7 @@ function WhyUs() {
 // ── Process ───────────────────────────────────────────────────────────────────
 function Process() {
   return (
-    <section className="section-padding" style={{ background: "#101010" }}>
+    <section className="section-padding" style={{ background: "#FFFFFF" }}>
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -482,7 +465,7 @@ function Process() {
         <div className="relative grid md:grid-cols-4 gap-8">
           <div
             className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px"
-            style={{ background: "#2A2A2A", zIndex: 0 }}
+            style={{ background: "#E5E5E5", zIndex: 0 }}
           />
 
           {PROCESS_STEPS.map((step, i) => (
@@ -497,7 +480,7 @@ function Process() {
               <div className="relative mb-5">
                 <div
                   className="w-20 h-20 flex items-center justify-center font-display font-black text-2xl"
-                  style={{ border: "2px solid #2A2A2A", background: "#1C1C1C" }}
+                  style={{ border: "2px solid #E5E5E5", background: "#F5F5F5" }}
                 >
                   <span style={{ color: "#D71920" }}>{step.num}</span>
                 </div>
@@ -508,12 +491,12 @@ function Process() {
                   {Number(step.num)}
                 </div>
               </div>
-              <h3 className="font-display font-bold text-white text-base mb-2 leading-snug">
+              <h3 className="font-display font-bold text-[#1A1A1A] text-base mb-2 leading-snug">
                 {step.title}
               </h3>
               <p
                 className="text-sm leading-relaxed"
-                style={{ color: "#A3A3A3" }}
+                style={{ color: "#595959" }}
               >
                 {step.desc}
               </p>
@@ -528,7 +511,7 @@ function Process() {
 // ── Map ───────────────────────────────────────────────────────────────────────
 function LocationMap() {
   return (
-    <section className="section-padding" style={{ background: "#1C1C1C" }}>
+    <section className="section-padding" style={{ background: "#F5F5F5" }}>
       <div className="container-custom">
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           <motion.div
@@ -537,7 +520,7 @@ function LocationMap() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
             className="overflow-hidden aspect-video"
-            style={{ border: "1px solid #2A2A2A" }}
+            style={{ border: "1px solid #E5E5E5" }}
           >
             <iframe
               src={CONTACT_INFO.googleMapsEmbed}
@@ -547,7 +530,7 @@ function LocationMap() {
               allowFullScreen
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
-              title="Bản đồ SaiGon AutoArt"
+              title="Bản đồ SaiGon Auto Art"
             />
           </motion.div>
 
@@ -598,12 +581,12 @@ function LocationMap() {
                   <div>
                     <p
                       className="font-display text-xs font-semibold tracking-[0.18em] uppercase mb-1"
-                      style={{ color: "#A3A3A3" }}
+                      style={{ color: "#595959" }}
                     >
                       {label}
                     </p>
-                    <p className="text-white">{value}</p>
-                    <p className="text-sm" style={{ color: "#A3A3A3" }}>
+                    <p className="text-[#1A1A1A]">{value}</p>
+                    <p className="text-sm" style={{ color: "#595959" }}>
                       {sub}
                     </p>
                   </div>

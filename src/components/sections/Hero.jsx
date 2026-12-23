@@ -73,7 +73,7 @@ export default function Hero() {
 
             <motion.p
               variants={lineVariant}
-              className="text-brand-muted text-base md:text-lg max-w-lg leading-relaxed mb-10"
+              className="text-white/80 text-base md:text-lg max-w-lg leading-relaxed mb-10"
             >
               Chuyên dịch vụ độ xe, dán PPF, nâng cấp nội thất và chăm sóc ô tô cao cấp
               tại TP. Hồ Chí Minh. Mỗi chiếc xe là một tác phẩm.
@@ -90,7 +90,7 @@ export default function Hero() {
               <a
                 href="#contact"
                 onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) }}
-                className="btn-ghost"
+                className="btn-ghost-light"
               >
                 LIÊN HỆ NGAY
               </a>
@@ -118,7 +118,7 @@ export default function Hero() {
       </motion.button>
 
       {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 z-10" style={{ background: 'linear-gradient(to top, #101010, transparent)' }} />
+      <div className="absolute bottom-0 left-0 right-0 h-32 z-10" style={{ background: 'linear-gradient(to top, #FFFFFF, transparent)' }} />
     </section>
   )
 }

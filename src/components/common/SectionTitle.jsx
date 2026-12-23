@@ -15,7 +15,7 @@ export default function SectionTitle({ label, title, titleAccent, subtitle, cent
         </p>
       )}
       <h2
-        className="font-display font-bold text-white leading-[1.05]"
+        className="font-display font-bold text-[#1A1A1A] leading-[1.05]"
         style={{ fontSize: 'clamp(1.9rem, 3.8vw, 3rem)' }}
       >
         {title}
@@ -31,7 +31,7 @@ export default function SectionTitle({ label, title, titleAccent, subtitle, cent
         style={{ backgroundColor: '#D71920' }}
       />
       {subtitle && (
-        <p className="mt-5 text-brand-muted leading-relaxed max-w-2xl" style={{ color: '#A3A3A3' }}>
+        <p className="mt-5 text-brand-muted leading-relaxed max-w-2xl" style={{ color: '#595959' }}>
           {subtitle}
         </p>
       )}

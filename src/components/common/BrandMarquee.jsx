@@ -15,7 +15,7 @@ export default function BrandMarquee() {
     <section
       aria-label="Các thương hiệu đối tác và sản phẩm"
       className="relative w-full overflow-hidden py-2"
-      style={{ background: '#161616', borderBottom: '1px solid #2A2A2A' }}
+      style={{ background: '#F5F5F5', borderBottom: '1px solid #E5E5E5' }}
     >
       <style>{`
         @keyframes brandMarqueeLeftToRight {
@@ -40,11 +40,11 @@ export default function BrandMarquee() {
 
       <div
         className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 md:w-20"
-        style={{ background: 'linear-gradient(to right, #161616, transparent)' }}
+        style={{ background: 'linear-gradient(to right, #F5F5F5, transparent)' }}
       />
       <div
         className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 md:w-20"
-        style={{ background: 'linear-gradient(to left, #161616, transparent)' }}
+        style={{ background: 'linear-gradient(to left, #F5F5F5, transparent)' }}
       />
 
       <div className="brand-marquee-track">
@@ -54,6 +54,7 @@ export default function BrandMarquee() {
               <div
                 key={`${copy}-${logo.alt}`}
                 className="flex h-9 w-24 shrink-0 items-center justify-center rounded bg-white px-2.5 py-1 md:h-11 md:w-28"
+                style={{ border: '1px solid #E5E5E5' }}
               >
                 <img
                   src={logo.src}

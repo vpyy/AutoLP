@@ -21,10 +21,15 @@
   }
 
   body {
-    background-color: #101010;
-    color: #ffffff;
-    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-family: 'Google Sans', system-ui, sans-serif;
     overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #d71920;
+    color: #ffffff;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -38,9 +43,10 @@
     }
   }
 
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: #101010; }
-  ::-webkit-scrollbar-thumb { background: #D71920; border-radius: 2px; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f5f5f5; }
+  ::-webkit-scrollbar-thumb { background: #d71920; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #b01018; }
 }
 
 @layer components {
@@ -55,13 +61,20 @@
   /* Eyebrow / label */
   .section-label {
     @apply font-display font-semibold tracking-[0.22em] uppercase text-sm;
-    color: #D71920;
+    color: #d71920;
+  }
+
+  .section-heading {
+    @apply font-display font-bold;
+    font-size: clamp(1.9rem, 3.8vw, 3rem);
+    line-height: 1.12;
+    color: #1a1a1a;
   }
 
   /* Accent underline bar */
   .accent-line {
     @apply block w-12 h-0.5 mt-4;
-    background-color: #D71920;
+    background-color: #d71920;
   }
 
   /* Primary CTA button */
@@ -69,22 +82,40 @@
     @apply inline-flex items-center gap-2 font-display font-semibold
            tracking-wider uppercase text-sm px-7 py-3.5
            transition-all duration-300 active:scale-[0.98];
-    background-color: #D71920;
+    background-color: #d71920;
     color: #ffffff;
   }
-  .btn-primary:hover { background-color: #B01018; }
+  .btn-primary:hover { background-color: #b01018; }
   .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  /* Ghost button */
+  /* Ghost button for light sections */
   .btn-ghost {
     @apply inline-flex items-center gap-2 font-display font-semibold
            tracking-wider uppercase text-sm px-7 py-3.5
-           transition-all duration-300 text-white;
-    border: 1px solid rgba(255,255,255,0.25);
+           transition-all duration-300;
+    color: #1a1a1a;
+    border: 1px solid rgba(26, 26, 26, 0.25);
+    background-color: #ffffff;
   }
   .btn-ghost:hover {
-    border-color: rgba(255,255,255,0.7);
-    background-color: rgba(255,255,255,0.04);
+    border-color: #d71920;
+    color: #d71920;
+    background-color: rgba(215, 25, 32, 0.04);
+  }
+
+  /* Ghost button for hero / dark photo overlays */
+  .btn-ghost-light {
+    @apply inline-flex items-center gap-2 font-display font-semibold
+           tracking-wider uppercase text-sm px-7 py-3.5
+           transition-all duration-300 text-white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background-color: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(4px);
+  }
+  .btn-ghost-light:hover {
+    border-color: #d71920;
+    background-color: rgba(215, 25, 32, 0.25);
+    color: #ffffff;
   }
 
   /* Image gradient overlay utility */
@@ -96,4 +127,8 @@
 
 @layer utilities {
   .text-balance { text-wrap: balance; }
+
+  /* Google Sans chỉ có tới weight 700; chặn trình duyệt tự vẽ giả đậm (faux-bold) cho 800/900 */
+  .font-extrabold,
+  .font-black { font-weight: 700; }
 }

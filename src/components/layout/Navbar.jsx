@@ -12,18 +12,11 @@ const NAV_LINKS = [
 ]
 
 export default function Navbar() {
-  const [scrolled, setScrolled]     = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
 
   // Close mobile menu on route change
   useEffect(() => { setMobileOpen(false) }, [location.pathname])
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     const onResize = () => { if (window.innerWidth >= 1024) setMobileOpen(false) }
@@ -36,7 +29,7 @@ export default function Navbar() {
     return () => { document.body.style.overflow = '' }
   }, [mobileOpen])
 
-  const isHome = location.pathname === '/'
+  const isSolid = true
 
   return (
     <>
@@ -46,16 +39,17 @@ export default function Navbar() {
         transition={{ duration: 0.5 }}
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
-          background: scrolled || !isHome ? 'rgba(16,16,16,0.97)' : 'transparent',
-          backdropFilter: scrolled || !isHome ? 'blur(12px)' : 'none',
-          borderBottom: scrolled || !isHome ? '1px solid #2A2A2A' : 'none',
+          background: isSolid ? 'rgba(255,255,255,0.97)' : 'transparent',
+          backdropFilter: isSolid ? 'blur(12px)' : 'none',
+          borderBottom: isSolid ? '1px solid #E5E5E5' : 'none',
+          boxShadow: isSolid ? '0 4px 24px rgba(26,26,26,0.06)' : 'none',
         }}
       >
         <div className="container-custom">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo - Left */}
             <Link to="/" className="flex flex-col leading-none group shrink-0">
-              <span className="font-display font-black text-xl md:text-2xl tracking-wider text-white group-hover:text-[#D71920] transition-colors duration-300">
+              <span className={`font-display font-black text-xl md:text-2xl tracking-wider group-hover:text-[#D71920] transition-colors duration-300 ${isSolid ? 'text-black' : 'text-white'}`}>
                 SAIGON
               </span>
               <span className="font-display font-black text-xl md:text-2xl tracking-wider" style={{ color: '#D71920' }}>
@@ -71,8 +65,10 @@ export default function Navbar() {
                   to={link.to}
                   end={link.to === '/'}
                   className={({ isActive }) =>
-                    `font-display font-semibold text-sm tracking-widest uppercase relative group transition-colors duration-300 ${
-                      isActive ? 'text-white' : 'text-[#A3A3A3] hover:text-white'
+                    `font-display font-bold text-sm tracking-wider uppercase relative group transition-colors duration-300 ${
+                      isActive
+                        ? (isSolid ? 'text-[#D71920]' : 'text-white')
+                        : (isSolid ? 'text-black hover:text-[#D71920]' : 'text-white/90 hover:text-white')
                     }`
                   }
                 >
@@ -80,14 +76,14 @@ export default function Navbar() {
                     <>
                       {link.label}
                       <span
-                        className="absolute -bottom-1 left-0 h-px transition-all duration-300"
+                        className="absolute -bottom-1 left-0 h-0.5 transition-all duration-300"
                         style={{
                           width: isActive ? '100%' : '0%',
                           background: '#D71920',
                         }}
                       />
                       {!isActive && (
-                        <span className="absolute -bottom-1 left-0 w-0 h-px bg-white/40 group-hover:w-full transition-all duration-300" />
+                        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#D71920] group-hover:w-full transition-all duration-300" />
                       )}
                     </>
                   )}
@@ -101,25 +97,25 @@ export default function Navbar() {
               <div className="hidden lg:flex flex-col gap-2 text-right whitespace-nowrap">
                 <a
                   href={`tel:${CONTACT_INFO.hotlineTel}`}
-                  className="flex items-center justify-end gap-1.5 font-display font-semibold text-xs tracking-wide text-white hover:text-[#D71920] transition-colors"
+                  className={`flex items-center justify-end gap-1.5 font-display font-bold text-xs tracking-wide hover:text-[#D71920] transition-colors ${isSolid ? 'text-black' : 'text-white'}`}
                 >
-                  <Phone size={14} className="shrink-0" />
+                  <Phone size={14} className="shrink-0 text-[#D71920]" />
                   {CONTACT_INFO.hotline}
                 </a>
                 <a
                   href={`https://maps.google.com/?q=${encodeURIComponent(CONTACT_INFO.address)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start justify-end gap-1.5 font-display text-xs tracking-wide text-white hover:text-[#D71920] transition-colors whitespace-nowrap"
+                  className={`flex items-start justify-end gap-1.5 font-display text-xs tracking-wide hover:text-[#D71920] transition-colors whitespace-nowrap ${isSolid ? 'text-black' : 'text-white/85'}`}
                 >
-                  <MapPin size={14} className="shrink-0 mt-0.5" />
+                  <MapPin size={14} className="shrink-0 mt-0.5 text-[#D71920]" />
                   <span className="text-right leading-tight truncate">{CONTACT_INFO.address}</span>
                 </a>
               </div>
 
               {/* Hamburger */}
               <button
-                className="lg:hidden p-2 text-white hover:text-[#D71920] transition-colors ml-auto"
+                className={`lg:hidden p-2 hover:text-[#D71920] transition-colors ml-auto ${isSolid ? 'text-black' : 'text-white'}`}
                 onClick={() => setMobileOpen(true)}
                 aria-label="Mở menu điều hướng"
                 aria-expanded={mobileOpen}
@@ -140,7 +136,7 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden"
               onClick={() => setMobileOpen(false)}
               aria-hidden="true"
             />
@@ -150,18 +146,18 @@ export default function Navbar() {
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.32, ease: [0.4, 0, 0.2, 1] }}
               className="fixed top-0 right-0 bottom-0 z-50 w-72 lg:hidden flex flex-col"
-              style={{ background: '#1C1C1C', borderLeft: '1px solid #2A2A2A' }}
+              style={{ background: '#FFFFFF', borderLeft: '1px solid #E5E5E5' }}
               role="dialog"
               aria-label="Mobile menu"
             >
-              <div className="flex items-center justify-between p-6" style={{ borderBottom: '1px solid #2A2A2A' }}>
+              <div className="flex items-center justify-between p-6" style={{ borderBottom: '1px solid #E5E5E5' }}>
                 <div className="flex flex-col leading-none">
-                  <span className="font-display font-black text-lg tracking-wider text-white">SAIGON</span>
+                  <span className="font-display font-black text-lg tracking-wider text-black">SAIGON</span>
                   <span className="font-display font-black text-lg tracking-wider" style={{ color: '#D71920' }}>AUTOART</span>
                 </div>
                 <button
                   onClick={() => setMobileOpen(false)}
-                  className="p-2 text-[#A3A3A3] hover:text-white transition-colors"
+                  className="p-2 text-[#595959] hover:text-[#D71920] transition-colors"
                   aria-label="Đóng menu"
                 >
                   <X size={20} />
@@ -180,11 +176,11 @@ export default function Navbar() {
                       to={link.to}
                       end={link.to === '/'}
                       className={({ isActive }) =>
-                        `block font-display font-semibold text-base tracking-widest uppercase py-3 transition-colors duration-200 ${
-                          isActive ? 'text-[#D71920]' : 'text-[#A3A3A3] hover:text-white'
+                        `block font-display font-extrabold text-base tracking-wider uppercase py-3 transition-colors duration-200 ${
+                          isActive ? 'text-[#D71920]' : 'text-black hover:text-[#D71920]'
                         }`
                       }
-                      style={{ borderBottom: '1px solid rgba(42,42,42,0.6)' }}
+                      style={{ borderBottom: '1px solid rgba(229,229,229,0.85)' }}
                     >
                       {link.label}
                     </NavLink>

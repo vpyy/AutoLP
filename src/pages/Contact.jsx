@@ -83,7 +83,7 @@ export default function Contact() {
   image="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1400&q=80"
 />
 
-      <section className="pt-8 pb-16" style={{ background: '#101010' }}>
+      <section className="pt-8 pb-16" style={{ background: '#FFFFFF' }}>
         <div className="container-custom">
 
           {/* Quick Contact Channels */}
@@ -111,15 +111,15 @@ export default function Contact() {
                   transition={{ duration: 0.6, delay: i * 0.08 }}
                   className="group p-6 text-center transition-all duration-300 cursor-pointer"
                   style={{
-                    background: '#1C1C1C',
-                    border: '1px solid #2A2A2A',
+                    background: '#F5F5F5',
+                    border: '1px solid #E5E5E5',
                   }}
                   onMouseEnter={e => {
                     e.currentTarget.style.borderColor = channel.color
                     e.currentTarget.style.boxShadow = `0 0 20px ${channel.color}20`
                   }}
                   onMouseLeave={e => {
-                    e.currentTarget.style.borderColor = '#2A2A2A'
+                    e.currentTarget.style.borderColor = '#E5E5E5'
                     e.currentTarget.style.boxShadow = 'none'
                   }}
                 >
@@ -128,10 +128,10 @@ export default function Contact() {
                       <Icon size={28} />
                     </div>
                   </div>
-                  <h3 className="font-display font-bold text-white text-lg mb-2 group-hover:text-opacity-90 transition-colors duration-300">
+                  <h3 className="font-display font-bold text-[#1A1A1A] text-lg mb-2 group-hover:text-opacity-90 transition-colors duration-300">
                     {channel.title}
                   </h3>
-                  <p className="text-sm mb-4" style={{ color: '#A3A3A3' }}>
+                  <p className="text-sm mb-4" style={{ color: '#595959' }}>
                     {channel.desc}
                   </p>
                   <div
@@ -158,7 +158,7 @@ export default function Contact() {
 
           <div className="relative grid md:grid-cols-3 gap-8 mb-24">
             {/* Connector line */}
-            <div className="hidden md:block absolute top-14 left-[12.5%] right-[12.5%] h-px" style={{ background: '#2A2A2A', zIndex: 0 }} />
+            <div className="hidden md:block absolute top-14 left-[12.5%] right-[12.5%] h-px" style={{ background: '#E5E5E5', zIndex: 0 }} />
 
             {BOOKING_PROCESS.map((step, i) => (
               <motion.div
@@ -173,18 +173,18 @@ export default function Contact() {
                   <div
                     className="w-24 h-24 flex items-center justify-center font-display font-black text-3xl transition-all duration-300"
                     style={{
-                      border: '2px solid #2A2A2A',
-                      background: '#1C1C1C',
+                      border: '2px solid #E5E5E5',
+                      background: '#F5F5F5',
                       color: '#D71920',
                     }}
                   >
                     {step.num}
                   </div>
                 </div>
-                <h3 className="font-display font-bold text-white text-lg mb-3 leading-snug">
+                <h3 className="font-display font-bold text-[#1A1A1A] text-lg mb-3 leading-snug">
                   {step.title}
                 </h3>
-                <p className="text-sm leading-relaxed" style={{ color: '#A3A3A3' }}>
+                <p className="text-sm leading-relaxed" style={{ color: '#595959' }}>
                   {step.desc}
                 </p>
               </motion.div>
@@ -211,9 +211,9 @@ export default function Contact() {
                       <Icon size={18} style={{ color: '#D71920' }} />
                     </div>
                     <div>
-                      <p className="font-display text-xs font-semibold tracking-[0.18em] uppercase mb-0.5" style={{ color: '#A3A3A3' }}>{label}</p>
-                      <p className="text-white font-medium">{value}</p>
-                      <p className="text-sm" style={{ color: '#A3A3A3' }}>{sub}</p>
+                      <p className="font-display text-xs font-semibold tracking-[0.18em] uppercase mb-0.5" style={{ color: '#595959' }}>{label}</p>
+                      <p className="text-[#1A1A1A] font-medium">{value}</p>
+                      <p className="text-sm" style={{ color: '#595959' }}>{sub}</p>
                     </div>
                   </li>
                 ))}
@@ -223,7 +223,7 @@ export default function Contact() {
             {/* Right – Map with Logo Overlay */}
             <motion.div {...fadeUp} style={{ transitionDelay: '0.1s' }} className="relative">
               {/* Map */}
-              <div className="overflow-hidden aspect-video relative" style={{ border: '1px solid #2A2A2A' }}>
+              <div className="overflow-hidden aspect-video relative" style={{ border: '1px solid #E5E5E5' }}>
                 <iframe
                   src={CONTACT_INFO.googleMapsEmbed}
                   width="100%"
@@ -249,7 +249,7 @@ export default function Contact() {
                 href={CONTACT_INFO.googleMapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-display font-semibold tracking-wider uppercase transition-colors hover:text-white mt-4"
+                className="inline-flex items-center gap-2 text-sm font-display font-semibold tracking-wider uppercase transition-colors hover:text-[#B01018] mt-4"
                 style={{ color: '#D71920' }}
               >
                 <ExternalLink size={15} />

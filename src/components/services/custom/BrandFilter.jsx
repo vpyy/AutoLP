@@ -78,20 +78,20 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
           }}
           className="brand-btn relative px-3 md:px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none"
           style={{
-            color: activeId === null ? '#fff' : '#A3A3A3',
-            border: '1px solid #2A2A2A',
+            color: activeId === null ? '#fff' : '#4A4A4A',
+            border: '1px solid #141414',
             background: activeId === null ? '#D71920' : 'transparent',
           }}
           onMouseEnter={(e) => {
             if (activeId !== null) {
               e.currentTarget.style.borderColor = '#D71920'
-              e.currentTarget.style.color = '#FFFFFF'
+              e.currentTarget.style.color = '#D71920'
             }
           }}
           onMouseLeave={(e) => {
             if (activeId !== null) {
-              e.currentTarget.style.borderColor = '#2A2A2A'
-              e.currentTarget.style.color = '#A3A3A3'
+              e.currentTarget.style.borderColor = '#141414'
+              e.currentTarget.style.color = '#4A4A4A'
             }
           }}
           aria-pressed={activeId === null}
@@ -112,20 +112,20 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
               }}
               className="brand-btn relative px-3 md:px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none"
               style={{
-                color: isActive ? '#fff' : '#A3A3A3',
-                border: '1px solid #2A2A2A',
+                color: isActive ? '#fff' : '#4A4A4A',
+                border: '1px solid #141414',
                 background: 'transparent',
               }}
               onMouseEnter={(e) => {
                 if (!isActive) {
                   e.currentTarget.style.borderColor = '#D71920'
-                  e.currentTarget.style.color = '#FFFFFF'
+                  e.currentTarget.style.color = '#D71920'
                 }
               }}
               onMouseLeave={(e) => {
                 if (!isActive) {
-                  e.currentTarget.style.borderColor = '#2A2A2A'
-                  e.currentTarget.style.color = '#A3A3A3'
+                  e.currentTarget.style.borderColor = '#141414'
+                  e.currentTarget.style.color = '#4A4A4A'
                 }
               }}
               aria-pressed={isActive}
@@ -150,9 +150,9 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
             disabled={currentPage === 1}
             className="p-1.5 transition-colors"
             style={{
-              color: currentPage === 1 ? '#555' : '#A3A3A3',
-              border: '1px solid #2A2A2A',
-              background: '#1C1C1C',
+              color: currentPage === 1 ? '#8C8C8C' : '#4A4A4A',
+              border: '1px solid #141414',
+              background: '#F5F5F5',
               cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
             }}
             aria-label="Trang trước"
@@ -163,7 +163,7 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
           {/* Page info */}
           <span
             className="text-xs font-semibold uppercase tracking-wider px-2 py-1"
-            style={{ color: '#A3A3A3' }}
+            style={{ color: '#4A4A4A' }}
           >
             {currentPage} / {totalPages}
           </span>
@@ -173,9 +173,9 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
             disabled={currentPage === totalPages}
             className="p-1.5 transition-colors"
             style={{
-              color: currentPage === totalPages ? '#555' : '#A3A3A3',
-              border: '1px solid #2A2A2A',
-              background: '#1C1C1C',
+              color: currentPage === totalPages ? '#8C8C8C' : '#4A4A4A',
+              border: '1px solid #141414',
+              background: '#F5F5F5',
               cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
             }}
             aria-label="Trang sau"

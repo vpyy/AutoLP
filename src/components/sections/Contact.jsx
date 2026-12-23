@@ -51,7 +51,7 @@ export default function Contact() {
     <section
       id="contact"
       className="section-padding"
-      style={{ background: "#101010", borderTop: "1px solid #2A2A2A" }}
+      style={{ background: "#FFFFFF", borderTop: "1px solid #E5E5E5" }}
     >
       <div className="container-custom">
         <motion.div
@@ -82,8 +82,8 @@ export default function Contact() {
                     custom={i + 1}
                     className="flex items-start gap-4 p-5"
                     style={{
-                      background: "#1C1C1C",
-                      border: "1px solid #2A2A2A",
+                      background: "#F5F5F5",
+                      border: "1px solid #E5E5E5",
                     }}
                   >
                     <div
@@ -99,7 +99,7 @@ export default function Contact() {
                       <p className="font-display text-xs font-semibold tracking-[0.2em] uppercase text-brand-muted mb-1">
                         {item.label}
                       </p>
-                      <p className="text-white font-semibold">{item.value}</p>
+                      <p className="text-[#1A1A1A] font-semibold">{item.value}</p>
                       <p className="text-brand-muted text-sm">{item.sub}</p>
                     </div>
                   </motion.div>
@@ -119,7 +119,7 @@ export default function Contact() {
                         key={link.label}
                         href={link.href}
                         className="flex items-center gap-2.5 px-4 py-3 text-brand-muted hover:text-brand-accent transition-all duration-300"
-                        style={{ border: "1px solid #2A2A2A" }}
+                        style={{ border: "1px solid #E5E5E5" }}
                       >
                         <Icon size={16} />
                         <span className="font-display text-sm font-semibold tracking-wide">
@@ -136,7 +136,7 @@ export default function Contact() {
                 variants={fadeUp}
                 custom={5}
                 className="aspect-video flex items-center justify-center"
-                style={{ background: "#1C1C1C", border: "1px solid #2A2A2A" }}
+                style={{ background: "#F5F5F5", border: "1px solid #E5E5E5" }}
               >
                 <div className="text-center">
                   <MapPin
@@ -163,7 +163,7 @@ export default function Contact() {
                 >
                   Liên hệ ngay để được tư vấn miễn phí
                 </p>
-                <p className="text-white/80 leading-relaxed mb-8">
+                <p className="text-white/85 leading-relaxed mb-8">
                   Đội ngũ SaiGon AutoArt sẵn sàng lắng nghe và đề xuất giải pháp
                   phù hợp nhất với xe và ngân sách của bạn.
                 </p>
@@ -178,8 +178,8 @@ export default function Contact() {
                 </a>
               </div>
 
-              <div className="p-6" style={{ border: "1px solid #2A2A2A" }}>
-                <p className="font-display font-semibold text-white mb-3">
+              <div className="p-6" style={{ border: "1px solid #E5E5E5" }}>
+                <p className="font-display font-semibold text-[#1A1A1A] mb-3">
                   Tại sao chọn SaiGon AutoArt?
                 </p>
                 <ul className="space-y-2 text-brand-muted text-sm">

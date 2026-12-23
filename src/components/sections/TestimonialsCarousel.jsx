@@ -9,7 +9,7 @@ const GAP = 20 // = gap-5
 const TestimonialCard = ({ testimonial }) => (
   <div
     className="p-5 text-center h-full"
-    style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+    style={{ background: '#F5F5F5', border: '1px solid #E5E5E5' }}
   >
     {/* Avatar */}
     <div className="flex justify-center mb-4">
@@ -34,15 +34,15 @@ const TestimonialCard = ({ testimonial }) => (
     </div>
 
     {/* Text */}
-    <p className="text-white text-sm mb-4 leading-relaxed italic line-clamp-3">
+    <p className="text-[#1A1A1A] text-sm mb-4 leading-relaxed italic line-clamp-3">
       "{testimonial.text}"
     </p>
 
     {/* Name & Info */}
-    <p className="font-display font-bold text-white text-sm mb-1">
+    <p className="font-display font-bold text-[#1A1A1A] text-sm mb-1">
       {testimonial.name}
     </p>
-    <p className="text-xs mb-2" style={{ color: '#A3A3A3' }}>
+    <p className="text-xs mb-2" style={{ color: '#595959' }}>
       {testimonial.car}
     </p>
     <span
@@ -105,7 +105,7 @@ export default function TestimonialsCarousel() {
   const current = index % N
 
   return (
-    <section style={{ background: '#101010', paddingTop: '3rem', paddingBottom: '3rem' }}>
+    <section style={{ background: '#FFFFFF', paddingTop: '3rem', paddingBottom: '3rem' }}>
       <div className="container-custom">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -153,7 +153,7 @@ export default function TestimonialsCarousel() {
                 key={i}
                 className="h-1 rounded-full transition-all duration-300"
                 style={{
-                  background: active ? '#D71920' : '#2A2A2A',
+                  background: active ? '#D71920' : '#E5E5E5',
                   width: active ? '20px' : '6px',
                 }}
               />

@@ -19,8 +19,8 @@ function VideoEmbed({ video }) {
       className="mx-auto w-full max-w-[320px] overflow-hidden"
       style={{
         aspectRatio: `${video.width} / ${video.height}`,
-        border: '1px solid #2A2A2A',
-        background: '#1C1C1C',
+        border: '1px solid #141414',
+        background: '#F5F5F5',
       }}
     >
       <iframe

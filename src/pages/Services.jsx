@@ -56,7 +56,7 @@ export default function Services() {
         role="tabpanel"
         id={`panel-${activeTab}`}
         aria-labelledby={`tab-${activeTab}`}
-        style={{ background: '#101010' }}
+        style={{ background: '#FFFFFF' }}
       >
         <ServiceContent service={service} />
       </div>

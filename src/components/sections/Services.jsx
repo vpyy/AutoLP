@@ -21,9 +21,9 @@ function ServiceCard({ service, index }) {
       initial="hidden"
       animate={inView ? 'visible' : 'hidden'}
       className="group relative overflow-hidden transition-colors duration-500"
-      style={{ background: '#101010', border: '1px solid #2A2A2A' }}
+      style={{ background: '#FFFFFF', border: '1px solid #141414' }}
       onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(215,25,32,0.4)'}
-      onMouseLeave={(e) => e.currentTarget.style.borderColor = '#2A2A2A'}
+      onMouseLeave={(e) => e.currentTarget.style.borderColor = '#141414'}
     >
       <div className="relative overflow-hidden aspect-[4/3]">
         <img
@@ -41,7 +41,7 @@ function ServiceCard({ service, index }) {
       </div>
 
       <div className="p-6">
-        <h3 className="font-display font-bold text-white text-xl mb-3 group-hover:text-brand-accent transition-colors duration-300">
+        <h3 className="font-display font-bold text-[#141414] text-xl mb-3 group-hover:text-brand-accent transition-colors duration-300">
           {service.title}
         </h3>
         <p className="text-brand-muted text-sm leading-relaxed mb-5">{service.description}</p>
@@ -51,7 +51,7 @@ function ServiceCard({ service, index }) {
             <span
               key={tag}
               className="text-xs font-display tracking-wider uppercase px-2.5 py-1 text-brand-muted"
-              style={{ border: '1px solid #2A2A2A' }}
+              style={{ border: '1px solid #141414' }}
             >
               {tag}
             </span>
@@ -77,7 +77,7 @@ export default function Services() {
   const [headRef, headInView] = useScrollReveal()
 
   return (
-    <section id="services" className="section-padding" style={{ background: '#1C1C1C' }}>
+    <section id="services" className="section-padding" style={{ background: '#F5F5F5' }}>
       <div className="container-custom">
         <motion.div
           ref={headRef}

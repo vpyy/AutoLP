@@ -13,9 +13,9 @@ function ProjectCard({ project, index }) {
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1], delay: (index % 2) * 0.12 }}
       className="group overflow-hidden transition-colors duration-500"
-      style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+      style={{ background: '#F5F5F5', border: '1px solid #141414' }}
       onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(215,25,32,0.4)'}
-      onMouseLeave={(e) => e.currentTarget.style.borderColor = '#2A2A2A'}
+      onMouseLeave={(e) => e.currentTarget.style.borderColor = '#141414'}
     >
       <div className="relative overflow-hidden aspect-video">
         <img
@@ -33,7 +33,7 @@ function ProjectCard({ project, index }) {
       </div>
 
       <div className="p-6">
-        <h3 className="font-display font-bold text-white text-xl mb-3 leading-snug group-hover:text-brand-accent transition-colors duration-300">
+        <h3 className="font-display font-bold text-[#141414] text-xl mb-3 leading-snug group-hover:text-brand-accent transition-colors duration-300">
           {project.title}
         </h3>
         <p className="text-brand-muted text-sm leading-relaxed mb-5">{project.description}</p>
@@ -54,7 +54,7 @@ export default function Projects() {
   const [headRef, headInView] = useScrollReveal()
 
   return (
-    <section id="projects" className="section-padding" style={{ background: '#101010' }}>
+    <section id="projects" className="section-padding" style={{ background: '#FFFFFF' }}>
       <div className="container-custom">
         <motion.div
           ref={headRef}

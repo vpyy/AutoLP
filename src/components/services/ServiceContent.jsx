@@ -97,26 +97,26 @@ export default function ServiceContent({ service }) {
         <motion.div {...fadeUp} className="grid lg:grid-cols-2 gap-12 items-start">
           <div>
             <SectionTitle label="Giới Thiệu" title={service.label} />
-            <p className="mt-6 leading-relaxed whitespace-pre-line" style={{ color: '#A3A3A3', lineHeight: 1.8 }}>
+            <p className="mt-6 leading-relaxed whitespace-pre-line" style={{ color: '#4A4A4A', lineHeight: 1.8 }}>
               {service.intro}
             </p>
             {service.target && (
-              <p className="mt-4 text-sm italic" style={{ color: '#A3A3A3' }}>
-                <span className="font-semibold text-white">Phù hợp cho: </span>{service.target}
+              <p className="mt-4 text-sm italic" style={{ color: '#4A4A4A' }}>
+                <span className="font-semibold text-[#141414]">Phù hợp cho: </span>{service.target}
               </p>
             )}
           </div>
           {service.benefits?.length > 0 && (
             <div
               className="p-6 lg:p-8"
-              style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+              style={{ background: '#F5F5F5', border: '1px solid #141414' }}
             >
-              <p className="font-display font-semibold text-white text-sm tracking-widest uppercase mb-5">
+              <p className="font-display font-bold text-[#141414] text-xl mb-5 leading-tight tracking-normal">
                 Lợi Ích Nổi Bật
               </p>
               <ul className="space-y-3">
                 {service.benefits.map((b) => (
-                  <li key={b} className="flex items-start gap-3 text-sm" style={{ color: '#A3A3A3' }}>
+                  <li key={b} className="flex items-start gap-3 text-sm" style={{ color: '#4A4A4A' }}>
                     <CheckCircle2 size={16} className="shrink-0 mt-0.5" style={{ color: '#D71920' }} />
                     {b}
                   </li>
@@ -145,7 +145,7 @@ export default function ServiceContent({ service }) {
             
             {/* Brand Filter */}
             {service.brands?.length > 0 && (
-              <div className="mb-8 pb-6" style={{ borderBottom: '1px solid #2A2A2A' }}>
+              <div className="mb-8 pb-6" style={{ borderBottom: '1px solid #141414' }}>
                 <BrandFilter
                   brands={service.brands}
                   activeId={activeBrand}
@@ -187,7 +187,7 @@ export default function ServiceContent({ service }) {
                 >
                   <div
                     className="overflow-hidden"
-                    style={{ border: '1px solid #2A2A2A', background: '#1C1C1C' }}
+                    style={{ border: '1px solid #141414', background: '#F5F5F5' }}
                   >
                     <div className="relative overflow-hidden aspect-[4/3] lg:aspect-[3/4]">
                       <img
@@ -218,7 +218,7 @@ export default function ServiceContent({ service }) {
                         >
                           Thương hiệu đã chọn
                         </p>
-                        <p className="text-sm leading-relaxed" style={{ color: '#A3A3A3' }}>
+                        <p className="text-sm leading-relaxed" style={{ color: '#4A4A4A' }}>
                           {activeBrandInfo.description}
                         </p>
                       </div>
@@ -237,15 +237,15 @@ export default function ServiceContent({ service }) {
         <motion.div
           {...fadeUp}
           className="p-8 md:p-12 text-center"
-          style={{ background: '#1C1C1C', border: '1px solid #2A2A2A' }}
+          style={{ background: '#F5F5F5', border: '1px solid #141414' }}
         >
           <p className="font-display text-xs font-semibold tracking-[0.22em] uppercase mb-3" style={{ color: '#D71920' }}>
             Bạn Cần Tư Vấn?
           </p>
-          <h3 className="font-display font-bold text-white text-2xl md:text-3xl mb-3">
+          <h3 className="font-display font-bold text-[#141414] text-2xl md:text-3xl mb-3">
             Tư Vấn Dịch Vụ <span style={{ color: '#D71920' }}>{service.label}</span>
           </h3>
-          <p className="mb-8 max-w-lg mx-auto leading-relaxed" style={{ color: '#A3A3A3' }}>
+          <p className="mb-8 max-w-lg mx-auto leading-relaxed" style={{ color: '#4A4A4A' }}>
             Liên hệ SaiGon AutoArt để được tư vấn giải pháp phù hợp với xe của bạn.
           </p>
           <Link to="/lien-he" className="btn-primary inline-flex">

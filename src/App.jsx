@@ -20,7 +20,7 @@ function ScrollToTop() {
 
 function Layout() {
   return (
-    <div style={{ background: '#101010', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ background: '#FFFFFF', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Navbar />
       <main style={{ flex: 1 }}>
         <Routes>

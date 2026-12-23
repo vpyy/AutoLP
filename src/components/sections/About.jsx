@@ -25,7 +25,7 @@ export default function About() {
   const [imgRef, imgInView]   = useScrollReveal()
 
   return (
-    <section id="about" className="section-padding" style={{ background: '#101010' }}>
+    <section id="about" className="section-padding" style={{ background: '#FFFFFF' }}>
       <div className="container-custom">
         <div className="grid lg:grid-cols-2 gap-12 xl:gap-20 items-center">
           {/* Images */}
@@ -42,7 +42,7 @@ export default function About() {
             </div>
             <div
               className="absolute -bottom-8 -right-4 md:-right-8 w-1/2 overflow-hidden aspect-square"
-              style={{ border: '4px solid #101010' }}
+              style={{ border: '4px solid #FFFFFF' }}
             >
               <img src={WORK_IMAGE} alt="Quy trình làm việc" className="w-full h-full object-cover" loading="lazy" />
             </div>

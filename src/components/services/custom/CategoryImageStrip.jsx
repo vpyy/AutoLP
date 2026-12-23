@@ -27,8 +27,8 @@ export default function CategoryImageStrip({
     <div>
       {title && (
         <h3
-          className="font-display font-bold text-white text-lg md:text-xl mb-4 uppercase tracking-widest"
-          style={{ color: '#FFFFFF' }}
+          className="font-display font-bold text-[#141414] text-2xl md:text-3xl mb-4 leading-tight tracking-normal"
+          style={{ color: '#141414' }}
         >
           {title}
         </h3>
@@ -41,17 +41,17 @@ export default function CategoryImageStrip({
             onClick={() => onSelect(null)}
             className="text-xs font-semibold uppercase tracking-wider px-3 py-1.5 transition-colors duration-200"
             style={{
-              background: '#1C1C1C',
-              color: '#A3A3A3',
-              border: '1px solid #2A2A2A',
+              background: '#F5F5F5',
+              color: '#4A4A4A',
+              border: '1px solid #141414',
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = '#D71920'
-              e.currentTarget.style.color = '#FFFFFF'
+              e.currentTarget.style.color = '#D71920'
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = '#2A2A2A'
-              e.currentTarget.style.color = '#A3A3A3'
+              e.currentTarget.style.borderColor = '#141414'
+              e.currentTarget.style.color = '#4A4A4A'
             }}
           >
             ← Tất cả
@@ -167,14 +167,14 @@ export default function CategoryImageStrip({
                 <div className="pt-2 pb-1">
                   <p
                     className="font-display font-semibold text-sm leading-tight"
-                    style={{ color: isActive ? '#D71920' : '#FFFFFF' }}
+                    style={{ color: isActive ? '#D71920' : '#141414' }}
                   >
                     {cat.name}
                   </p>
                   {cat.description && (
                     <p
                       className="text-[11px] mt-0.5 leading-snug"
-                      style={{ color: '#A3A3A3' }}
+                      style={{ color: '#4A4A4A' }}
                     >
                       {cat.description}
                     </p>

@@ -53,7 +53,7 @@ export default function DataTable({
       {/* Demo badge */}
       <div className="mb-3 flex items-center gap-2">
         <DemoBadge variant="data" />
-        <span className="text-[11px]" style={{ color: '#A3A3A3' }}>
+        <span className="text-[11px]" style={{ color: '#4A4A4A' }}>
           Dữ liệu mẫu – chủ dự án cập nhật giá chính xác trước khi ra mắt.
         </span>
       </div>
@@ -69,7 +69,7 @@ export default function DataTable({
         <table
           id={tableId}
           className="w-full text-sm border-collapse"
-          style={{ minWidth: '480px', background: '#1C1C1C' }}
+          style={{ minWidth: '480px', background: '#F5F5F5' }}
           aria-label={caption || 'Bảng dữ liệu dịch vụ'}
         >
           {caption && (
@@ -83,7 +83,7 @@ export default function DataTable({
                   scope="col"
                   className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-wider"
                   style={{
-                    color: '#A3A3A3',
+                    color: '#4A4A4A',
                     width: col.width || 'auto',
                     whiteSpace: 'nowrap',
                   }}
@@ -109,12 +109,12 @@ export default function DataTable({
                   onMouseEnter={() => setHoveredRow(i)}
                   onMouseLeave={() => setHoveredRow(null)}
                   style={{
-                    borderBottom: '1px solid #2A2A2A',
+                    borderBottom: '1px solid #141414',
                     background:
                       isHighlighted
                         ? 'rgba(215,25,32,0.07)'
                         : hoveredRow === i
-                        ? 'rgba(255,255,255,0.03)'
+                        ? 'rgba(20,20,20,0.05)'
                         : 'transparent',
                     transition: 'background 150ms',
                   }}
@@ -124,7 +124,7 @@ export default function DataTable({
                       key={col.key}
                       className="px-4 py-3 align-top"
                       style={{
-                        color: col.key === 'price' ? '#FFFFFF' : '#A3A3A3',
+                        color: col.key === 'price' ? '#141414' : '#4A4A4A',
                         fontWeight: col.key === 'price' ? 600 : 400,
                       }}
                     >
@@ -162,7 +162,7 @@ export default function DataTable({
                 <td
                   colSpan={columns.length + 1}
                   className="px-4 py-6 text-center"
-                  style={{ color: '#A3A3A3' }}
+                  style={{ color: '#4A4A4A' }}
                 >
                   Chưa có dữ liệu.
                 </td>
@@ -185,8 +185,8 @@ export default function DataTable({
             disabled={currentPage === 1}
             className="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors duration-200"
             style={{
-              color: currentPage === 1 ? '#555' : '#D71920',
-              border: `1px solid ${currentPage === 1 ? '#3A3A3A' : 'rgba(215,25,32,0.4)'}`,
+              color: currentPage === 1 ? '#8C8C8C' : '#D71920',
+              border: `1px solid ${currentPage === 1 ? '#D4D4D4' : 'rgba(215,25,32,0.4)'}`,
               cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
             }}
             aria-label="Trang trước"
@@ -195,7 +195,7 @@ export default function DataTable({
             Trước
           </button>
 
-          <span className="text-xs font-semibold tracking-wide" style={{ color: '#A3A3A3' }}>
+          <span className="text-xs font-semibold tracking-wide" style={{ color: '#4A4A4A' }}>
             {currentPage} / {totalPages}
           </span>
 
@@ -204,8 +204,8 @@ export default function DataTable({
             disabled={currentPage === totalPages}
             className="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors duration-200"
             style={{
-              color: currentPage === totalPages ? '#555' : '#D71920',
-              border: `1px solid ${currentPage === totalPages ? '#3A3A3A' : 'rgba(215,25,32,0.4)'}`,
+              color: currentPage === totalPages ? '#8C8C8C' : '#D71920',
+              border: `1px solid ${currentPage === totalPages ? '#D4D4D4' : 'rgba(215,25,32,0.4)'}`,
               cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
             }}
             aria-label="Trang sau"

@@ -8,17 +8,18 @@ export default {
     extend: {
       colors: {
         brand: {
-          bg:      '#101010',
-          surface: '#1C1C1C',
+          bg:      '#FFFFFF',
+          surface: '#F5F5F5',
           accent:  '#D71920',
           dark:    '#B01018',
-          muted:   '#A3A3A3',
-          border:  '#2A2A2A',
+          text:    '#1A1A1A',
+          muted:   '#595959',
+          border:  '#E5E5E5',
         },
       },
       fontFamily: {
-        sans:    ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Barlow Condensed', 'Inter', 'system-ui', 'sans-serif'],
+        sans:    ['Google Sans', 'system-ui', 'sans-serif'],
+        display: ['Google Sans', 'system-ui', 'sans-serif'],
       },
       screens: {
         xs:   '480px',

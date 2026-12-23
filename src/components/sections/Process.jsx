@@ -37,7 +37,7 @@ export default function Process() {
   const [headRef, headInView] = useScrollReveal()
 
   return (
-    <section id="process" className="section-padding overflow-hidden" style={{ background: '#101010' }}>
+    <section id="process" className="section-padding overflow-hidden" style={{ background: '#FFFFFF' }}>
       <div className="container-custom">
         <motion.div
           ref={headRef}
@@ -56,7 +56,7 @@ export default function Process() {
 
         <div className="relative grid md:grid-cols-4 gap-8">
           {/* Connector line */}
-          <div className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px z-0" style={{ background: '#2A2A2A' }} />
+          <div className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px z-0" style={{ background: '#141414' }} />
 
           {steps.map((step, i) => {
             const [ref, inView] = useScrollReveal()
@@ -73,7 +73,7 @@ export default function Process() {
                 <div className="relative mb-6">
                   <div
                     className="w-20 h-20 flex items-center justify-center"
-                    style={{ border: '2px solid #2A2A2A', background: '#1C1C1C' }}
+                    style={{ border: '2px solid #141414', background: '#F5F5F5' }}
                   >
                     <Icon size={28} className="text-brand-accent" />
                   </div>
@@ -87,7 +87,7 @@ export default function Process() {
                 <p className="font-display text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent mb-2">
                   Bước {step.number}
                 </p>
-                <h3 className="font-display font-bold text-white text-lg mb-3">{step.title}</h3>
+                <h3 className="font-display font-bold text-[#141414] text-lg mb-3">{step.title}</h3>
                 <p className="text-brand-muted text-sm leading-relaxed">{step.description}</p>
               </motion.div>
             )
