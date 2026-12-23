@@ -15,6 +15,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Chặn trình duyệt mobile giãn layout viewport theo bảng rộng, giữ nút fixed không bị lệch */
+  main {
+    overflow-x: clip;
+  }
+
   body {
     background-color: #101010;
     color: #ffffff;

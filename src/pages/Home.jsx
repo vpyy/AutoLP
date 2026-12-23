@@ -21,24 +21,27 @@ import SectionTitle from "../components/common/SectionTitle";
 import { CONTACT_INFO } from "../data/contact";
 import { SEO_CONFIG } from "../utils/seoConfig";
 import sgaaLogo from "../data/sgaa_logo.png";
+import mainhomeImg from "../assets/images/demo/home/mainhome.jpg";
+import home1Img from "../assets/images/demo/home/home1.jpg";
+import home2Img from "../assets/images/demo/home/home2.jpg";
+import home3Img from "../assets/images/demo/home/home3.jpg";
 
 // ── Images ────────────────────────────────────────────────────────────────────
 const HERO_IMAGE =
   "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1920&q=85";
-const ABOUT_MAIN =
-  "https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=1000&q=80";
+const ABOUT_MAIN = mainhomeImg;
 const ABOUT_INSET = sgaaLogo;
 const STRIP_IMGS = [
   {
-    src: "https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=800&q=80",
+    src: home1Img,
     alt: "Dán PPF bảo vệ sơn xe",
   },
   {
-    src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+    src: home2Img,
     alt: "Nâng cấp nội thất da cao cấp",
   },
   {
-    src: "https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=800&q=80",
+    src: home3Img,
     alt: "Xe thể thao sau khi nâng cấp",
   },
 ];
