@@ -100,7 +100,7 @@ export default function Navbar() {
               {/* Contact info – hidden on mobile */}
               <div className="hidden lg:flex flex-col gap-2 text-right whitespace-nowrap">
                 <a
-                  href={`tel:${CONTACT_INFO.hotline}`}
+                  href={`tel:${CONTACT_INFO.hotlineTel}`}
                   className="flex items-center justify-end gap-1.5 font-display font-semibold text-xs tracking-wide text-white hover:text-[#D71920] transition-colors"
                 >
                   <Phone size={14} className="shrink-0" />

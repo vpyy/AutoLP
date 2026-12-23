@@ -10,6 +10,7 @@ export const CONTACT_INFO = {
   province: "Đà Nẵng",
   country: "Việt Nam",
   hotline: "0935790790 - 0794356789 (Mr. Hoàng)",
+  hotlineTel: "0935790790",
   zalo: "0794356789",
   zaloLink: "https://zalo.me/0794356789",
   facebook: "SaiGonAutoArt",

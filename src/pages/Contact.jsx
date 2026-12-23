@@ -13,7 +13,7 @@ const QUICK_CHANNELS = [
     title: 'Gọi Hotline',
     desc: 'Tư vấn nhanh, báo giá trực tiếp qua điện thoại.',
     action: `Gọi ${CONTACT_INFO.hotline}`,
-    href: `tel:${CONTACT_INFO.hotline}`,
+    href: `tel:${CONTACT_INFO.hotlineTel}`,
     color: '#D71920',
   },
   {

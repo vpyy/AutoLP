@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ZoomIn } from 'lucide-react'
 import SeoHead from '../components/common/SeoHead'
 import PageBanner from '../components/common/PageBanner'
+import BrandMarquee from '../components/common/BrandMarquee'
 import Lightbox from '../components/ui/Lightbox'
 import TestimonialsCarousel from '../components/sections/TestimonialsCarousel'
 import { GALLERY_ITEMS, GALLERY_CATEGORIES } from '../data/gallery'
@@ -86,7 +87,7 @@ export default function Gallery() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="flex flex-wrap gap-3 mb-16 justify-center"
+            className="flex flex-wrap gap-3 mb-6 justify-center"
             role="group"
             aria-label="Lọc theo hạng mục"
           >
@@ -109,6 +110,10 @@ export default function Gallery() {
               )
             })}
           </motion.div>
+
+          <div className="mb-10">
+            <BrandMarquee />
+          </div>
 
           {/* Grid */}
           <motion.div
