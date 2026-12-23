@@ -2,7 +2,6 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
-  ChevronDown,
   ArrowRight,
   CheckCircle2,
   MapPin,
@@ -136,7 +135,7 @@ function Hero() {
       <div className="pt-16 md:pt-20" />
       <section
         ref={ref}
-        className="relative h-[calc(100vh-8rem)] md:h-[calc(100vh-10rem)] min-h-[480px] overflow-hidden"
+        className="relative h-[66vh] min-h-[420px] overflow-hidden"
       >
       <motion.div className="absolute inset-0" style={{ scale: imgScale }}>
         <img
@@ -179,7 +178,7 @@ function Hero() {
             <motion.h1
               variants={line}
               className="font-display font-black text-white leading-[0.93] mb-1"
-              style={{ fontSize: "clamp(3rem, 7.5vw, 7rem)" }}
+              style={{ fontSize: "clamp(1.9rem, 4.8vw, 4.5rem)" }}
             >
               SAIGON <span style={{ color: "#D71920" }}>AUTO ART</span>
             </motion.h1>
@@ -210,18 +209,6 @@ function Hero() {
       </motion.div>
 
       </section>
-
-      <div className="flex flex-col items-center justify-center gap-0.5 py-3 bg-white text-black">
-        <span className="font-display text-xs font-semibold tracking-[0.2em] uppercase">
-          Scroll
-        </span>
-        <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-        >
-          <ChevronDown size={18} className="text-[#D71920]" />
-        </motion.div>
-      </div>
     </>
   );
 }
@@ -229,7 +216,7 @@ function Hero() {
 // ── About ─────────────────────────────────────────────────────────────────────
 function About() {
   return (
-    <section className="section-padding" style={{ background: "#FFFFFF" }}>
+    <section className="pt-12 pb-20 md:pt-14 md:pb-28" style={{ background: "#FFFFFF" }}>
       <div className="container-custom">
         {/* Main 2-col layout */}
         <div className="grid lg:grid-cols-2 gap-12 xl:gap-20 items-center mb-16">

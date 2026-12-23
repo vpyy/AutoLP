@@ -11,7 +11,7 @@ export default function PageBanner({ title, titleAccent, subtitle, label, image 
     : `${title} - SaiGon AutoArt banner`
 
   return (
-    <div className="relative overflow-hidden" style={{ minHeight: '420px' }}>
+    <div className="relative overflow-hidden" style={{ minHeight: '270px' }}>
       {/* Background image */}
       <div className="absolute inset-0">
         <img
@@ -27,19 +27,19 @@ export default function PageBanner({ title, titleAccent, subtitle, label, image 
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container-custom flex items-center justify-between" style={{ minHeight: '420px' }}>
-        <div className="max-w-2xl pt-32 pb-20">
+      <div className="relative z-10 container-custom flex items-center justify-between" style={{ minHeight: '270px' }}>
+        <div className="max-w-2xl pt-28 pb-12">
           {label && (
             <p
-              className="font-display font-semibold tracking-[0.22em] uppercase text-sm mb-4"
+              className="font-display font-semibold tracking-[0.22em] uppercase text-xs mb-2"
               style={{ color: '#D71920' }}
             >
               {label}
             </p>
           )}
           <h1
-            className="font-display font-black text-white leading-[1.0] mb-6"
-            style={{ fontSize: 'clamp(3.2rem, 7vw, 6rem)', fontWeight: 900, letterSpacing: '-0.02em' }}
+            className="font-display font-bold text-white leading-[1.05] mb-3"
+            style={{ fontSize: 'clamp(1.9rem, 3.8vw, 3.25rem)', letterSpacing: '-0.01em' }}
           >
             {title}
             {titleAccent && (
@@ -47,16 +47,16 @@ export default function PageBanner({ title, titleAccent, subtitle, label, image 
             )}
           </h1>
           {subtitle && (
-            <p className="text-white/80 text-lg leading-relaxed max-w-lg">{subtitle}</p>
+            <p className="text-white/80 text-sm md:text-base leading-relaxed max-w-lg">{subtitle}</p>
           )}
         </div>
 
         {/* Logo on the right */}
-        <div className="hidden lg:flex items-center justify-center pr-4">
+        <div className="hidden lg:flex items-center justify-center pr-4 pt-20">
           <img
             src={logoSGAA}
             alt="Logo SaiGon AutoArt - King Wrap Đà Nẵng"
-            className="h-24 w-auto object-contain"
+            className="h-16 w-auto object-contain"
             loading="eager"
           />
         </div>

@@ -128,20 +128,16 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-
-        {/* Bottom bar */}
-        <div className="py-5 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderTop: '1px solid rgba(255,255,255,0.15)' }}>
-          <p className="font-sans text-sm font-medium text-white/70">
-            © {new Date().getFullYear()} SaiGon AutoArt. All rights reserved.
-          </p>
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="group flex items-center gap-2 font-sans text-sm font-bold tracking-widest uppercase text-white hover:text-[#D71920] transition-colors duration-200"
-          >
-            <ArrowUp size={16} className="group-hover:-translate-y-1 transition-transform duration-200" />
-            Lên đầu trang
-          </button>
-        </div>
+         <div className="flex justify-end pr-6 pb-6">
+  <button
+    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+    className="group flex items-center gap-2 font-sans text-sm font-bold tracking-widest uppercase text-white hover:text-[#D71920] transition-colors duration-200"
+  >
+    <ArrowUp size={16} className="group-hover:-translate-y-1 transition-transform duration-200" />
+    Lên đầu trang
+  </button>
+</div>
+      
       </div>
     </footer>
   )
