@@ -87,10 +87,11 @@ Use a fixed or sticky header with these navigation items:
 
 Include a prominent **ĐẶT LỊCH / TƯ VẤN** call-to-action.
 
-Behavior: - Header always has a white (subtly translucent) background
-with dark text on every page, including Home, and hero/banner content
+Behavior: - Header always has a solid sport red (`#D71920`) background
+with white text on every page, including Home, and hero/banner content
 starts below the header. - Navigation links smoothly scroll to their corresponding
-sections. - Provide a usable mobile hamburger menu. - Keep the header
+sections. - Provide a usable mobile hamburger menu, and show the text
+`Sài Gòn Auto Art` next to the logo in the mobile header. - Keep the header
 readable and unobtrusive.
 
 ## 4. Landing page sections

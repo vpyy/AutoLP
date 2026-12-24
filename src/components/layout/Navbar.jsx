@@ -40,7 +40,7 @@ export default function Navbar() {
         transition={{ duration: 0.5 }}
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
-          background: isSolid ? 'rgba(215,25,32,0.97)' : 'transparent',
+          background: isSolid ? '#D71920' : 'transparent',
           backdropFilter: isSolid ? 'blur(12px)' : 'none',
           borderBottom: isSolid ? '1px solid rgba(255,255,255,0.15)' : 'none',
           boxShadow: isSolid ? '0 4px 24px rgba(0,0,0,0.18)' : 'none',
@@ -55,6 +55,9 @@ export default function Navbar() {
                 alt="SaiGon Auto Art"
                 className="h-14 md:h-16 w-auto rounded-full object-contain transition-transform duration-300 group-hover:scale-105"
               />
+              <span className="lg:hidden ml-2.5 font-display font-bold text-sm sm:text-base tracking-wide text-white whitespace-nowrap">
+                Sài Gòn Auto Art
+              </span>
             </Link>
 
             {/* Desktop Nav - Center */}
@@ -96,7 +99,7 @@ export default function Navbar() {
               <div className="hidden lg:flex flex-col gap-2 text-right whitespace-nowrap">
                 <a
                   href={`tel:${CONTACT_INFO.hotlineTel}`}
-                  className="flex items-center justify-end gap-1.5 font-display font-bold text-xs tracking-wide text-white hover:text-white/80 transition-colors"
+                  className="flex items-center justify-end gap-1.5 font-display font-bold text-base tracking-wide text-white hover:text-white/80 transition-colors"
                 >
                   <Phone size={14} className="shrink-0 text-white" />
                   {CONTACT_INFO.hotline}
@@ -150,7 +153,10 @@ export default function Navbar() {
               aria-label="Mobile menu"
             >
               <div className="flex items-center justify-between p-6" style={{ borderBottom: '1px solid #E5E5E5' }}>
-                <img src={sgaaLogo} alt="SaiGon Auto Art" className="h-12 w-12 rounded-full object-contain" />
+                <div className="flex items-center gap-3">
+                  <img src={sgaaLogo} alt="SaiGon Auto Art" className="h-12 w-12 rounded-full object-contain" />
+                  <span className="font-display font-bold text-base text-[#D71920] tracking-wide">Sài Gòn Auto Art</span>
+                </div>
                 <button
                   onClick={() => setMobileOpen(false)}
                   className="p-2 text-[#595959] hover:text-[#D71920] transition-colors"

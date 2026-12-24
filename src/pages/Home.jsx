@@ -135,14 +135,14 @@ function HeroBanner() {
   const sideCards = [
     {
       src: decalWrapImg,
-      alt: "Dán đổi màu toàn xe",
-      label: "Dán đổi màu toàn xe",
+      alt: "Âm Thanh Ô Tô",
+      label: "Âm Thanh Ô Tô",
       to: "/dich-vu",
     },
     {
       src: decalRoofImg,
-      alt: "Dán nóc, vai gương",
-      label: "Dán nóc, vai gương",
+      alt: "PPF, Cách Nhiệt, Wrap Đổi Màu",
+      label: "PPF, Cách Nhiệt, Wrap Đổi Màu",
       to: "/dich-vu",
     },
   ];
