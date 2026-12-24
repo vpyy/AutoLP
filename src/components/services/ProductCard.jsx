@@ -105,12 +105,12 @@ export default function ProductCard({ product, index = 0 }) {
               <button
                 key={idx}
                 onClick={() => handleImageChange(idx)}
-                className="text-xs font-display font-semibold tracking-wider uppercase px-2.5 py-1.5 transition-all duration-300"
+                className="product-view-btn text-xs font-display font-semibold tracking-wider uppercase px-2.5 py-1.5"
                 style={{
                   background: idx === imageIndex ? '#D71920' : 'rgba(0,0,0,0.6)',
                   color: '#fff',
                   border: idx === imageIndex
-                    ? 'none'
+                    ? '1px solid #D71920'
                     : '1px solid rgba(255,255,255,0.3)',
                 }}
               >

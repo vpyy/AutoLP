@@ -85,8 +85,100 @@
     background-color: #d71920;
     color: #ffffff;
   }
-  .btn-primary:hover { background-color: #b01018; }
+  .btn-primary:hover {
+    background-color: #b01018;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(215, 25, 32, 0.3);
+  }
+  .btn-primary:active { transform: translateY(0) scale(0.98); box-shadow: none; }
+  .btn-primary svg { transition: transform 0.3s ease; }
+  .btn-primary:hover svg { transform: translateX(3px); }
+
+  /* Filter tab button (showcase, bộ lọc ảnh) */
+  .filter-btn {
+    background-color: #ffffff;
+    border: 1px solid #d1d1d1;
+    color: #1a1a1a;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .filter-btn:hover {
+    background-color: rgba(215, 25, 32, 0.06);
+    border-color: #d71920;
+    color: #d71920;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(215, 25, 32, 0.12);
+  }
+  .filter-btn-active,
+  .filter-btn-active:hover {
+    background-color: #d71920;
+    border-color: #d71920;
+    color: #ffffff;
+  }
+  .filter-btn-active:hover {
+    background-color: #b01018;
+    box-shadow: 0 8px 20px rgba(215, 25, 32, 0.28);
+  }
   .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Nút viền dùng chung trong trang dịch vụ – hover đồng bộ */
+  .service-btn-outline {
+    background-color: #ffffff;
+    border: 1px solid #d1d1d1;
+    color: #4a4a4a;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .service-btn-outline:hover:not(:disabled) {
+    background-color: rgba(215, 25, 32, 0.06);
+    border-color: #d71920;
+    color: #d71920;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(215, 25, 32, 0.12);
+  }
+  .service-btn-outline:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Nút viền đỏ (hỏi giá, link phụ) – hover đổi nền đỏ chữ trắng */
+  .service-btn-red {
+    background-color: transparent;
+    border: 1px solid rgba(215, 25, 32, 0.4);
+    color: #d71920;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .service-btn-red:hover {
+    background-color: #d71920 !important;
+    border-color: #d71920 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(215, 25, 32, 0.28);
+  }
+
+  /* Nút chuyển ảnh Trước/Sau trên ProductCard */
+  .product-view-btn {
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .product-view-btn:hover {
+    background-color: rgba(215, 25, 32, 0.9) !important;
+    border-color: #d71920 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Nút điều hướng trên nền tối (Lightbox thư viện) */
+  .lightbox-btn {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lightbox-btn:hover {
+    background-color: #d71920;
+    color: #ffffff;
+    border-color: #d71920;
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(215, 25, 32, 0.45);
+  }
 
   /* Ghost button for light sections */
   .btn-ghost {
@@ -101,7 +193,11 @@
     border-color: #d71920;
     color: #d71920;
     background-color: rgba(215, 25, 32, 0.04);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26, 26, 26, 0.08);
   }
+  .btn-ghost svg { transition: transform 0.3s ease; }
+  .btn-ghost:hover svg { transform: translateX(3px); }
 
   /* Ghost button for hero / dark photo overlays */
   .btn-ghost-light {
@@ -116,7 +212,11 @@
     border-color: #d71920;
     background-color: rgba(215, 25, 32, 0.25);
     color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
   }
+  .btn-ghost-light svg { transition: transform 0.3s ease; }
+  .btn-ghost-light:hover svg { transform: translateX(3px); }
 
   /* Image gradient overlay utility */
   .img-overlay {

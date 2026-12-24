@@ -1,7 +1,7 @@
 /**
  * SEO Configuration & utilities
  */
-export const SITE_URL = 'https://saigonautoart.com'
+export const SITE_URL = 'https://vpyy.github.io/AutoLP'
 export const SITE_NAME = 'SaiGon Auto Art'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`
 

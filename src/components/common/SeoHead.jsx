@@ -1,15 +1,26 @@
+import { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { SITE_URL, SITE_NAME } from '../../utils/seoConfig'
 
-export default function SeoHead({ 
-  title, 
-  description, 
-  path = '/', 
+export default function SeoHead({
+  title,
+  description,
+  path = '/',
   image,
-  children 
+  children
 }) {
   const canonicalUrl = `${SITE_URL}${path}`
   const ogImage = image || `${SITE_URL}/og-image.jpg`
+
+  // Gỡ thẻ meta/canonical tĩnh trong index.html sau khi Helmet gắn thẻ của trang hiện tại,
+  // tránh bị trùng 2 canonical / 2 meta description trên DOM.
+  useEffect(() => {
+    document
+      .querySelectorAll(
+        'link[rel="canonical"]:not([data-rh]), meta[name="description"]:not([data-rh]), meta[name="robots"]:not([data-rh]), meta[property^="og:"]:not([data-rh]), meta[name^="twitter:"]:not([data-rh])'
+      )
+      .forEach((el) => el.remove())
+  }, [canonicalUrl, title])
 
   return (
     <Helmet>

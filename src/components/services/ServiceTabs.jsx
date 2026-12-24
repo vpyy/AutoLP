@@ -55,10 +55,51 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
           animation: tabFillLeftToRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
+        .tab-hover-bg {
+          position: absolute;
+          inset: 0;
+          background: rgba(215, 25, 32, 0.08);
+          transform: scaleX(0);
+          transform-origin: left center;
+          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+          pointer-events: none;
+          z-index: 0;
+        }
+
+        .service-tab-btn:not(.is-active):hover {
+          color: #D71920 !important;
+        }
+
+        .service-tab-btn:not(.is-active):hover .tab-hover-bg {
+          transform: scaleX(1);
+        }
+
+        .service-tab-btn::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          height: 2px;
+          background: #D71920;
+          transform: scaleX(0);
+          transform-origin: left center;
+          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+          z-index: 2;
+        }
+
+        .service-tab-btn:not(.is-active):hover::after {
+          transform: scaleX(1);
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .tab-fill.is-active {
             animation: none;
             transform: scaleX(1);
+          }
+          .tab-hover-bg,
+          .service-tab-btn::after {
+            transition: none;
           }
         }
       `}</style>
@@ -82,13 +123,14 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
               tabIndex={isActive ? 0 : -1}
               onClick={() => onChange(tab.slug)}
               onKeyDown={(e) => handleKeyDown(e, i)}
-              className="relative shrink-0 overflow-hidden px-5 py-4 font-display font-bold text-sm tracking-wider transition-colors duration-300 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[#D71920]"
+              className={`service-tab-btn ${isActive ? 'is-active' : ''} relative shrink-0 overflow-hidden px-5 py-4 font-display font-bold text-sm tracking-wider transition-all duration-300 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[#D71920]`}
               style={{
                 color: isActive ? '#fff' : '#000000',
                 borderBottom: '2px solid transparent',
                 background: 'transparent',
               }}
             >
+              <span aria-hidden="true" className="tab-hover-bg" />
               {/* Lớp fill chạy từ trái sang phải.
                   key theo isActive để animation chạy lại mỗi lần tab được chọn */}
               <span

@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Phone, MapPin } from 'lucide-react'
 import { CONTACT_INFO } from '../../data/contact'
+import sgaaLogo from '../../data/sgaa_logo.png'
 
 const NAV_LINKS = [
   { label: 'Giới thiệu',  to: '/' },
@@ -39,22 +40,21 @@ export default function Navbar() {
         transition={{ duration: 0.5 }}
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
-          background: isSolid ? 'rgba(255,255,255,0.97)' : 'transparent',
+          background: isSolid ? 'rgba(215,25,32,0.97)' : 'transparent',
           backdropFilter: isSolid ? 'blur(12px)' : 'none',
-          borderBottom: isSolid ? '1px solid #E5E5E5' : 'none',
-          boxShadow: isSolid ? '0 4px 24px rgba(26,26,26,0.06)' : 'none',
+          borderBottom: isSolid ? '1px solid rgba(255,255,255,0.15)' : 'none',
+          boxShadow: isSolid ? '0 4px 24px rgba(0,0,0,0.18)' : 'none',
         }}
       >
         <div className="container-custom">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo - Left */}
-            <Link to="/" className="flex flex-col leading-none group shrink-0">
-              <span className={`font-display font-black text-xl md:text-2xl tracking-wider group-hover:text-[#D71920] transition-colors duration-300 ${isSolid ? 'text-black' : 'text-white'}`}>
-                SAIGON
-              </span>
-              <span className="font-display font-black text-xl md:text-2xl tracking-wider" style={{ color: '#D71920' }}>
-                AUTOART
-              </span>
+            <Link to="/" className="flex items-center shrink-0 group">
+              <img
+                src={sgaaLogo}
+                alt="SaiGon Auto Art"
+                className="h-14 md:h-16 w-auto rounded-full object-contain transition-transform duration-300 group-hover:scale-105"
+              />
             </Link>
 
             {/* Desktop Nav - Center */}
@@ -67,8 +67,8 @@ export default function Navbar() {
                   className={({ isActive }) =>
                     `font-display font-bold text-sm tracking-wider uppercase relative group transition-colors duration-300 ${
                       isActive
-                        ? (isSolid ? 'text-[#D71920]' : 'text-white')
-                        : (isSolid ? 'text-black hover:text-[#D71920]' : 'text-white/90 hover:text-white')
+                        ? 'text-white'
+                        : 'text-white/90 hover:text-white'
                     }`
                   }
                 >
@@ -76,14 +76,13 @@ export default function Navbar() {
                     <>
                       {link.label}
                       <span
-                        className="absolute -bottom-1 left-0 h-0.5 transition-all duration-300"
+                        className="absolute -bottom-1 left-0 h-0.5 transition-all duration-300 bg-white"
                         style={{
                           width: isActive ? '100%' : '0%',
-                          background: '#D71920',
                         }}
                       />
                       {!isActive && (
-                        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#D71920] group-hover:w-full transition-all duration-300" />
+                        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300" />
                       )}
                     </>
                   )}
@@ -97,25 +96,25 @@ export default function Navbar() {
               <div className="hidden lg:flex flex-col gap-2 text-right whitespace-nowrap">
                 <a
                   href={`tel:${CONTACT_INFO.hotlineTel}`}
-                  className={`flex items-center justify-end gap-1.5 font-display font-bold text-xs tracking-wide hover:text-[#D71920] transition-colors ${isSolid ? 'text-black' : 'text-white'}`}
+                  className="flex items-center justify-end gap-1.5 font-display font-bold text-xs tracking-wide text-white hover:text-white/80 transition-colors"
                 >
-                  <Phone size={14} className="shrink-0 text-[#D71920]" />
+                  <Phone size={14} className="shrink-0 text-white" />
                   {CONTACT_INFO.hotline}
                 </a>
                 <a
                   href={`https://maps.google.com/?q=${encodeURIComponent(CONTACT_INFO.address)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex items-start justify-end gap-1.5 font-display text-xs tracking-wide hover:text-[#D71920] transition-colors whitespace-nowrap ${isSolid ? 'text-black' : 'text-white/85'}`}
+                  className="flex items-start justify-end gap-1.5 font-display text-xs tracking-wide text-white/90 hover:text-white transition-colors whitespace-nowrap"
                 >
-                  <MapPin size={14} className="shrink-0 mt-0.5 text-[#D71920]" />
+                  <MapPin size={14} className="shrink-0 mt-0.5 text-white" />
                   <span className="text-right leading-tight truncate">{CONTACT_INFO.address}</span>
                 </a>
               </div>
 
               {/* Hamburger */}
               <button
-                className={`lg:hidden p-2 hover:text-[#D71920] transition-colors ml-auto ${isSolid ? 'text-black' : 'text-white'}`}
+                className="lg:hidden p-2 text-white hover:text-white/80 transition-colors ml-auto"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Mở menu điều hướng"
                 aria-expanded={mobileOpen}
@@ -151,10 +150,7 @@ export default function Navbar() {
               aria-label="Mobile menu"
             >
               <div className="flex items-center justify-between p-6" style={{ borderBottom: '1px solid #E5E5E5' }}>
-                <div className="flex flex-col leading-none">
-                  <span className="font-display font-black text-lg tracking-wider text-black">SAIGON</span>
-                  <span className="font-display font-black text-lg tracking-wider" style={{ color: '#D71920' }}>AUTOART</span>
-                </div>
+                <img src={sgaaLogo} alt="SaiGon Auto Art" className="h-12 w-12 rounded-full object-contain" />
                 <button
                   onClick={() => setMobileOpen(false)}
                   className="p-2 text-[#595959] hover:text-[#D71920] transition-colors"

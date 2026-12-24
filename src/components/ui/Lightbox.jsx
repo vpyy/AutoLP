@@ -40,8 +40,7 @@ export default function Lightbox({ items, activeIndex, onClose, onPrev, onNext }
 
         {/* Close */}
         <button
-          className="absolute top-5 right-5 z-10 p-2 text-white/60 hover:text-white transition-colors"
-          style={{ background: 'rgba(255,255,255,0.08)' }}
+          className="lightbox-btn absolute top-5 right-5 z-10 p-2 cursor-pointer"
           onClick={onClose}
           aria-label="Đóng lightbox"
         >
@@ -50,8 +49,7 @@ export default function Lightbox({ items, activeIndex, onClose, onPrev, onNext }
 
         {/* Prev */}
         <button
-          className="absolute left-3 md:left-5 z-10 p-3 text-white/60 hover:text-white transition-colors"
-          style={{ background: 'rgba(255,255,255,0.08)' }}
+          className="lightbox-btn absolute left-3 md:left-5 z-10 p-3 cursor-pointer"
           onClick={(e) => { e.stopPropagation(); onPrev() }}
           aria-label="Ảnh trước"
         >
@@ -82,8 +80,7 @@ export default function Lightbox({ items, activeIndex, onClose, onPrev, onNext }
 
         {/* Next */}
         <button
-          className="absolute right-3 md:right-5 z-10 p-3 text-white/60 hover:text-white transition-colors"
-          style={{ background: 'rgba(255,255,255,0.08)' }}
+          className="lightbox-btn absolute right-3 md:right-5 z-10 p-3 cursor-pointer"
           onClick={(e) => { e.stopPropagation(); onNext() }}
           aria-label="Ảnh tiếp theo"
         >

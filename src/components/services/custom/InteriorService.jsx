@@ -64,12 +64,12 @@ export default function InteriorService({ service }) {
             >
               {service.labelEn}
             </p>
-            <h2
+            <h1
               className="font-display font-black text-white leading-[1.0] mb-3"
               style={{ fontSize: 'clamp(1.8rem, 4vw, 3.2rem)' }}
             >
               {service.label}
-            </h2>
+            </h1>
             <p
               className="max-w-xl leading-relaxed"
               style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1rem' }}
@@ -81,43 +81,6 @@ export default function InteriorService({ service }) {
       </div>
 
       <div className="container-custom space-y-16 py-14">
-        {/* B. Giới thiệu + Lợi ích */}
-        <motion.div {...fadeUp} className="grid lg:grid-cols-2 gap-12 items-start">
-          <div>
-            <SectionTitle 
-              label="Giới Thiệu" 
-              title={service.label}
-              className="mb-6"
-            />
-            <p className="leading-relaxed whitespace-pre-line" style={{ color: '#4A4A4A', lineHeight: 1.8 }}>
-              {service.intro}
-            </p>
-            {service.target && (
-              <p className="mt-4 text-sm italic" style={{ color: '#4A4A4A' }}>
-                <span className="font-semibold text-[#141414]">Phù hợp cho: </span>{service.target}
-              </p>
-            )}
-          </div>
-          {service.benefits?.length > 0 && (
-            <div
-              className="p-6 lg:p-8"
-              style={{ background: '#F5F5F5', border: '1px solid #141414' }}
-            >
-              <p className="font-display font-bold text-[#141414] text-xl mb-5 leading-tight tracking-normal">
-                Lợi Ích Nổi Bật
-              </p>
-              <ul className="space-y-3">
-                {service.benefits.map((b, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#4A4A4A' }}>
-                    <span className="shrink-0 mt-0.5" style={{ color: '#D71920', fontWeight: 'bold' }}>✓</span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </motion.div>
-
         {/* C. Dải ảnh hạng mục NỘI THẤT */}
         <motion.section {...fadeUp} aria-labelledby="interior-cats-heading">
           <div className="mb-6 flex items-center gap-4">
@@ -185,6 +148,43 @@ export default function InteriorService({ service }) {
             caption="Bảng chất liệu, gói nội thất và cách âm tham khảo"
           />
         </motion.section>
+
+        {/* Giới thiệu + Lợi ích – đặt sau bảng giá */}
+        <motion.div {...fadeUp} className="grid lg:grid-cols-2 gap-12 items-start">
+          <div>
+            <SectionTitle
+              label="Giới Thiệu"
+              title={service.label}
+              className="mb-6"
+            />
+            <p className="leading-relaxed whitespace-pre-line" style={{ color: '#4A4A4A', lineHeight: 1.8 }}>
+              {service.intro}
+            </p>
+            {service.target && (
+              <p className="mt-4 text-sm italic" style={{ color: '#4A4A4A' }}>
+                <span className="font-semibold text-[#141414]">Phù hợp cho: </span>{service.target}
+              </p>
+            )}
+          </div>
+          {service.benefits?.length > 0 && (
+            <div
+              className="p-6 lg:p-8"
+              style={{ background: '#F5F5F5', border: '1px solid #141414' }}
+            >
+              <p className="font-display font-bold text-[#141414] text-xl mb-5 leading-tight tracking-normal">
+                Lợi Ích Nổi Bật
+              </p>
+              <ul className="space-y-3">
+                {service.benefits.map((b, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#4A4A4A' }}>
+                    <span className="shrink-0 mt-0.5" style={{ color: '#D71920', fontWeight: 'bold' }}>✓</span>
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </motion.div>
 
         {/* H. Video thực tế */}
         <ServiceVideos />

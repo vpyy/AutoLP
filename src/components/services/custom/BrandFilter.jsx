@@ -39,6 +39,7 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
           transform-origin: left center;
           pointer-events: none;
           z-index: 0;
+          transition: background-color 0.3s ease;
         }
 
         .brand-fill.is-active {
@@ -55,7 +56,34 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
         .brand-btn {
           position: relative;
           overflow: hidden;
-          transition: color 200ms;
+          border: 1px solid #141414;
+          background: transparent;
+          color: #4A4A4A;
+          transition: color 0.3s ease, border-color 0.3s ease,
+            transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+
+        .brand-btn:hover {
+          color: #D71920;
+          border-color: #D71920;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 16px rgba(215, 25, 32, 0.14);
+        }
+
+        .brand-btn.is-active {
+          color: #FFFFFF;
+          background: #D71920;
+          border-color: #D71920;
+        }
+
+        .brand-btn.is-active:hover {
+          color: #FFFFFF;
+          background: #b01018;
+          box-shadow: 0 8px 20px rgba(215, 25, 32, 0.3);
+        }
+
+        .brand-btn.is-active:hover .brand-fill {
+          background: #b01018;
         }
 
         .brand-btn:focus-visible {
@@ -76,24 +104,7 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
             onSelect(null)
             setCurrentPage(1)
           }}
-          className="brand-btn relative px-3 md:px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none"
-          style={{
-            color: activeId === null ? '#fff' : '#4A4A4A',
-            border: '1px solid #141414',
-            background: activeId === null ? '#D71920' : 'transparent',
-          }}
-          onMouseEnter={(e) => {
-            if (activeId !== null) {
-              e.currentTarget.style.borderColor = '#D71920'
-              e.currentTarget.style.color = '#D71920'
-            }
-          }}
-          onMouseLeave={(e) => {
-            if (activeId !== null) {
-              e.currentTarget.style.borderColor = '#141414'
-              e.currentTarget.style.color = '#4A4A4A'
-            }
-          }}
+          className={`brand-btn relative px-3 md:px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none ${activeId === null ? 'is-active' : ''}`}
           aria-pressed={activeId === null}
         >
           Tất Cả
@@ -110,24 +121,7 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
                 handleSelectBrand(brand.id)
                 setCurrentPage(1)
               }}
-              className="brand-btn relative px-3 md:px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none"
-              style={{
-                color: isActive ? '#fff' : '#4A4A4A',
-                border: '1px solid #141414',
-                background: 'transparent',
-              }}
-              onMouseEnter={(e) => {
-                if (!isActive) {
-                  e.currentTarget.style.borderColor = '#D71920'
-                  e.currentTarget.style.color = '#D71920'
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!isActive) {
-                  e.currentTarget.style.borderColor = '#141414'
-                  e.currentTarget.style.color = '#4A4A4A'
-                }
-              }}
+              className={`brand-btn relative px-3 md:px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none ${isActive ? 'is-active' : ''}`}
               aria-pressed={isActive}
             >
               {/* Fill animation */}
@@ -148,13 +142,7 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
           <button
             onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
-            className="p-1.5 transition-colors"
-            style={{
-              color: currentPage === 1 ? '#8C8C8C' : '#4A4A4A',
-              border: '1px solid #141414',
-              background: '#F5F5F5',
-              cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
-            }}
+            className="service-btn-outline p-1.5"
             aria-label="Trang trước"
           >
             <ChevronLeft size={16} />
@@ -171,13 +159,7 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
           <button
             onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
             disabled={currentPage === totalPages}
-            className="p-1.5 transition-colors"
-            style={{
-              color: currentPage === totalPages ? '#8C8C8C' : '#4A4A4A',
-              border: '1px solid #141414',
-              background: '#F5F5F5',
-              cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
-            }}
+            className="service-btn-outline p-1.5"
             aria-label="Trang sau"
           >
             <ChevronRight size={16} />

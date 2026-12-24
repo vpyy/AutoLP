@@ -37,7 +37,7 @@ function GalleryItem({ item, index, onClick }) {
 
       {/* Hover overlay */}
       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <div className="p-3" style={{ background: '#D71920' }}>
+        <div className="p-3 transition-transform duration-300 group-hover:scale-110" style={{ background: '#D71920' }}>
           <ZoomIn size={20} className="text-white" />
         </div>
       </div>
@@ -98,12 +98,9 @@ export default function Gallery() {
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
                   aria-pressed={isActive}
-                  className="font-display font-semibold text-sm tracking-widest uppercase px-6 py-3 transition-all duration-300"
-                  style={{
-                    background: isActive ? '#D71920' : 'transparent',
-                    border: `1px solid ${isActive ? '#D71920' : '#141414'}`,
-                    color: isActive ? '#fff' : '#4A4A4A',
-                  }}
+                  className={`font-display font-semibold text-sm tracking-widest uppercase px-6 py-3 cursor-pointer filter-btn ${
+                    isActive ? 'filter-btn-active' : ''
+                  }`}
                 >
                   {cat.label}
                 </button>

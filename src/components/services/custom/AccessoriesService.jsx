@@ -77,12 +77,12 @@ export default function AccessoriesService({ service }) {
             >
               {service.labelEn}
             </p>
-            <h2
+            <h1
               className="font-display font-black text-white leading-[1.0] mb-3"
               style={{ fontSize: 'clamp(1.8rem, 4vw, 3.2rem)' }}
             >
               {service.label}
-            </h2>
+            </h1>
             <p
               className="max-w-xl leading-relaxed"
               style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1rem' }}
@@ -94,76 +94,18 @@ export default function AccessoriesService({ service }) {
       </div>
 
       <div className="container-custom space-y-16 py-14">
-        {/* B. Giới thiệu + Lợi ích */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="space-y-6"
-        >
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div>
-              <SectionTitle 
-                label="Giới Thiệu" 
-                title={service.label}
-                className="mb-6"
-              />
-              <p className="leading-relaxed whitespace-pre-line" style={{ color: '#4A4A4A', lineHeight: 1.8 }}>
-                {service.intro}
-              </p>
-              {service.target && (
-                <p className="mt-4 text-sm italic" style={{ color: '#4A4A4A' }}>
-                  <span className="font-semibold text-[#141414]">Phù hợp cho: </span>{service.target}
-                </p>
-              )}
-            </div>
-            {service.benefits?.length > 0 && (
-              <div
-                className="p-6 lg:p-8"
-                style={{ background: '#F5F5F5', border: '1px solid #141414' }}
-              >
-                <p className="font-display font-bold text-[#141414] text-xl mb-5 leading-tight tracking-normal">
-                  Lợi Ích Nổi Bật
-                </p>
-                <ul className="space-y-3">
-                  {service.benefits.map((b, i) => (
-                    <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#4A4A4A' }}>
-                      <span className="shrink-0 mt-0.5" style={{ color: '#D71920', fontWeight: 'bold' }}>✓</span>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-
-          {/* Link sang tab khác */}
-          <div className="flex flex-wrap gap-2">
-            {Object.entries(TAB_LABELS).map(([tabId, label]) => (
-              <Link
-                key={tabId}
-                to={`/dich-vu#${tabId}`}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-2 transition-colors duration-200"
-                style={{
-                  background: '#F5F5F5',
-                  color: '#4A4A4A',
-                  border: '1px solid #141414',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#D71920'
-                  e.currentTarget.style.color = '#D71920'
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = '#141414'
-                  e.currentTarget.style.color = '#4A4A4A'
-                }}
-              >
-                <ExternalLink size={12} />
-                Xem chi tiết: {label}
-              </Link>
-            ))}
-          </div>
+        {/* Link sang tab khác */}
+        <motion.div {...fadeUp} className="flex flex-wrap gap-2">
+          {Object.entries(TAB_LABELS).map(([tabId, label]) => (
+            <Link
+              key={tabId}
+              to={`/dich-vu#${tabId}`}
+              className="service-btn-outline inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-2"
+            >
+              <ExternalLink size={12} />
+              Xem chi tiết: {label}
+            </Link>
+          ))}
         </motion.div>
 
         {/* B. Dải ảnh hạng mục */}
@@ -210,6 +152,43 @@ export default function AccessoriesService({ service }) {
             caption="Bảng phụ kiện thiết bị ô tô tham khảo"
           />
         </motion.section>
+
+        {/* Giới thiệu + Lợi ích – đặt sau bảng giá */}
+        <motion.div {...fadeUp} className="grid lg:grid-cols-2 gap-12 items-start">
+          <div>
+            <SectionTitle
+              label="Giới Thiệu"
+              title={service.label}
+              className="mb-6"
+            />
+            <p className="leading-relaxed whitespace-pre-line" style={{ color: '#4A4A4A', lineHeight: 1.8 }}>
+              {service.intro}
+            </p>
+            {service.target && (
+              <p className="mt-4 text-sm italic" style={{ color: '#4A4A4A' }}>
+                <span className="font-semibold text-[#141414]">Phù hợp cho: </span>{service.target}
+              </p>
+            )}
+          </div>
+          {service.benefits?.length > 0 && (
+            <div
+              className="p-6 lg:p-8"
+              style={{ background: '#F5F5F5', border: '1px solid #141414' }}
+            >
+              <p className="font-display font-bold text-[#141414] text-xl mb-5 leading-tight tracking-normal">
+                Lợi Ích Nổi Bật
+              </p>
+              <ul className="space-y-3">
+                {service.benefits.map((b, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#4A4A4A' }}>
+                    <span className="shrink-0 mt-0.5" style={{ color: '#D71920', fontWeight: 'bold' }}>✓</span>
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </motion.div>
 
         {/* D. Video thực tế */}
         <ServiceVideos />

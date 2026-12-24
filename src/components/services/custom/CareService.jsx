@@ -122,12 +122,12 @@ export default function CareService({ service }) {
             >
               {service.labelEn}
             </p>
-            <h2
+            <h1
               className="font-display font-black text-white leading-[1.0] mb-3"
               style={{ fontSize: 'clamp(1.8rem, 4vw, 3.2rem)' }}
             >
               {service.label}
-            </h2>
+            </h1>
             <p
               className="max-w-xl leading-relaxed"
               style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1rem' }}
@@ -139,45 +139,6 @@ export default function CareService({ service }) {
       </div>
 
       <div className="container-custom space-y-16 py-14">
-        {/* B. Giới thiệu + Lợi ích */}
-        <motion.section {...fadeUp} aria-labelledby="care-intro-heading">
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div>
-              <SectionTitle 
-                label="Giới Thiệu" 
-                title={service.label}
-                className="mb-6"
-              />
-              <p className="leading-relaxed whitespace-pre-line" style={{ color: '#4A4A4A', lineHeight: 1.8 }}>
-                {service.intro}
-              </p>
-              {service.target && (
-                <p className="mt-4 text-sm italic" style={{ color: '#4A4A4A' }}>
-                  <span className="font-semibold text-[#141414]">Phù hợp cho: </span>{service.target}
-                </p>
-              )}
-            </div>
-            {service.benefits?.length > 0 && (
-              <div
-                className="p-6 lg:p-8"
-                style={{ background: '#F5F5F5', border: '1px solid #141414' }}
-              >
-                <p className="font-display font-bold text-[#141414] text-xl mb-5 leading-tight tracking-normal">
-                  Lợi Ích Nổi Bật
-                </p>
-                <ul className="space-y-3">
-                  {service.benefits.map((b, i) => (
-                    <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#4A4A4A' }}>
-                      <span className="shrink-0 mt-0.5" style={{ color: '#D71920', fontWeight: 'bold' }}>✓</span>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </motion.section>
-
         {/* C. QUY TRÌNH CHĂM SÓC 8 BƯỚC */}
         <motion.section {...fadeUp} aria-labelledby="care-steps-heading">
           <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
@@ -230,6 +191,45 @@ export default function CareService({ service }) {
             highlightGroup={activeCategory}
             caption="Bảng gói detailing chăm sóc xe tham khảo"
           />
+        </motion.section>
+
+        {/* Giới thiệu + Lợi ích – đặt sau bảng giá */}
+        <motion.section {...fadeUp} aria-label="Giới thiệu và lợi ích nổi bật">
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
+            <div>
+              <SectionTitle
+                label="Giới Thiệu"
+                title={service.label}
+                className="mb-6"
+              />
+              <p className="leading-relaxed whitespace-pre-line" style={{ color: '#4A4A4A', lineHeight: 1.8 }}>
+                {service.intro}
+              </p>
+              {service.target && (
+                <p className="mt-4 text-sm italic" style={{ color: '#4A4A4A' }}>
+                  <span className="font-semibold text-[#141414]">Phù hợp cho: </span>{service.target}
+                </p>
+              )}
+            </div>
+            {service.benefits?.length > 0 && (
+              <div
+                className="p-6 lg:p-8"
+                style={{ background: '#F5F5F5', border: '1px solid #141414' }}
+              >
+                <p className="font-display font-bold text-[#141414] text-xl mb-5 leading-tight tracking-normal">
+                  Lợi Ích Nổi Bật
+                </p>
+                <ul className="space-y-3">
+                  {service.benefits.map((b, i) => (
+                    <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#4A4A4A' }}>
+                      <span className="shrink-0 mt-0.5" style={{ color: '#D71920', fontWeight: 'bold' }}>✓</span>
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </motion.section>
 
         {/* 4. Video thực tế */}

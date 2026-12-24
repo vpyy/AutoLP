@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saigonautoart.com/sitemap.xml
+Sitemap: https://vpyy.github.io/AutoLP/sitemap.xml

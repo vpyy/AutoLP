@@ -519,23 +519,23 @@ Với camera hành trình, chúng tôi đi dây ẩn hoàn toàn trong trần xe
     id: 'cach-am',
     slug: 'cach-am',
     label: 'Detailing',
-    labelEn: 'Sound Deadening & Care',
-    description: 'Giảm ồn rung cabin hiệu quả với vật liệu cách âm cao cấp — kết hợp chăm sóc xe chuyên sâu để xe luôn trong tình trạng tốt nhất.',
+    labelEn: 'Detailing & Ceramic Coating',
+    description: 'Làm mới và bảo vệ xe toàn diện từ ngoại thất đến nội thất: rửa xe chuẩn Detailing, tẩy sạch bụi sắt, đánh bóng xử lý xước và phủ Ceramic Coating 9H.',
     bannerImage: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1400&q=80',
-    intro: `Cách âm ô tô thường bị xem nhẹ — cho đến khi bạn ngồi vào một chiếc xe được cách âm đúng cách và cảm nhận sự khác biệt rõ rệt: không còn tiếng gầm gừ từ gầm xe, tiếng gió ít đi hẳn, nội thất yên tĩnh hơn và hệ thống âm thanh cho ra chất lượng tốt hơn nhiều nhờ nền ồn thấp.
+    intro: `Detailing không đơn thuần là rửa xe — đó là quy trình chăm sóc và làm mới xe toàn diện, từ bề mặt sơn, la-zăng, khe kẽ ngoại thất cho đến từng chi tiết nhỏ nhất bên trong cabin. Một chiếc xe được Detailing đúng cách không chỉ sạch sâu mà còn giữ được độ bóng và lớp sơn bền đẹp lâu dài.
 
-Tại SaiGon AutoArt, chúng tôi dùng vật liệu cách âm bitumen cao cấp (Noico, Dynamat, STP) — không dùng foam giá rẻ chỉ có tác dụng ngắn hạn. Trước khi dán, kỹ thuật viên tháo toàn bộ ốp cửa, ốp sàn và vệ sinh bề mặt kim loại — đây là công đoạn quyết định độ bám lâu dài của vật liệu, và là bước nhiều nơi bỏ qua để tiết kiệm thời gian.
+Tại SaiGon AutoArt, quy trình Detailing 8 bước được thực hiện bài bản từ khâu tiếp nhận kiểm tra tình trạng xe, rửa xe 2 bước (pre-wash và hand wash), tẩy bụi sắt, nhựa đường bằng dung dịch chuyên dụng kết hợp clay bar làm sạch sâu bề mặt sơn, cho đến đánh bóng bằng máy dual action và vệ sinh nội thất chi tiết. Máy đánh bóng dual action an toàn hơn máy xoay tốc độ cao, hạn chế swirl mark và burn-through khi xử lý các vết xước nhẹ, ố vàng, xỉn màu.
 
-Với dịch vụ chăm sóc xe, chúng tôi sử dụng thiết bị máy đánh bóng dual action và sản phẩm chuyên dụng — không dùng máy xoay tốc độ cao trên xe chưa được đào tạo, tránh gây swirl mark và burn-through trên sơn.`,
+Sau khi bề mặt đã đạt độ bóng mong muốn, xe được phủ lớp bảo vệ như wax chuyên dụng hoặc Ceramic Coating 9H với khả năng chống thấm nước (hydrophobic), chống bám bẩn và giữ độ bóng lâu dài. Các hạng mục gói Detailing cơ bản, nâng cao và cao cấp đều được tư vấn rõ ràng theo tình trạng thực tế của từng xe, không làm thêm hạng mục không cần thiết.`,
     benefits: [
-      'Vật liệu bitumen cao cấp (Noico, Dynamat, STP) — không dùng foam giá rẻ',
-      'Tháo ốp, vệ sinh bề mặt kim loại trước khi dán — độ bám bền theo thời gian',
-      'Giảm rõ rệt tiếng gầm gầm từ gầm xe và tiếng gió',
-      'Nền ồn thấp hơn giúp hệ thống âm thanh cho chất lượng tốt hơn',
-      'Đánh bóng bằng dual action — an toàn cho sơn, không gây swirl mark',
-      'Ceramic Coating 9H — bảo vệ sơn 2–5 năm, chống bám bẩn, hydrophobic mạnh',
+      'Rửa xe 2 bước chuẩn Detailing, hạn chế trầy xước và swirl mark trên bề mặt sơn',
+      'Tẩy bụi sắt, nhựa đường và clay bar — bề mặt sơn mượt mịn trước khi xử lý',
+      'Đánh bóng máy dual action an toàn, phục hồi độ bóng và màu sắc ban đầu của sơn',
+      'Vệ sinh nội thất chuyên sâu: ghế, trần, thảm sàn, khe kẽ và táp-lô sạch sâu',
+      'Phủ Ceramic Coating 9H chống bám bẩn, hydrophobic mạnh, bảo vệ sơn 2–5 năm',
+      'Quy trình 8 bước rõ ràng, kiểm tra kỹ từng chi tiết trước khi bàn giao xe',
     ],
-    target: 'Phù hợp cho mọi dòng xe, đặc biệt xe có hệ thống âm thanh nâng cấp hoặc xe chạy nhiều đường cao tốc muốn giảm mệt mỏi do tiếng ồn.',
+    target: 'Phù hợp cho xe mới muốn giữ lớp sơn như lúc mới xuất xưởng, hoặc xe đã sử dụng lâu năm bị xỉn màu, xước nhẹ, nội thất xuống cấp cần làm mới toàn diện.',
     products: [
       {
         id: 'cach-am-vl',

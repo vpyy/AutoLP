@@ -39,20 +39,7 @@ export default function CategoryImageStrip({
         <div className="mb-4">
           <button
             onClick={() => onSelect(null)}
-            className="text-xs font-semibold uppercase tracking-wider px-3 py-1.5 transition-colors duration-200"
-            style={{
-              background: '#F5F5F5',
-              color: '#4A4A4A',
-              border: '1px solid #141414',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = '#D71920'
-              e.currentTarget.style.color = '#D71920'
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = '#141414'
-              e.currentTarget.style.color = '#4A4A4A'
-            }}
+            className="service-btn-outline text-xs font-semibold uppercase tracking-wider px-3 py-1.5"
           >
             ← Tất cả
           </button>
@@ -61,6 +48,24 @@ export default function CategoryImageStrip({
 
       <style>{`
         @media (prefers-reduced-motion: no-preference) {
+          .cat-card {
+            transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+          .cat-card:hover {
+            transform: translateY(-4px);
+          }
+          .cat-frame {
+            transition: box-shadow 350ms ease, border-color 200ms ease;
+          }
+          .cat-card:hover .cat-frame {
+            box-shadow: 0 10px 24px rgba(215, 25, 32, 0.22);
+          }
+          .cat-name {
+            transition: color 250ms ease;
+          }
+          .cat-card:hover .cat-name {
+            color: #D71920 !important;
+          }
           .cat-img-inner {
             transition: transform 350ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
           }
@@ -117,13 +122,12 @@ export default function CategoryImageStrip({
               >
                 {/* Ảnh với tỉ lệ 4:5 */}
                 <div
-                  className="relative overflow-hidden"
+                  className="cat-frame relative overflow-hidden"
                   style={{
                     aspectRatio: '4/5',
                     border: isActive
                       ? '2px solid #D71920'
                       : '2px solid transparent',
-                    transition: 'border-color 200ms',
                   }}
                 >
                   {/* Ảnh */}
@@ -166,7 +170,7 @@ export default function CategoryImageStrip({
                 {/* Tên hạng mục – LUÔN hiển thị */}
                 <div className="pt-2 pb-1">
                   <p
-                    className="font-display font-semibold text-sm leading-tight"
+                    className="cat-name font-display font-semibold text-sm leading-tight"
                     style={{ color: isActive ? '#D71920' : '#141414' }}
                   >
                     {cat.name}

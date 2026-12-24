@@ -1,6 +1,6 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
   ArrowRight,
   CheckCircle2,
@@ -14,20 +14,23 @@ import {
   Users,
   Gem,
   HeartHandshake,
+  Info,
 } from "lucide-react";
 import SeoHead from "../components/common/SeoHead";
 import SectionTitle from "../components/common/SectionTitle";
 import { CONTACT_INFO } from "../data/contact";
+import { SHOWCASE_SECTIONS } from "../data/showcase";
 import { SEO_CONFIG } from "../utils/seoConfig";
 import sgaaLogo from "../data/sgaa_logo.png";
 import mainhomeImg from "../assets/images/demo/home/mainhome.jpg";
 import home1Img from "../assets/images/demo/home/home1.jpg";
 import home2Img from "../assets/images/demo/home/home2.jpg";
 import home3Img from "../assets/images/demo/home/home3.jpg";
+import decalMainImg from "../assets/images/demo/ngoai-that/den-do.jpg";
+import decalWrapImg from "../assets/images/demo/ngoai-that/banner.jpg";
+import decalRoofImg from "../assets/images/demo/man-hinh/do-den.jpg";
 
 // ── Images ────────────────────────────────────────────────────────────────────
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1920&q=85";
 const ABOUT_MAIN = mainhomeImg;
 const ABOUT_INSET = sgaaLogo;
 const STRIP_IMGS = [
@@ -103,16 +106,15 @@ const WHY_US = [
   },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-
-function Hero() {
+// ── Hero banner (3-card grid) ─────────────────────────────────────────────────
+function HeroBanner() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
   const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
 
   const textVariants = {
     hidden: { opacity: 0 },
@@ -130,84 +132,146 @@ function Hero() {
     },
   };
 
+  const sideCards = [
+    {
+      src: decalWrapImg,
+      alt: "Dán đổi màu toàn xe",
+      label: "Dán đổi màu toàn xe",
+      to: "/dich-vu",
+    },
+    {
+      src: decalRoofImg,
+      alt: "Dán nóc, vai gương",
+      label: "Dán nóc, vai gương",
+      to: "/dich-vu",
+    },
+  ];
+
   return (
     <>
-      <div className="pt-16 md:pt-20" />
+      <div className="pt-16 md:pt-20" style={{ background: "#FFFFFF" }} />
       <section
         ref={ref}
-        className="relative h-[66vh] min-h-[420px] overflow-hidden"
+        className="py-4 md:py-8"
+        style={{ background: "#FFFFFF" }}
       >
-      <motion.div className="absolute inset-0" style={{ scale: imgScale }}>
-        <img
-          src={HERO_IMAGE}
-          alt="SaiGon AutoArt – nâng cấp xe chuyên nghiệp tại TP.Đà Nẵng"
-          className="w-full h-full object-cover object-center"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </motion.div>
+        <div className="container-custom">
+          <div className="grid lg:grid-cols-3 gap-3 md:gap-4">
+            <div className="relative overflow-hidden rounded-lg lg:col-span-2 min-h-[480px] md:min-h-[560px] flex items-center">
+              <motion.div
+                className="absolute inset-0"
+                style={{ scale: imgScale }}
+              >
+                <img
+                  src={decalMainImg}
+                  alt="SaiGon Auto Art – nâng cấp xe chuyên nghiệp tại TP. Đà Nẵng"
+                  className="w-full h-full object-cover object-center"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </motion.div>
 
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(to right, rgba(0,0,0,0.80), rgba(0,0,0,0.35), rgba(0,0,0,0.1))",
-        }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background: "linear-gradient(to top, rgba(0,0,0,0.5), transparent)",
-        }}
-      />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to right, rgba(0,0,0,0.82), rgba(0,0,0,0.5), rgba(0,0,0,0.18))",
+                }}
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to top, rgba(0,0,0,0.5), transparent)",
+                }}
+              />
 
-      <motion.div
-        style={{ y }}
-        className="relative z-10 h-full flex items-center"
-      >
-        <div className="container-custom w-full">
-          <motion.div
-            variants={textVariants}
-            initial="hidden"
-            animate="visible"
-            className="max-w-3xl"
-          >
-            <motion.p variants={line} className="section-label mb-4">
-              Sài Gòn Auto Art - King Wrap Đà Nẵng
-            </motion.p>
-            <motion.h1
-              variants={line}
-              className="font-display font-black text-white leading-[0.93] mb-1"
-              style={{ fontSize: "clamp(1.9rem, 4.8vw, 4.5rem)" }}
-            >
-              SAIGON <span style={{ color: "#D71920" }}>AUTO ART</span>
-            </motion.h1>
-            <motion.p
-              variants={line}
-              className="font-display font-semibold text-white/80 tracking-[0.28em] uppercase text-sm md:text-base mb-6"
-            >
-              Nội /ngoại thất ô tô, độ loa, độ đèn, lên đồ chơi xe hơi chính
-              hãng.
-            </motion.p>
-            <motion.p
-              variants={line}
-              className="text-white/80 text-base md:text-lg max-w-lg leading-relaxed mb-10"
-            >
-              Chuyên nâng cấp, bảo vệ và hoàn thiện trải nghiệm ô tô tại Đà
-              Nẵng. Từ phim cách nhiệt, PPF đến âm thanh và nội thất cao cấp.
-            </motion.p>
-            <motion.div variants={line} className="flex flex-wrap gap-4">
-              <Link to="/dich-vu" className="btn-primary">
-                KHÁM PHÁ DỊCH VỤ
-              </Link>
-              <Link to="/lien-he" className="btn-ghost-light">
-                LIÊN HỆ TƯ VẤN
-              </Link>
-            </motion.div>
-          </motion.div>
+              <motion.div
+                style={{ y }}
+                className="relative z-10 w-full p-6 md:p-10 lg:p-12"
+              >
+                <motion.div
+                  variants={textVariants}
+                  initial="hidden"
+                  animate="visible"
+                  className="max-w-2xl"
+                >
+                  <motion.p variants={line} className="section-label mb-4">
+                    Sài Gòn Auto Art - King Wrap Đà Nẵng
+                  </motion.p>
+                  <motion.h1
+                    variants={line}
+                    className="font-display font-black text-white leading-[0.95] mb-3"
+                    style={{ fontSize: "clamp(1.85rem, 3.8vw, 3.75rem)" }}
+                  >
+                    SAIGON <span style={{ color: "#D71920" }}>AUTO ART</span>
+                  </motion.h1>
+                  <motion.p
+                    variants={line}
+                    className="font-display font-semibold text-white/85 tracking-[0.22em] uppercase text-xs md:text-sm mb-5"
+                  >
+                    Nội /ngoại thất ô tô, độ loa, độ đèn, lên đồ chơi xe hơi chính
+                    hãng.
+                  </motion.p>
+                  <motion.p
+                    variants={line}
+                    className="text-white/85 text-sm md:text-lg max-w-lg leading-relaxed mb-8"
+                  >
+                    Chuyên nâng cấp, bảo vệ và hoàn thiện trải nghiệm ô tô tại Đà
+                    Nẵng. Từ phim cách nhiệt, PPF đến âm thanh và nội thất cao
+                    cấp.
+                  </motion.p>
+                  <motion.div variants={line} className="flex flex-wrap gap-3 md:gap-4">
+                    <Link to="/dich-vu" className="btn-primary">
+                      KHÁM PHÁ DỊCH VỤ
+                    </Link>
+                    <Link to="/lien-he" className="btn-ghost-light">
+                      LIÊN HỆ TƯ VẤN
+                    </Link>
+                  </motion.div>
+                </motion.div>
+              </motion.div>
+            </div>
+
+            <div className="grid grid-rows-2 gap-3 md:gap-4">
+              {sideCards.map((card, i) => (
+                <motion.div
+                  key={card.label}
+                  initial={{ opacity: 0, y: 28 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.75,
+                    delay: 0.35 + i * 0.13,
+                    ease: [0.4, 0, 0.2, 1],
+                  }}
+                  className="relative"
+                >
+                  <Link
+                    to={card.to}
+                    className="group relative block w-full h-full overflow-hidden rounded-lg aspect-[16/9] lg:aspect-auto lg:min-h-[200px]"
+                  >
+                    <img
+                      src={card.src}
+                      alt={card.alt}
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.15) 45%, transparent 70%)",
+                      }}
+                    />
+                    <p className="absolute bottom-4 left-5 font-display font-bold text-white text-lg md:text-xl">
+                      {card.label}
+                    </p>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
-      </motion.div>
-
       </section>
     </>
   );
@@ -332,98 +396,210 @@ function About() {
 }
 
 // ── Why choose us ──────────────────────────────────────────────────────────────
+// ── Services showcase (3 nhóm ảnh mẫu + tab lọc cơ bản) ─────────────────────────
+function ShowcaseBlock({ section, index }) {
+  const [activeFilter, setActiveFilter] = useState("all");
+
+  const visibleItems =
+    activeFilter === "all"
+      ? section.filters
+          .slice(1)
+          .flatMap((f) => section.items.filter((i) => i.cat === f.id).slice(0, 4))
+      : section.items.filter((i) => i.cat === activeFilter);
+
+  const activeFilterObj = section.filters.find((f) => f.id === activeFilter);
+  const targetSlug = activeFilterObj ? activeFilterObj.slug : section.defaultSlug;
+  const serviceLink = `/dich-vu#${targetSlug}`;
+
+  return (
+    <div
+      id={`showcase-${section.id}`}
+      className={
+        index > 0
+          ? "pt-14 md:pt-20 mt-14 md:mt-20 border-t border-[#E5E5E5]"
+          : ""
+      }
+    >
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-7">
+        <SectionTitle
+          label={section.label}
+          title={section.title}
+          titleAccent={section.titleAccent}
+          subtitle={section.description}
+        />
+        <Link to={serviceLink} className="btn-primary shrink-0 self-start lg:self-auto">
+          XEM DỊCH VỤ CHI TIẾT
+          <ArrowRight size={15} />
+        </Link>
+      </div>
+
+      <div
+        className="flex flex-wrap gap-2.5 mb-6"
+        role="group"
+        aria-label={`Lọc ảnh ${section.label}`}
+      >
+        {section.filters.map((f) => {
+          const isActive = f.id === activeFilter;
+          return (
+            <button
+              key={f.id}
+              type="button"
+              onClick={() => setActiveFilter(f.id)}
+              aria-pressed={isActive}
+              className={`font-display font-semibold text-xs sm:text-sm tracking-wider uppercase px-4 sm:px-5 py-2.5 filter-btn ${
+                isActive ? "filter-btn-active" : ""
+              }`}
+            >
+              {f.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeFilter}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.28 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"
+        >
+          {visibleItems.map((item, i) => {
+            const itemSlug =
+              section.filters.find((f) => f.id === item.cat)?.slug ||
+              section.defaultSlug;
+            return (
+              <Link
+                key={`${item.src}-${i}`}
+                to={`/dich-vu#${itemSlug}`}
+                className="group relative block overflow-hidden aspect-[4/3]"
+                style={{ border: "1px solid #E5E5E5" }}
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0 flex flex-col justify-end p-3 sm:p-4"
+                  style={{
+                    background:
+                      "linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.12) 55%, transparent)",
+                  }}
+                >
+                  <span className="font-display font-semibold text-white text-xs sm:text-sm tracking-wide">
+                    {item.label}
+                  </span>
+                  <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-white/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mt-1">
+                    Xem chi tiết tại trang dịch vụ <ArrowRight size={11} />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
+        </motion.div>
+      </AnimatePresence>
+
+      <div
+        className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 text-sm text-[#595959]"
+        style={{ background: "#F5F5F5" }}
+      >
+        <p className="flex items-start sm:items-center gap-2 leading-relaxed">
+          <Info size={16} className="shrink-0 mt-0.5 sm:mt-0 text-[#D71920]" />
+          <span>
+            Đây là hình ảnh giới thiệu cơ bản. Để xem chi tiết hạng mục, vật liệu và
+            bảng giá đầy đủ, vui lòng vào trang Dịch vụ.
+          </span>
+        </p>
+        <Link
+          to={serviceLink}
+          className="inline-flex items-center gap-1.5 font-display font-semibold text-xs tracking-wider uppercase text-[#D71920] hover:text-[#b01018] shrink-0"
+        >
+          Đến trang Dịch vụ <ArrowRight size={14} />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function ServicesShowcase() {
+  return (
+    <section
+      className="py-16 md:py-24"
+      style={{ background: "#FFFFFF", borderTop: "1px solid #E5E5E5" }}
+      aria-label="Giới thiệu các nhóm dịch vụ nổi bật"
+    >
+      <div className="container-custom">
+        {SHOWCASE_SECTIONS.map((section, idx) => (
+          <ShowcaseBlock key={section.id} section={section} index={idx} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function WhyUs() {
   return (
     <section className="section-padding" style={{ background: "#F5F5F5" }}>
       <div className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-14"
-        >
-          <SectionTitle
-            label="Lý Do Chọn Chúng Tôi"
-            title="Tại Sao Nên Chọn"
-            titleAccent="SaiGon Auto Art?"
-            subtitle="Chúng tôi không yêu cầu bạn tin ngay. Hãy để những cam kết dưới đây tự nói lên điều đó."
-          />
-        </motion.div>
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="mb-8"
+            >
+              <SectionTitle
+                label="Lý Do Chọn Chúng Tôi"
+                title="Tại Sao Nên Chọn"
+                titleAccent="SaiGon Auto Art?"
+              />
+            </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {WHY_US.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: i * 0.08 }}
-                className="p-7 group transition-colors duration-300"
-                style={{ background: "#FFFFFF", border: "1px solid #E5E5E5" }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.borderColor = "rgba(215,25,32,0.35)")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.borderColor = "#E5E5E5")
-                }
-              >
-                {/* Icon */}
-                <div
-                  className="w-12 h-12 flex items-center justify-center mb-5 transition-colors duration-300"
-                  style={{
-                    background: "rgba(215,25,32,0.06)",
-                    border: "1px solid rgba(215,25,32,0.18)",
-                  }}
+            <ul className="space-y-3.5 md:space-y-4">
+              {WHY_US.map((item, i) => (
+                <motion.li
+                  key={item.title}
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.5, delay: i * 0.07 }}
+                  className="flex items-center gap-3 text-base md:text-lg text-[#1A1A1A]"
                 >
-                  <Icon size={22} style={{ color: "#D71920" }} />
-                </div>
+                  <CheckCircle2
+                    size={18}
+                    className="shrink-0"
+                    style={{ color: "#D71920" }}
+                  />
+                  <span className="font-medium">{item.title}</span>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
 
-                <h3 className="font-display font-bold text-[#1A1A1A] text-lg mb-3 leading-snug group-hover:text-[#D71920] transition-colors duration-300">
-                  {item.title}
-                </h3>
-                <p
-                  className="text-sm leading-[1.8]"
-                  style={{ color: "#595959" }}
-                >
-                  {item.body}
-                </p>
-              </motion.div>
-            );
-          })}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.7 }}
+            className="relative overflow-hidden rounded-lg aspect-[4/3] shadow-lg"
+            style={{ border: "1px solid #E5E5E5" }}
+          >
+            <img
+              src={home1Img}
+              alt="Kỹ thuật viên SaiGon Auto Art đang thi công chăm sóc xe"
+              loading="lazy"
+              className="w-full h-full object-cover object-[center_32%]"
+            />
+          </motion.div>
         </div>
 
         {/* Bottom CTA strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-12 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6"
-          style={{
-            background: "rgba(215,25,32,0.06)",
-            border: "1px solid rgba(215,25,32,0.2)",
-          }}
-        >
-          <div>
-            <p className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-1">
-              Vẫn còn băn khoăn?
-            </p>
-            <p className="text-sm" style={{ color: "#595959" }}>
-              Đội ngũ SaiGon Auto Art sẵn sàng giải đáp mọi thắc mắc – không mất
-              phí tư vấn, không ràng buộc.
-            </p>
-          </div>
-          <Link
-            to="/lien-he"
-            className="btn-primary shrink-0 whitespace-nowrap"
-          >
-            <Phone size={14} />
-            LIÊN HỆ NGAY
-          </Link>
-        </motion.div>
+        
       </div>
     </section>
   );
@@ -488,8 +664,42 @@ function Process() {
                 {step.desc}
               </p>
             </motion.div>
+
+
+            
           ))}
+          
+          
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mt-12 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6"
+          style={{
+            background: "rgba(215,25,32,0.06)",
+            border: "1px solid rgba(215,25,32,0.2)",
+          }}
+        >
+          <div>
+            <p className="font-display font-bold text-[#1A1A1A] text-xl md:text-2xl mb-1">
+              Vẫn còn băn khoăn?
+            </p>
+            <p className="text-sm" style={{ color: "#595959" }}>
+              Đội ngũ SaiGon Auto Art sẵn sàng giải đáp mọi thắc mắc – không mất
+              phí tư vấn, không ràng buộc.
+            </p>
+          </div>
+          <Link
+            to="/lien-he"
+            className="btn-primary shrink-0 whitespace-nowrap"
+          >
+            <Phone size={14} />
+            LIÊN HỆ NGAY
+          </Link>
+        </motion.div>
       </div>
     </section>
   );
@@ -602,8 +812,9 @@ export default function Home() {
   return (
     <>
       <SeoHead {...SEO_CONFIG.home} />
-      <Hero />
+      <HeroBanner />
       <About />
+      <ServicesShowcase />
       <WhyUs />
       <Process />
       <LocationMap />

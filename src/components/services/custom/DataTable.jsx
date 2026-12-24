@@ -135,19 +135,7 @@ export default function DataTable({
                   <td className="px-4 py-3 text-right whitespace-nowrap">
                     <Link
                       to="/lien-he"
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1.5 transition-colors duration-200"
-                      style={{
-                        color: '#D71920',
-                        border: '1px solid rgba(215,25,32,0.4)',
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.background = '#D71920'
-                        e.currentTarget.style.color = '#fff'
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.background = 'transparent'
-                        e.currentTarget.style.color = '#D71920'
-                      }}
+                      className="service-btn-red inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1.5"
                       aria-label={`Hỏi giá: ${row[columns[0]?.key] ?? ''}`}
                     >
                       <MessageCircle size={12} />
@@ -183,12 +171,7 @@ export default function DataTable({
           <button
             onClick={() => handlePageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors duration-200"
-            style={{
-              color: currentPage === 1 ? '#8C8C8C' : '#D71920',
-              border: `1px solid ${currentPage === 1 ? '#D4D4D4' : 'rgba(215,25,32,0.4)'}`,
-              cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
-            }}
+            className="service-btn-outline inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold uppercase tracking-wider"
             aria-label="Trang trước"
           >
             <ChevronLeft size={16} />
@@ -202,12 +185,7 @@ export default function DataTable({
           <button
             onClick={() => handlePageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors duration-200"
-            style={{
-              color: currentPage === totalPages ? '#8C8C8C' : '#D71920',
-              border: `1px solid ${currentPage === totalPages ? '#D4D4D4' : 'rgba(215,25,32,0.4)'}`,
-              cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
-            }}
+            className="service-btn-outline inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold uppercase tracking-wider"
             aria-label="Trang sau"
           >
             Sau
