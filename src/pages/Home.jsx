@@ -137,7 +137,7 @@ function HeroBanner() {
       src: decalWrapImg,
       alt: "Âm Thanh Ô Tô",
       label: "Âm Thanh Ô Tô",
-      to: "/dich-vu",
+      to: "/dich-vu#am-thanh",
     },
     {
       src: decalRoofImg,
@@ -157,7 +157,7 @@ function HeroBanner() {
       >
         <div className="container-custom">
           <div className="grid lg:grid-cols-3 gap-3 md:gap-4">
-            <div className="relative overflow-hidden rounded-lg lg:col-span-2 min-h-[480px] md:min-h-[560px] flex items-center">
+            <div className="relative overflow-hidden lg:col-span-2 min-h-[480px] md:min-h-[560px] flex items-center">
               <motion.div
                 className="absolute inset-0"
                 style={{ scale: imgScale }}
@@ -248,7 +248,7 @@ function HeroBanner() {
                 >
                   <Link
                     to={card.to}
-                    className="group relative block w-full h-full overflow-hidden rounded-lg aspect-[16/9] lg:aspect-auto lg:min-h-[200px]"
+                    className="group relative block w-full h-full overflow-hidden aspect-[16/9] lg:aspect-auto lg:min-h-[200px]"
                   >
                     <img
                       src={card.src}
@@ -456,51 +456,55 @@ function ShowcaseBlock({ section, index }) {
         })}
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeFilter}
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.28 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"
-        >
+      <motion.div
+        layout
+        className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"
+      >
+        <AnimatePresence mode="popLayout">
           {visibleItems.map((item, i) => {
             const itemSlug =
               section.filters.find((f) => f.id === item.cat)?.slug ||
               section.defaultSlug;
             return (
-              <Link
-                key={`${item.src}-${i}`}
-                to={`/dich-vu#${itemSlug}`}
-                className="group relative block overflow-hidden aspect-[4/3]"
-                style={{ border: "1px solid #E5E5E5" }}
+              <motion.div
+                key={item.src}
+                layout
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.4, delay: (i % 6) * 0.05 }}
               >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div
-                  className="absolute inset-0 flex flex-col justify-end p-3 sm:p-4"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.12) 55%, transparent)",
-                  }}
+                <Link
+                  to={`/dich-vu#${itemSlug}`}
+                  className="group relative block overflow-hidden aspect-[4/3]"
+                  style={{ border: "1px solid #E5E5E5" }}
                 >
-                  <span className="font-display font-semibold text-white text-xs sm:text-sm tracking-wide">
-                    {item.label}
-                  </span>
-                  <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-white/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mt-1">
-                    Xem chi tiết tại trang dịch vụ <ArrowRight size={11} />
-                  </span>
-                </div>
-              </Link>
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0 flex flex-col justify-end p-3 sm:p-4"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(0,0,0,0.72), rgba(0,0,0,0.12) 55%, transparent)",
+                    }}
+                  >
+                    <span className="font-display font-semibold text-white text-xs sm:text-sm tracking-wide">
+                      {item.label}
+                    </span>
+                    <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-white/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mt-1">
+                      Xem chi tiết tại trang dịch vụ <ArrowRight size={11} />
+                    </span>
+                  </div>
+                </Link>
+              </motion.div>
             );
           })}
-        </motion.div>
-      </AnimatePresence>
+        </AnimatePresence>
+      </motion.div>
 
       <div
         className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 text-sm text-[#595959]"

@@ -8,12 +8,136 @@
  *   title?: string                – tiêu đề nhóm (H3)
  *
  * Layout: 5 cột desktop, 4 laptop, 3 tablet, 2 mobile.
- * Hover: zoom nhẹ + overlay + viền đỏ (tắt khi prefers-reduced-motion).
- * Tên hạng mục LUÔN hiển thị (không phụ thuộc hover).
+ * Mỗi card có slider 3 ảnh tự chạy lặp lại + chấm chuyển ảnh thủ công.
+ * Tên hạng mục và mô tả LUÔN hiển thị đầy đủ.
  * Hỗ trợ bàn phím (Tab, Enter, Space) và aria đầy đủ.
  */
-import { useId } from 'react'
+import { useState, useEffect, useId } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import DemoBadge from './DemoBadge'
+import { CATEGORY_CARD_IMAGES } from '../../../data/services/galleryImages'
+
+const slideVariants = {
+  enter: { x: '100%' },
+  center: { x: '0%' },
+  exit: { x: '-100%' },
+}
+
+function CategoryCard({ cat, isActive, onToggle }) {
+  const images = CATEGORY_CARD_IMAGES[cat.id]?.length
+    ? CATEGORY_CARD_IMAGES[cat.id]
+    : [cat.image]
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (paused || images.length <= 1) return
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % images.length)
+    }, 3800)
+    return () => clearInterval(timer)
+  }, [images.length, paused])
+
+  return (
+    <div
+      className="cat-card group"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
+      <div
+        className="cat-frame relative overflow-hidden"
+        style={{
+          aspectRatio: '4/5',
+          border: isActive ? '2px solid #D71920' : '2px solid #E5E5E5',
+        }}
+      >
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-label={`${cat.name}${cat.description ? ` – ${cat.description}` : ''}`}
+          aria-pressed={isActive}
+          className="absolute inset-0 w-full h-full cursor-pointer outline-none"
+        >
+          <AnimatePresence initial={false} mode="sync">
+            <motion.img
+              key={`${cat.id}-${index}`}
+              src={images[index]}
+              alt={`${cat.imageAlt || cat.name} (${index + 1}/${images.length})`}
+              loading="lazy"
+              width={300}
+              height={375}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ x: { type: 'tween', duration: 0.6, ease: [0.4, 0, 0.2, 1] } }}
+              className="w-full h-full object-cover absolute inset-0"
+              style={{ display: 'block' }}
+            />
+          </AnimatePresence>
+          <span
+            className="cat-overlay absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 45%, transparent 100%)',
+              opacity: isActive ? 1 : 0.7,
+            }}
+          />
+        </button>
+
+        {/* Demo badge góc trên trái */}
+        <div className="absolute top-1.5 left-1.5 z-10 pointer-events-none">
+          <DemoBadge variant="image" />
+        </div>
+
+        {/* Chấm chuyển ảnh */}
+        {images.length > 1 && (
+          <div className="absolute bottom-2.5 left-0 right-0 z-20 flex justify-center gap-1.5">
+            {images.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Xem ảnh ${i + 1} của ${cat.name}`}
+                aria-current={i === index}
+                className="w-2 h-2 rounded-full transition-all duration-300 cursor-pointer"
+                style={{
+                  background: i === index ? '#D71920' : 'rgba(255,255,255,0.75)',
+                  transform: i === index ? 'scale(1.25)' : 'scale(1)',
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Tên hạng mục + mô tả – LUÔN hiển thị */}
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-pressed={isActive}
+        className="block w-full text-left pt-2 pb-1 outline-none cursor-pointer"
+      >
+        <span
+          className="cat-name block font-display font-semibold text-sm leading-tight"
+          style={{ color: isActive ? '#D71920' : '#141414' }}
+        >
+          {cat.name}
+        </span>
+        {cat.description && (
+          <span
+            className="block text-[11px] mt-0.5 leading-snug"
+            style={{ color: '#4A4A4A' }}
+          >
+            {cat.description}
+          </span>
+        )}
+      </button>
+    </div>
+  )
+}
 
 export default function CategoryImageStrip({
   categories = [],
@@ -66,125 +190,26 @@ export default function CategoryImageStrip({
           .cat-card:hover .cat-name {
             color: #D71920 !important;
           }
-          .cat-img-inner {
-            transition: transform 350ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-          }
-          .cat-card:hover .cat-img-inner,
-          .cat-card:focus-visible .cat-img-inner {
-            transform: scale(1.06);
-          }
-          .cat-overlay {
-            transition: opacity 350ms ease;
-          }
-          .cat-card:hover .cat-overlay,
-          .cat-card:focus-visible .cat-overlay {
-            opacity: 1 !important;
-          }
-          .cat-border {
-            transition: opacity 350ms ease;
-          }
-          .cat-card:hover .cat-border,
-          .cat-card:focus-visible .cat-border {
-            opacity: 1 !important;
-          }
         }
-        .cat-card:focus-visible {
+        .cat-card button:focus-visible {
           outline: 2px solid #D71920;
           outline-offset: 2px;
         }
       `}</style>
 
       <ul
-        role="listbox"
         aria-label={title ? `Hạng mục – ${title}` : 'Hạng mục dịch vụ'}
         className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4"
       >
         {categories.map((cat) => {
           const isActive = cat.id === activeId
           return (
-            <li
-              key={`${stripId}-${cat.id}`}
-              role="option"
-              aria-selected={isActive}
-            >
-              <button
-                type="button"
-                onClick={() => onSelect(isActive ? null : cat.id)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    onSelect(isActive ? null : cat.id)
-                  }
-                }}
-                aria-label={`${cat.name}${cat.description ? ` – ${cat.description}` : ''}`}
-                className="cat-card w-full text-left group outline-none"
-                style={{ cursor: 'pointer' }}
-              >
-                {/* Ảnh với tỉ lệ 4:5 */}
-                <div
-                  className="cat-frame relative overflow-hidden"
-                  style={{
-                    aspectRatio: '4/5',
-                    border: isActive
-                      ? '2px solid #D71920'
-                      : '2px solid transparent',
-                  }}
-                >
-                  {/* Ảnh */}
-                  <div className="cat-img-inner absolute inset-0 w-full h-full">
-                    <img
-                      src={cat.image}
-                      alt={cat.imageAlt || cat.name}
-                      loading="lazy"
-                      width={300}
-                      height={375}
-                      className="w-full h-full object-cover"
-                      style={{ display: 'block' }}
-                    />
-                  </div>
-
-                  {/* Overlay tối khi hover */}
-                  <div
-                    className="cat-overlay absolute inset-0 pointer-events-none"
-                    style={{
-                      background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.25) 50%, transparent 100%)',
-                      opacity: isActive ? 1 : 0.5,
-                    }}
-                  />
-
-                  {/* Viền đỏ hover */}
-                  <div
-                    className="cat-border absolute inset-0 pointer-events-none"
-                    style={{
-                      border: '1.5px solid #D71920',
-                      opacity: isActive ? 1 : 0,
-                    }}
-                  />
-
-                  {/* Demo badge góc trên trái */}
-                  <div className="absolute top-1.5 left-1.5 z-10">
-                    <DemoBadge variant="image" />
-                  </div>
-                </div>
-
-                {/* Tên hạng mục – LUÔN hiển thị */}
-                <div className="pt-2 pb-1">
-                  <p
-                    className="cat-name font-display font-semibold text-sm leading-tight"
-                    style={{ color: isActive ? '#D71920' : '#141414' }}
-                  >
-                    {cat.name}
-                  </p>
-                  {cat.description && (
-                    <p
-                      className="text-[11px] mt-0.5 leading-snug"
-                      style={{ color: '#4A4A4A' }}
-                    >
-                      {cat.description}
-                    </p>
-                  )}
-                </div>
-              </button>
+            <li key={`${stripId}-${cat.id}`}>
+              <CategoryCard
+                cat={cat}
+                isActive={isActive}
+                onToggle={() => onSelect(isActive ? null : cat.id)}
+              />
             </li>
           )
         })}

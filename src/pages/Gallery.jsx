@@ -10,8 +10,6 @@ import { GALLERY_ITEMS, GALLERY_CATEGORIES } from '../data/gallery'
 import { SEO_CONFIG } from '../utils/seoConfig'
 
 function GalleryItem({ item, index, onClick }) {
-  const aspectMap = { wide: '16/8', tall: '3/4', normal: '4/3' }
-
   return (
     <motion.div
       layout
@@ -19,11 +17,10 @@ function GalleryItem({ item, index, onClick }) {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.4, delay: (index % 6) * 0.05 }}
-      className="group relative overflow-hidden cursor-pointer"
+      className={`gallery-item gallery-item-${item.size} group relative overflow-hidden cursor-pointer`}
       style={{
         background: '#F5F5F5',
-        aspectRatio: aspectMap[item.size] || '4/3',
-        gridColumn: item.size === 'wide' ? 'span 2' : undefined,
+        minHeight: 0,
       }}
       onClick={() => onClick(item)}
     >
@@ -31,7 +28,7 @@ function GalleryItem({ item, index, onClick }) {
         src={item.thumb}
         alt={item.alt}
         loading="lazy"
-        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        className="w-full h-full object-cover absolute inset-0 transition-transform duration-700 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/55 transition-colors duration-300" />
 
@@ -75,7 +72,6 @@ export default function Gallery() {
       <PageBanner
         label="Our Gallery"
         title="THƯ VIỆN"
-        titleAccent="HÌNH ẢNH"
         subtitle="Thư viện hình ảnh đội ngũ nhân viên thi công thực tế và sản phẩm sau khi hoàn thiện của SaiGon AutoArt: phim cách nhiệt, PPF, wrap, nội thất, ngoại thất và nhiều hơn nữa"
         image="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1400&q=80"
       />
@@ -112,11 +108,21 @@ export default function Gallery() {
             <BrandMarquee />
           </div>
 
+          <style>{`
+            @media (min-width: 1024px) {
+              .gallery-item-wide { grid-column: span 2; }
+              .gallery-item-tall { grid-row: span 2; }
+            }
+            @media (max-width: 767px) {
+              .gallery-item-tall { grid-row: span 2; }
+            }
+          `}</style>
+
           {/* Grid */}
           <motion.div
             layout
             className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 overflow-hidden"
-            style={{ gridAutoRows: '220px', border: '1px solid #141414' }}
+            style={{ gridAutoRows: '220px', gridAutoFlow: 'dense', border: '1px solid #141414' }}
           >
             <AnimatePresence mode="popLayout">
               {filtered.map((item, i) => (

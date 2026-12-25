@@ -14,6 +14,8 @@ import PriceTable from './PriceTable'
 import ServiceVideos from './ServiceVideos'
 import SectionTitle from '../common/SectionTitle'
 import BrandFilter from './custom/BrandFilter'
+import ServiceImageMarquee from './ServiceImageMarquee'
+import { SERVICE_TAB_GALLERY } from '../../data/services/galleryImages'
 
 // --- Import các component tùy chỉnh cho tab 4–8 ---
 import AudioService from './custom/AudioService'
@@ -109,7 +111,13 @@ export default function ServiceContent({ service }) {
         {service.prices?.length > 0 && (
           <motion.div {...fadeUp}>
             <SectionTitle label="Bảng Giá" title="Tham Khảo" titleAccent="Dịch Vụ" className="mb-8" />
-            
+
+            {/* Dải 6 ảnh trượt ngang – hiển thị 4 ảnh/hàng */}
+            <ServiceImageMarquee
+              images={SERVICE_TAB_GALLERY[service.id] || []}
+              label={`Hình ảnh ${service.label} tham khảo`}
+            />
+
             {/* Brand Filter */}
             {service.brands?.length > 0 && (
               <div className="mb-8 pb-6" style={{ borderBottom: '1px solid #141414' }}>
