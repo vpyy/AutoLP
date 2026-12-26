@@ -23,7 +23,7 @@ import { SHOWCASE_SECTIONS } from "../data/showcase";
 import { SEO_CONFIG } from "../utils/seoConfig";
 import sgaaLogo from "../data/sgaa_logo.png";
 import mainhomeImg from "../assets/images/demo/home/mainhome.jpg";
-import home1Img from "../assets/images/demo/home/home1.jpg";
+import home1Img from "../assets/images/demo/home/home1.png";
 import home2Img from "../assets/images/demo/home/home2.jpg";
 import home3Img from "../assets/images/demo/home/home3.jpg";
 import decalMainImg from "../assets/images/demo/ngoai-that/den-do.jpg";

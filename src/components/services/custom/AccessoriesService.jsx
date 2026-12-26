@@ -1,11 +1,9 @@
 /**
- * AccessoriesService – Tab 7: Màn hình & Phụ kiện thiết bị (id: man-hinh)
- * Có nút link chuyển sang tab Âm thanh / Ngoại thất cho một số hạng mục.
+ * AccessoriesService – Tab 7: Phụ kiện & Thiết bị (id: man-hinh)
+ * Một bảng giá chính, lọc theo hạng mục ở dải ảnh và tab.
  */
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Link, useNavigate } from 'react-router-dom'
-import { ExternalLink } from 'lucide-react'
 import CategoryImageStrip from './CategoryImageStrip'
 import DataTable from './DataTable'
 import ServiceCTA from './ServiceCTA'
@@ -16,6 +14,7 @@ import {
   ACCESSORIES_CATEGORIES,
   ACCESSORIES_TABLE_COLUMNS,
   ACCESSORIES_TABLE_ROWS,
+  ACCESSORIES_PRICE_NOTE,
 } from '../../../data/services/accessories'
 
 const fadeUp = {
@@ -25,30 +24,22 @@ const fadeUp = {
   transition: { duration: 0.6 },
 }
 
-/** Tên tab khi link sang tab khác */
-const TAB_LABELS = {
-  'am-thanh': 'Âm thanh ô tô',
-  'ngoai-that': 'Ngoại thất & Khung gầm',
-}
-
 export default function AccessoriesService({ service }) {
   const [activeCategory, setActiveCategory] = useState(null)
-  const navigate = useNavigate()
+
+  const scrollToTable = () => {
+    setTimeout(() => {
+      document.getElementById('accessories-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 50)
+  }
 
   const handleCategorySelect = (id) => {
-    // Nếu hạng mục có linkTab, chuyển sang tab đó
-    const cat = ACCESSORIES_CATEGORIES.find((c) => c.id === id)
-    if (cat?.linkTab) {
-      navigate(`/dich-vu#${cat.linkTab}`)
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-      return
-    }
     setActiveCategory(id)
-    if (id) {
-      setTimeout(() => {
-        document.getElementById('accessories-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 50)
-    }
+    if (id) scrollToTable()
+  }
+
+  const toggleCategoryTab = (id) => {
+    setActiveCategory((prev) => (prev === id ? null : id))
   }
 
   const activeCatInfo = ACCESSORIES_CATEGORIES.find((c) => c.id === activeCategory)
@@ -94,63 +85,81 @@ export default function AccessoriesService({ service }) {
       </div>
 
       <div className="container-custom space-y-16 py-14">
-        {/* Link sang tab khác */}
-        <motion.div {...fadeUp} className="flex flex-wrap gap-2">
-          {Object.entries(TAB_LABELS).map(([tabId, label]) => (
-            <Link
-              key={tabId}
-              to={`/dich-vu#${tabId}`}
-              className="service-btn-outline inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-2"
-            >
-              <ExternalLink size={12} />
-              Xem chi tiết: {label}
-            </Link>
-          ))}
-        </motion.div>
-
-        {/* B. Dải ảnh hạng mục */}
+        {/* B. Dải ảnh hạng mục + C. Bảng giá chính ngay bên dưới */}
         <motion.section {...fadeUp} aria-labelledby="accessories-cats-heading">
           <h2
             id="accessories-cats-heading"
-            className="font-display font-bold text-[#141414] text-2xl md:text-3xl mb-6 leading-tight tracking-normal"
+            className="font-display font-bold text-[#141414] text-2xl md:text-3xl mb-3 leading-tight tracking-normal"
           >
             Hạng Mục <span style={{ color: '#D71920' }}>Phụ Kiện & Thiết Bị</span>
           </h2>
-          <p className="mb-4 text-sm" style={{ color: '#4A4A4A' }}>
-            Nhấn vào{' '}
-            <strong className="text-[#141414]">Độ đèn</strong> hoặc{' '}
-            <strong className="text-[#141414]">Nâng cấp âm thanh</strong>{' '}
-            để chuyển tới tab chi tiết tương ứng.
+          <p className="mb-6 text-sm" style={{ color: '#4A4A4A' }}>
+            Chọn hạng mục để lọc bảng giá phụ kiện bên dưới.
           </p>
           <CategoryImageStrip
             categories={ACCESSORIES_CATEGORIES}
             activeId={activeCategory}
             onSelect={handleCategorySelect}
           />
-        </motion.section>
 
-        {/* C. Bảng DataTable */}
-        <motion.section
-          {...fadeUp}
-          id="accessories-table"
-          aria-labelledby="accessories-table-heading"
-          style={{ scrollMarginTop: '100px' }}
-        >
-          <h2
-            id="accessories-table-heading"
-            className="font-display font-bold text-[#141414] text-2xl md:text-3xl mb-4 leading-tight tracking-normal"
+          <div
+            id="accessories-table"
+            aria-labelledby="accessories-table-heading"
+            style={{ scrollMarginTop: '100px' }}
+            className="mt-10"
           >
-            Hãng & Gói{' '}
-            <span style={{ color: '#D71920' }}>
-              {activeCatInfo ? `– ${activeCatInfo.name}` : 'Tham Khảo'}
-            </span>
-          </h2>
-          <DataTable
-            columns={ACCESSORIES_TABLE_COLUMNS}
-            rows={ACCESSORIES_TABLE_ROWS}
-            highlightGroup={activeCategory}
-            caption="Bảng phụ kiện thiết bị ô tô tham khảo"
-          />
+            <h3
+              id="accessories-table-heading"
+              className="font-display font-bold text-[#141414] text-xl md:text-2xl mb-4 leading-tight tracking-normal"
+            >
+              Bảng Giá Phụ Kiện & Thiết Bị{' '}
+              <span style={{ color: '#D71920' }}>
+                {activeCatInfo ? `– ${activeCatInfo.name}` : 'Tham Khảo'}
+              </span>
+            </h3>
+
+            <div
+              role="tablist"
+              aria-label="Lọc bảng giá phụ kiện thiết bị"
+              className="flex flex-wrap gap-2 md:gap-3 mb-5"
+            >
+              {ACCESSORIES_CATEGORIES.map((cat) => {
+                const isActive = activeCategory === cat.id
+                return (
+                  <button
+                    key={cat.id}
+                    id={`accessories-tab-${cat.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls="accessories-price-panel"
+                    onClick={() => toggleCategoryTab(cat.id)}
+                    className={`filter-btn ${isActive ? 'filter-btn-active' : ''} px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none`}
+                  >
+                    {cat.name}
+                  </button>
+                )
+              })}
+            </div>
+
+            <div
+              id="accessories-price-panel"
+              role="tabpanel"
+              aria-labelledby={activeCategory ? `accessories-tab-${activeCategory}` : undefined}
+            >
+              <DataTable
+                columns={ACCESSORIES_TABLE_COLUMNS}
+                rows={ACCESSORIES_TABLE_ROWS}
+                highlightGroup={activeCategory}
+                caption="Bảng giá phụ kiện và thiết bị tham khảo"
+                hideDemoNotice
+                minWidth="900px"
+              />
+              <p className="mt-3 text-xs italic" style={{ color: '#595959' }}>
+                * {ACCESSORIES_PRICE_NOTE}
+              </p>
+            </div>
+          </div>
         </motion.section>
 
         {/* Giới thiệu + Lợi ích – đặt sau bảng giá */}

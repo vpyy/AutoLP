@@ -23,6 +23,8 @@ export default function DataTable({
   rows = [],
   highlightGroup = null,
   caption,
+  hideDemoNotice = false,
+  minWidth = '480px',
 }) {
   const tableId = useId()
   const [hoveredRow, setHoveredRow] = useState(null)
@@ -50,13 +52,14 @@ export default function DataTable({
 
   return (
     <div>
-      {/* Demo badge */}
-      <div className="mb-3 flex items-center gap-2">
-        <DemoBadge variant="data" />
-        <span className="text-[11px]" style={{ color: '#4A4A4A' }}>
-          Dữ liệu mẫu – chủ dự án cập nhật giá chính xác trước khi ra mắt.
-        </span>
-      </div>
+      {!hideDemoNotice && (
+        <div className="mb-3 flex items-center gap-2">
+          <DemoBadge variant="data" />
+          <span className="text-[11px]" style={{ color: '#4A4A4A' }}>
+            Dữ liệu mẫu – chủ dự án cập nhật giá chính xác trước khi ra mắt.
+          </span>
+        </div>
+      )}
 
       {/* Bảng cuộn ngang trên mobile */}
       <motion.div
@@ -69,22 +72,23 @@ export default function DataTable({
         <table
           id={tableId}
           className="w-full text-sm border-collapse"
-          style={{ minWidth: '480px', background: '#F5F5F5' }}
+          style={{ minWidth, background: '#FFF6D6' }}
           aria-label={caption || 'Bảng dữ liệu dịch vụ'}
         >
           {caption && (
             <caption className="sr-only">{caption}</caption>
           )}
           <thead>
-            <tr style={{ borderBottom: '2px solid #D71920' }}>
+            <tr style={{ background: '#141414', borderBottom: '2px solid #141414' }}>
               {columns.map((col) => (
                 <th
                   key={col.key}
                   scope="col"
                   className="px-4 py-3 text-left font-semibold text-[11px] uppercase tracking-wider"
                   style={{
-                    color: '#4A4A4A',
+                    color: '#FFFFFF',
                     width: col.width || 'auto',
+                    textAlign: col.align || 'left',
                     whiteSpace: 'nowrap',
                   }}
                 >
@@ -99,7 +103,7 @@ export default function DataTable({
           </thead>
           <tbody>
             {paginatedRows.map((row, i) => {
-              const isHighlighted = highlightGroup && row.group === highlightGroup
+              const rowBg = (startIndex + i) % 2 === 1 ? '#FFEB99' : '#FFF6D6'
               return (
                 <motion.tr
                   key={i}
@@ -109,13 +113,8 @@ export default function DataTable({
                   onMouseEnter={() => setHoveredRow(i)}
                   onMouseLeave={() => setHoveredRow(null)}
                   style={{
-                    borderBottom: '1px solid #141414',
-                    background:
-                      isHighlighted
-                        ? 'rgba(215,25,32,0.07)'
-                        : hoveredRow === i
-                        ? 'rgba(20,20,20,0.05)'
-                        : 'transparent',
+                    borderBottom: '1px solid #E8C84A',
+                    background: hoveredRow === i ? '#FFF0B8' : rowBg,
                     transition: 'background 150ms',
                   }}
                 >
@@ -124,8 +123,15 @@ export default function DataTable({
                       key={col.key}
                       className="px-4 py-3 align-top"
                       style={{
-                        color: col.key === 'price' ? '#141414' : '#4A4A4A',
+                        color:
+                          col.key === 'price'
+                            ? row[col.key] === 'Liên hệ'
+                              ? '#D71920'
+                              : '#141414'
+                            : '#4A4A4A',
                         fontWeight: col.key === 'price' ? 600 : 400,
+                        textAlign: col.align || 'left',
+                        whiteSpace: col.key === 'price' ? 'nowrap' : undefined,
                       }}
                     >
                       {row[col.key] ?? (col.key === 'price' ? 'Liên hệ' : '—')}
@@ -136,7 +142,7 @@ export default function DataTable({
                     <Link
                       to="/lien-he"
                       className="service-btn-red inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1.5"
-                      aria-label={`Hỏi giá: ${row[columns[0]?.key] ?? ''}`}
+                      aria-label={`Hỏi giá: ${row.product ?? row[columns[0]?.key] ?? ''}`}
                     >
                       <MessageCircle size={12} />
                       Hỏi giá

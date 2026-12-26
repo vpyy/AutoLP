@@ -1,15 +1,14 @@
 /**
- * Dữ liệu cho Tab 7 – Màn hình & Phụ kiện thiết bị (id: man-hinh)
+ * Dữ liệu cho Tab 7 – Phụ kiện & Thiết bị (id: man-hinh)
  */
 import bannerImg from '../../assets/images/demo/man-hinh/banner.jpg'
 import imgManHinh from '../../assets/images/demo/man-hinh/man-hinh.jpg'
 import imgAndroidBox from '../../assets/images/demo/man-hinh/android-box.jpg'
+import imgCameraHanhTrinh from '../../assets/images/showcase/cam-1.jpg'
 import imgThamSan from '../../assets/images/demo/man-hinh/tham-san.jpg'
 import imgCamBienApSuatLop from '../../assets/images/demo/man-hinh/cam-bien-ap-suat-lop.jpg'
-import imgAmThanhPhu from '../../assets/images/demo/man-hinh/am-thanh-phu.jpg'
 import imgCamera360 from '../../assets/images/demo/man-hinh/camera-360.jpg'
 import imgEpBienSo from '../../assets/images/demo/man-hinh/ep-bien-so.jpg'
-import imgDoDen from '../../assets/images/demo/man-hinh/do-den.jpg'
 
 export const ACCESSORIES_BANNER = {
   image: bannerImg,
@@ -17,14 +16,6 @@ export const ACCESSORIES_BANNER = {
 }
 
 export const ACCESSORIES_CATEGORIES = [
-  {
-    id: 'do-den',
-    name: 'Độ đèn',
-    description: 'LED, Bi-LED (xem chi tiết tab Ngoại thất)',
-    image: imgDoDen,
-    imageAlt: 'Độ đèn LED Bi-LED ô tô – ảnh minh họa',
-    linkTab: 'ngoai-that',
-  },
   {
     id: 'man-hinh',
     name: 'Màn hình',
@@ -35,14 +26,21 @@ export const ACCESSORIES_CATEGORIES = [
   {
     id: 'android-box',
     name: 'Android Box',
-    description: 'Carlinkit, Ottocast',
+    description: 'Vietmap, Carlinkit, Ottocast',
     image: imgAndroidBox,
     imageAlt: 'Android Box CarPlay ô tô – ảnh minh họa',
   },
   {
+    id: 'camera-hanh-trinh',
+    name: 'Camera hành trình',
+    description: 'Vietmap, 70mai, TS2K',
+    image: imgCameraHanhTrinh,
+    imageAlt: 'Camera hành trình ô tô – ảnh minh họa',
+  },
+  {
     id: 'tham-san',
     name: 'Thảm sàn',
-    description: 'Loại 5D/6D, da, cao su',
+    description: 'Loại 5D/6D, TPE, cao su',
     image: imgThamSan,
     imageAlt: 'Thảm sàn 5D 6D da cao su ô tô – ảnh minh họa',
   },
@@ -54,14 +52,6 @@ export const ACCESSORIES_CATEGORIES = [
     imageAlt: 'Cảm biến áp suất lốp TPMS ô tô – ảnh minh họa',
   },
   {
-    id: 'am-thanh-phu',
-    name: 'Nâng cấp âm thanh',
-    description: 'Loa, sub (xem chi tiết tab Âm thanh)',
-    image: imgAmThanhPhu,
-    imageAlt: 'Nâng cấp âm thanh ô tô – ảnh minh họa',
-    linkTab: 'am-thanh',
-  },
-  {
     id: 'camera-360',
     name: 'Camera 360',
     description: 'Elliview, Zestech',
@@ -71,74 +61,148 @@ export const ACCESSORIES_CATEGORIES = [
   {
     id: 'ep-bien-so',
     name: 'Ép biển số cao cấp',
-    description: '[Chất liệu/kiểu – cần cập nhật]',
+    description: 'Inox, chống nước',
     image: imgEpBienSo,
     imageAlt: 'Ép biển số cao cấp ô tô – ảnh minh họa',
   },
 ]
 
 export const ACCESSORIES_TABLE_COLUMNS = [
-  { key: 'category', label: 'Hạng mục' },
-  { key: 'brand', label: 'Hãng / Loại' },
-  { key: 'package', label: 'Gói / Ghi chú' },
-  { key: 'price', label: 'Giá' },
+  { key: 'category', label: 'Hạng mục', width: '17%' },
+  { key: 'product', label: 'Tên sản phẩm / dịch vụ', width: '31%' },
+  { key: 'unit', label: 'ĐVT', width: '8%', align: 'center' },
+  { key: 'price', label: 'Đơn giá tham khảo', width: '24%', align: 'right' },
+  { key: 'note', label: 'Ghi chú', width: '20%' },
 ]
 
+export const ACCESSORIES_PRICE_NOTE =
+  'Giá tham khảo theo dòng xe, mẫu mã và cấu hình; liên hệ để được báo giá chính xác.'
+
+/** group: id category để lọc theo hạng mục phía trên */
 export const ACCESSORIES_TABLE_ROWS = [
+  // Android Box
   {
-    group: 'man-hinh',
-    category: 'Màn hình Android',
-    brand: 'Zestech, Kovar, Elliview',
-    package: 'Màn hình + công lắp – cần cập nhật',
-    price: 'Liên hệ',
+    group: 'android-box',
+    category: 'Android Box',
+    product: 'Box Android Vietmap BS10 6x128GB',
+    unit: 'Bộ',
+    price: '8.390.000 đ',
+    note: 'Có mã cao hơn',
   },
   {
     group: 'android-box',
     category: 'Android Box',
-    brand: 'Carlinkit, Ottocast',
-    package: 'Thiết bị + lắp đặt',
-    price: 'Liên hệ',
+    product: 'Android Box BS10',
+    unit: 'Bộ',
+    price: '6.990.000 đ',
+    note: 'Ảnh nguồn không ghi cấu hình',
+  },
+
+  // Camera hành trình
+  {
+    group: 'camera-hanh-trinh',
+    category: 'Camera hành trình',
+    product: 'Camera hành trình Vietmap trước sau S860',
+    unit: 'Cái',
+    price: '4.890.000 đ',
+    note: '',
+  },
+  {
+    group: 'camera-hanh-trinh',
+    category: 'Camera hành trình',
+    product: 'Camera hành trình TS2K Lite',
+    unit: 'Bộ',
+    price: '3.290.000 đ',
+    note: '',
+  },
+  {
+    group: 'camera-hanh-trinh',
+    category: 'Camera hành trình',
+    product: 'Camera hành trình 70mai M500 trước',
+    unit: 'Cái',
+    price: '2.600.000 đ',
+    note: '',
+  },
+
+  // Màn hình Android
+  {
+    group: 'man-hinh',
+    category: 'Màn hình',
+    product: 'Màn hình Android Kovar T1',
+    unit: 'Bộ',
+    price: '5.500.000 đ',
+    note: 'Tùy dòng xe',
+  },
+  {
+    group: 'man-hinh',
+    category: 'Màn hình',
+    product: 'Màn hình Android Zestech E360',
+    unit: 'Bộ',
+    price: '8.500.000 đ',
+    note: 'Tùy dòng xe',
+  },
+
+  // Thảm sàn
+  {
+    group: 'tham-san',
+    category: 'Thảm sàn',
+    product: 'Thảm sàn da 5D / 6D',
+    unit: 'Bộ',
+    price: '2.500.000 đ',
+    note: 'Tùy dòng xe',
   },
   {
     group: 'tham-san',
     category: 'Thảm sàn',
-    brand: 'Loại 5D / 6D / Da / Cao su',
-    package: 'Bộ đầy đủ theo dòng xe',
+    product: 'Thảm sàn TPE đúc khuôn',
+    unit: 'Bộ',
     price: 'Liên hệ',
+    note: 'Tùy dòng xe',
+  },
+
+  // Cảm biến áp suất lốp
+  {
+    group: 'cam-bien-ap-suat-lop',
+    category: 'Cảm biến áp suất lốp',
+    product: 'Cảm biến áp suất lốp Steelmate TP-S23 Pro (van trong)',
+    unit: 'Bộ',
+    price: '3.000.000 đ',
+    note: 'Tùy dòng xe',
   },
   {
     group: 'cam-bien-ap-suat-lop',
     category: 'Cảm biến áp suất lốp',
-    brand: 'Steelmate',
-    package: 'Bộ 4 cảm biến + lắp đặt',
-    price: 'Liên hệ',
+    product: 'Cảm biến áp suất lốp Steelmate van ngoài',
+    unit: 'Bộ',
+    price: '2.300.000 đ',
+    note: 'Tùy dòng xe',
   },
+
+  // Camera 360
   {
     group: 'camera-360',
     category: 'Camera 360',
-    brand: 'Elliview, Zestech',
-    package: 'Camera 360 + lắp đặt',
-    price: 'Liên hệ',
+    product: 'Camera 360 Elliview / Zestech',
+    unit: 'Bộ',
+    price: '15.000.000 đ',
+    note: 'Tùy dòng xe',
+  },
+
+  // Ép biển số cao cấp
+  {
+    group: 'ep-bien-so',
+    category: 'Ép biển số cao cấp',
+    product: 'Ép biển số cao cấp (cặp 2 biển)',
+    unit: 'Cặp',
+    price: '800.000 đ',
+    note: 'Tùy mẫu',
   },
   {
     group: 'ep-bien-so',
     category: 'Ép biển số cao cấp',
-    brand: '[Cần cập nhật]',
-    package: '[Chất liệu/kiểu – cần cập nhật]',
-    price: 'Liên hệ',
-  },
-  {
-    group: 'do-den',
-    category: 'Độ đèn',
-    brand: 'Xem tab Ngoại thất & Khung gầm',
-    package: 'Chi tiết tại tab Ngoại thất',
-    price: 'Liên hệ',
-  },
-  {
-    group: 'am-thanh-phu',
-    category: 'Nâng cấp âm thanh',
-    brand: 'Xem tab Âm thanh ô tô',
-    package: 'Chi tiết tại tab Âm thanh',
-    price: 'Liên hệ',
+    product: 'Ép biển số tiêu chuẩn (cặp 2 biển)',
+    unit: 'Cặp',
+    price: '500.000 đ',
+    note: 'Tùy mẫu',
   },
 ]

@@ -3,16 +3,18 @@
  */
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { Phone } from 'lucide-react'
 import CategoryImageStrip from './CategoryImageStrip'
-import DataTable from './DataTable'
+import AudioPriceTable from './AudioPriceTable'
 import ServiceCTA from './ServiceCTA'
 import ServiceVideos from '../ServiceVideos'
 import SectionTitle from '../../common/SectionTitle'
 import {
   AUDIO_BANNER,
   AUDIO_CATEGORIES,
-  AUDIO_TABLE_COLUMNS,
-  AUDIO_TABLE_ROWS,
+  AUDIO_PRICE_NOTE,
+  AUDIO_PRICE_TABS,
 } from '../../../data/services/audio'
 
 const fadeUp = {
@@ -24,16 +26,30 @@ const fadeUp = {
 
 export default function AudioService({ service }) {
   const [activeCategory, setActiveCategory] = useState(null)
+  const [activeTab, setActiveTab] = useState(AUDIO_PRICE_TABS[0].id)
 
-  // Cuộn mượt tới bảng khi chọn hạng mục
+  const scrollToPriceTable = () => {
+    setTimeout(() => {
+      document.getElementById('audio-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 50)
+  }
+
   const handleCategorySelect = (id) => {
     setActiveCategory(id)
-    if (id) {
-      setTimeout(() => {
-        document.getElementById('audio-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 50)
-    }
+    if (!id) return
+
+    const category = AUDIO_CATEGORIES.find((item) => item.id === id)
+    if (category?.priceTab) setActiveTab(category.priceTab)
+    scrollToPriceTable()
   }
+
+  const handleTabSelect = (id) => {
+    setActiveTab(id)
+    setActiveCategory(null)
+  }
+
+  const activeTable =
+    AUDIO_PRICE_TABS.find((tab) => tab.id === activeTab) || AUDIO_PRICE_TABS[0]
 
   return (
     <div>
@@ -92,7 +108,7 @@ export default function AudioService({ service }) {
           />
         </motion.section>
 
-        {/* C. Bảng DataTable */}
+        {/* C. Bảng giá chính – 4 tab Loa / Loa sub / Amply / DSP */}
         <motion.section
           {...fadeUp}
           id="audio-table"
@@ -101,21 +117,53 @@ export default function AudioService({ service }) {
         >
           <h2
             id="audio-table-heading"
-            className="font-display font-bold text-[#141414] text-2xl md:text-3xl mb-4 leading-tight tracking-normal"
+            className="font-display font-bold text-[#141414] text-2xl md:text-3xl mb-5 leading-tight tracking-normal"
           >
-            Hãng & Sản Phẩm{' '}
-            <span style={{ color: '#D71920' }}>
-              {activeCategory
-                ? `– ${AUDIO_CATEGORIES.find((c) => c.id === activeCategory)?.name ?? ''}`
-                : 'Tham Khảo'}
-            </span>
+            Bảng Giá <span style={{ color: '#D71920' }}>Âm Thanh</span>
           </h2>
-          <DataTable
-            columns={AUDIO_TABLE_COLUMNS}
-            rows={AUDIO_TABLE_ROWS}
-            highlightGroup={activeCategory}
-            caption="Bảng hãng và sản phẩm âm thanh ô tô tham khảo"
-          />
+
+          <div
+            role="tablist"
+            aria-label="Nhóm sản phẩm âm thanh"
+            className="flex flex-wrap gap-2 md:gap-3 mb-6"
+          >
+            {AUDIO_PRICE_TABS.map((tab) => {
+              const isActive = tab.id === activeTable.id
+              return (
+                <button
+                  key={tab.id}
+                  id={`audio-tab-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="audio-price-panel"
+                  onClick={() => handleTabSelect(tab.id)}
+                  className={`filter-btn ${isActive ? 'filter-btn-active' : ''} px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none`}
+                >
+                  {tab.name}
+                </button>
+              )
+            })}
+          </div>
+
+          <div
+            id="audio-price-panel"
+            role="tabpanel"
+            aria-labelledby={`audio-tab-${activeTable.id}`}
+          >
+            <AudioPriceTable key={activeTable.id} table={activeTable} />
+
+            <p className="mt-3 text-xs italic" style={{ color: '#595959' }}>
+              * {AUDIO_PRICE_NOTE}
+            </p>
+
+            <div className="mt-5">
+              <Link to="/lien-he" className="btn-primary inline-flex">
+                <Phone size={14} />
+                LIÊN HỆ BÁO GIÁ
+              </Link>
+            </div>
+          </div>
         </motion.section>
 
         {/* Giới thiệu + Lợi ích – đặt sau bảng giá */}

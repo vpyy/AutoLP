@@ -158,18 +158,6 @@ export default function CategoryImageStrip({
         </h3>
       )}
 
-      {/* "Tất cả" button khi đang lọc */}
-      {activeId && (
-        <div className="mb-4">
-          <button
-            onClick={() => onSelect(null)}
-            className="service-btn-outline text-xs font-semibold uppercase tracking-wider px-3 py-1.5"
-          >
-            ← Tất cả
-          </button>
-        </div>
-      )}
-
       <style>{`
         @media (prefers-reduced-motion: no-preference) {
           .cat-card {

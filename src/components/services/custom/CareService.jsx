@@ -1,26 +1,25 @@
 /**
- * CareService – Tab 8: Cách âm & Chăm sóc xe (id: cach-am)
- * Bố cục riêng:
+ * CareService – Tab Detailing (id: cach-am, label: Detailing)
+ * Bố cục:
  *   1. Banner
- *   2. Quy trình 8 bước chăm sóc (lưới 4×2)
- *   3. Dải ảnh cách âm (vị trí)
- *   4. Bảng gói dịch vụ
- *   5. CTA
+ *   2. Quy trình chung Detailing 8 bước (bên trái text tĩnh, bên phải chọn ảnh)
+ *   3. Các hạng mục Detailing làm riêng (4 mục/hàng, click mục -> cuộn tới bảng giá và tô sáng dòng)
+ *   4. Bảng giá tham khảo gộp chung (dòng đầu: Gói Detailing Chi Tiết 8 Bước)
+ *   5. Giới thiệu & lợi ích -> Video -> CTA
  */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import CategoryImageStrip from './CategoryImageStrip'
-import DataTable from './DataTable'
+import { ArrowDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import PriceTable from '../PriceTable'
 import ServiceCTA from './ServiceCTA'
 import ServiceVideos from '../ServiceVideos'
-import DemoBadge from './DemoBadge'
 import SectionTitle from '../../common/SectionTitle'
 import {
   CARE_BANNER,
   CARE_STEPS,
-  SOUNDDEADENING_CATEGORIES,
-  CARE_TABLE_COLUMNS,
-  CARE_TABLE_ROWS,
+  CARE_INDIVIDUAL_SERVICES,
+  CARE_PRICE_ROWS,
+  CARE_PACKAGE_PRICE_ITEM,
 } from '../../../data/services/care'
 
 const fadeUp = {
@@ -30,73 +29,28 @@ const fadeUp = {
   transition: { duration: 0.6 },
 }
 
-function CareStepCard({ step, index }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.5, delay: index * 0.06 }}
-      className="relative overflow-hidden"
-      style={{ background: '#F5F5F5', border: '1px solid #141414' }}
-    >
-      {/* Ảnh minh họa */}
-      <div className="relative overflow-hidden" style={{ aspectRatio: '16/9' }}>
-        <img
-          src={step.image}
-          alt={step.imageAlt}
-          loading="lazy"
-          width={400}
-          height={225}
-          className="w-full h-full object-cover"
-        />
-        {/* Overlay gradient */}
-        <div
-          className="absolute inset-0"
-          style={{ background: 'linear-gradient(to top, rgba(28,28,28,0.9) 0%, transparent 60%)' }}
-        />
-        {/* Số bước */}
-        <span
-          className="absolute top-3 left-3 font-display font-black text-2xl leading-none"
-          style={{ color: 'rgba(215,25,32,0.9)' }}
-          aria-hidden="true"
-        >
-          {step.number}
-        </span>
-        {/* Demo badge */}
-        <div className="absolute top-3 right-3">
-          <DemoBadge variant="image" />
-        </div>
-      </div>
-
-      {/* Nội dung */}
-      <div className="p-4">
-        <h3
-          className="font-display font-bold text-[#141414] text-sm md:text-base leading-tight mb-1.5"
-        >
-          {step.title}
-        </h3>
-        <p className="text-xs md:text-sm leading-relaxed" style={{ color: '#4A4A4A' }}>
-          {step.description}
-        </p>
-      </div>
-    </motion.div>
-  )
-}
-
 export default function CareService({ service }) {
-  const [activeCategory, setActiveCategory] = useState(null)
+  const [activeStep, setActiveStep] = useState(0)
+  const [selectedCategory, setSelectedCategory] = useState(null)
+  const currentStep = CARE_STEPS[activeStep] || CARE_STEPS[0]
 
-  const handleCategorySelect = (id) => {
-    setActiveCategory(id)
-    if (id) {
-      setTimeout(() => {
-        document.getElementById('care-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 50)
-    }
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setActiveStep((prev) => (prev + 1) % CARE_STEPS.length)
+    }, 5000)
+    return () => clearTimeout(timer)
+  }, [activeStep])
+
+  const goStep = (dir) => {
+    setActiveStep((prev) => (prev + dir + CARE_STEPS.length) % CARE_STEPS.length)
   }
 
-  const activeCatInfo = SOUNDDEADENING_CATEGORIES.find((c) => c.id === activeCategory)
+  const handleSelectCategory = (category) => {
+    setSelectedCategory(category)
+    setTimeout(() => {
+      document.getElementById('care-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 50)
+  }
 
   return (
     <div>
@@ -139,90 +93,198 @@ export default function CareService({ service }) {
       </div>
 
       <div className="container-custom space-y-16 py-14">
-        {/* C. QUY TRÌNH CHĂM SÓC 8 BƯỚC */}
-        <motion.section {...fadeUp} aria-labelledby="care-steps-heading">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
-            <div>
-              <h2
-                id="care-steps-heading"
-                className="font-display font-bold text-[#141414] text-2xl md:text-3xl leading-tight tracking-normal"
+        {/* 1. QUY TRÌNH CHUNG DETAILING 8 BƯỚC */}
+        <motion.section {...fadeUp} aria-label="Quy trình chung Detailing 8 bước">
+          <SectionTitle
+            label="Quy Trình Chuẩn"
+            title="Quy Trình Detailing"
+            titleAccent="8 Bước"
+            subtitle="Quy trình chăm sóc và làm mới xe toàn diện từ nội thất, khoang máy đến bề mặt sơn và gầm xe."
+            className="mb-8"
+          />
+
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            {/* Bên trái: text tĩnh 8 bước */}
+            <ol className="lg:col-span-7 m-0 p-0 list-none" style={{ borderTop: '1px solid #E5E5E5' }}>
+              {CARE_STEPS.map((step) => (
+                <li
+                  key={step.id}
+                  className="flex items-baseline gap-4 py-3.5 md:py-4"
+                  style={{ borderBottom: '1px solid #E5E5E5' }}
+                >
+                  <span
+                    className="shrink-0 font-display font-black text-base md:text-lg w-7"
+                    style={{ color: '#D71920' }}
+                  >
+                    {step.number}
+                  </span>
+                  <p className="text-sm md:text-base leading-relaxed m-0" style={{ color: '#4A4A4A' }}>
+                    <strong className="font-display font-bold text-[#141414] mr-2">
+                      {step.title}
+                    </strong>
+                    {step.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
+            {/* Bên phải: phần ảnh chọn */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <div className="overflow-hidden" style={{ border: '1px solid #141414', background: '#FFFFFF' }}>
+                <div className="relative overflow-hidden aspect-[4/3]" style={{ background: '#141414' }}>
+                  {CARE_STEPS.map((step, i) => (
+                    <img
+                      key={step.id}
+                      src={step.image}
+                      alt={step.imageAlt}
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                      className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out"
+                      style={{ opacity: i === activeStep ? 1 : 0 }}
+                    />
+                  ))}
+                  <span
+                    className="absolute top-3 left-3 px-2.5 py-1 font-display font-bold text-xs uppercase tracking-widest text-white"
+                    style={{ background: '#D71920' }}
+                  >
+                    Bước {currentStep.step}/8
+                  </span>
+                  <div
+                    className="absolute inset-x-0 bottom-0 p-4 flex items-center justify-between gap-2"
+                    style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.85), transparent)' }}
+                  >
+                    <p className="font-display font-bold text-white text-base md:text-lg leading-tight m-0">
+                      {currentStep.title}
+                    </p>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => goStep(-1)}
+                        className="w-7 h-7 flex items-center justify-center text-white border border-white/40 hover:bg-white/20 transition-colors cursor-pointer"
+                        aria-label="Xem ảnh bước trước"
+                      >
+                        <ChevronLeft size={15} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => goStep(1)}
+                        className="w-7 h-7 flex items-center justify-center text-white border border-white/40 hover:bg-white/20 transition-colors cursor-pointer"
+                        aria-label="Xem ảnh bước tiếp theo"
+                      >
+                        <ChevronRight size={15} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleSelectCategory(CARE_PACKAGE_PRICE_ITEM)}
+                className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white cursor-pointer"
+                style={{ background: '#D71920' }}
               >
-                Quy Trình Chăm Sóc{' '}
-                <span style={{ color: '#D71920' }}>8 Bước</span>
-              </h2>
-              <p className="mt-1 text-xs" style={{ color: '#4A4A4A' }}>
-                Quy trình tham khảo – chủ dự án xác nhận trước khi ra mắt.
-              </p>
+                Xem giá gói Detailing 8 bước
+                <ArrowDown size={14} />
+              </button>
             </div>
-            <DemoBadge variant="data" />
-          </div>
-
-          {/* Lưới 4×2 desktop, 2 cột tablet, 1–2 cột mobile */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-            {CARE_STEPS.map((step, i) => (
-              <CareStepCard key={step.id} step={step} index={i} />
-            ))}
-          </div>
-
-          {/* CTA nhỏ sau bước 8 */}
-          <div className="mt-8 text-center">
-            <p className="text-sm mb-2" style={{ color: '#4A4A4A' }}>
-              Muốn đặt lịch chăm sóc xe?
-            </p>
           </div>
         </motion.section>
 
-        {/* C. BẢNG GÓI DỊCH VỤ DETAILING */}
+        {/* 2. CÁC HẠNG MỤC LÀM RIÊNG – 4 ẢNH 1 HÀNG */}
+        <motion.section {...fadeUp} aria-label="Các hạng mục Detailing làm riêng theo nhu cầu">
+          <SectionTitle
+            label="Theo Nhu Cầu"
+            title="Các Hạng Mục"
+            titleAccent="Làm Riêng"
+            subtitle="Bấm vào từng hạng mục để xem dòng giá tương ứng trong bảng giá tham khảo bên dưới."
+            className="mb-8"
+          />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+            {CARE_INDIVIDUAL_SERVICES.map((item) => {
+              const isSelected = selectedCategory === item.category
+              return (
+                <div
+                  key={item.id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleSelectCategory(item.category)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      handleSelectCategory(item.category)
+                    }
+                  }}
+                  aria-label={`Xem giá hạng mục ${item.category}`}
+                  className="group flex flex-col overflow-hidden cursor-pointer transition-all duration-200"
+                  style={{
+                    background: '#F5F5F5',
+                    border: isSelected ? '2px solid #D71920' : '1px solid #141414',
+                  }}
+                >
+                  <div className="relative overflow-hidden aspect-[4/3]">
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex flex-col flex-1 p-3.5 md:p-4">
+                    <h3 className="font-display font-bold text-[#141414] text-sm md:text-base leading-snug mb-1.5">
+                      {item.category}
+                    </h3>
+                    <p className="text-xs leading-relaxed" style={{ color: '#4A4A4A' }}>
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </motion.section>
+
+        {/* 3. BẢNG GIÁ THAM KHẢO DỊCH VỤ – GỘP 1 BẢNG */}
         <motion.section
           {...fadeUp}
           id="care-table"
-          aria-labelledby="care-table-heading"
-          style={{ scrollMarginTop: '100px' }}
+          aria-label="Bảng giá tham khảo dịch vụ Detailing"
+          style={{ scrollMarginTop: '110px' }}
         >
-          <h2
-            id="care-table-heading"
-            className="font-display font-bold text-[#141414] text-2xl md:text-3xl mb-4 leading-tight tracking-normal"
-          >
-            Gói Dịch Vụ <span style={{ color: '#D71920' }}>Detailing</span>
-          </h2>
-          <DataTable
-            columns={CARE_TABLE_COLUMNS}
-            rows={CARE_TABLE_ROWS}
-            highlightGroup={activeCategory}
-            caption="Bảng gói detailing chăm sóc xe tham khảo"
+          <SectionTitle label="Bảng Giá" title="Tham Khảo" titleAccent="Dịch Vụ" className="mb-8" />
+          <PriceTable
+            prices={CARE_PRICE_ROWS}
+            note={service.priceNote}
+            serviceLabel={service.label}
+            activeItem={selectedCategory}
           />
         </motion.section>
 
-        {/* Giới thiệu + Lợi ích – đặt sau bảng giá */}
+        {/* 4. Giới thiệu + Lợi ích – đặt sau bảng giá */}
         <motion.section {...fadeUp} aria-label="Giới thiệu và lợi ích nổi bật">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div>
-              <SectionTitle
-                label="Giới Thiệu"
-                title={service.label}
-                className="mb-6"
-              />
+              <SectionTitle label="Giới Thiệu" title={service.label} className="mb-6" />
               <p className="leading-relaxed whitespace-pre-line" style={{ color: '#4A4A4A', lineHeight: 1.8 }}>
                 {service.intro}
               </p>
               {service.target && (
                 <p className="mt-4 text-sm italic" style={{ color: '#4A4A4A' }}>
-                  <span className="font-semibold text-[#141414]">Phù hợp cho: </span>{service.target}
+                  <span className="font-semibold text-[#141414]">Phù hợp cho: </span>
+                  {service.target}
                 </p>
               )}
             </div>
             {service.benefits?.length > 0 && (
-              <div
-                className="p-6 lg:p-8"
-                style={{ background: '#F5F5F5', border: '1px solid #141414' }}
-              >
+              <div className="p-6 lg:p-8" style={{ background: '#F5F5F5', border: '1px solid #141414' }}>
                 <p className="font-display font-bold text-[#141414] text-xl mb-5 leading-tight tracking-normal">
                   Lợi Ích Nổi Bật
                 </p>
                 <ul className="space-y-3">
                   {service.benefits.map((b, i) => (
                     <li key={i} className="flex items-start gap-3 text-sm" style={{ color: '#4A4A4A' }}>
-                      <span className="shrink-0 mt-0.5" style={{ color: '#D71920', fontWeight: 'bold' }}>✓</span>
+                      <span className="shrink-0 mt-0.5" style={{ color: '#D71920', fontWeight: 'bold' }}>
+                        ✓
+                      </span>
                       {b}
                     </li>
                   ))}
@@ -232,10 +294,10 @@ export default function CareService({ service }) {
           </div>
         </motion.section>
 
-        {/* 4. Video thực tế */}
+        {/* 5. Video thực tế */}
         <ServiceVideos />
 
-        {/* 5. CTA */}
+        {/* 6. CTA */}
         <ServiceCTA serviceLabel={service.label} />
       </div>
     </div>

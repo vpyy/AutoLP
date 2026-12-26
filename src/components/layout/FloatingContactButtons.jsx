@@ -8,8 +8,8 @@ const CONTACT_BUTTONS = [
     icon: Phone,
     label: 'Gọi Hotline',
     href: `tel:${CONTACT_INFO.hotlineTel}`,
-    color: '#fff',
-    bgColor: '#D71920',
+    color: '#141414',
+    bgColor: '#FFD43B',
     hoverScale: 1.15,
   },
   {

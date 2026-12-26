@@ -5,12 +5,13 @@
  * Tab 1–3 (phim-cach-nhiet, ppf, wrap): layout cũ + thêm section dải ảnh thương hiệu để lọc bảng giá.
  * Tab 4–8: dispatch sang component riêng trong custom/.
  */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { CheckCircle2, Phone } from 'lucide-react'
 import ProductCard from './ProductCard'
 import PriceTable from './PriceTable'
+import PriceMatrix from './PriceMatrix'
 import ServiceVideos from './ServiceVideos'
 import SectionTitle from '../common/SectionTitle'
 import BrandFilter from './custom/BrandFilter'
@@ -43,11 +44,23 @@ const fadeUp = {
 }
 
 export default function ServiceContent({ service }) {
-  const [activeBrand, setActiveBrand] = useState(null)
+  const hasPriceTables = (service?.priceTables?.length || 0) > 0
+  const defaultBrandId = hasPriceTables ? service?.brands?.[0]?.id ?? null : null
+  const [activeBrand, setActiveBrand] = useState(defaultBrandId)
+
+  useEffect(() => {
+    setActiveBrand(defaultBrandId)
+  }, [service?.id, defaultBrandId])
 
   if (!service) return null
 
-  const activeBrandInfo = service.brands?.find((b) => b.id === activeBrand)
+  const effectiveBrandId = hasPriceTables
+    ? (service.brands?.some((b) => b.id === activeBrand) ? activeBrand : defaultBrandId)
+    : activeBrand
+  const activeBrandInfo = service.brands?.find((b) => b.id === effectiveBrandId)
+  const visiblePriceTables = (service.priceTables || []).filter(
+    (table) => !activeBrandInfo || table.brands?.includes(activeBrandInfo.name)
+  )
 
   // --- Dispatch cho tab 4–8 ---
   if (CUSTOM_TAB_IDS.includes(service.id)) {
@@ -99,7 +112,13 @@ export default function ServiceContent({ service }) {
         {service.products?.length > 0 && (
           <motion.div {...fadeUp}>
             <SectionTitle label="Sản Phẩm & Thương Hiệu" title="Chúng Tôi" titleAccent="Cung Cấp" className="mb-10" />
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              className={
+                service.products.length >= 4
+                  ? 'grid sm:grid-cols-2 xl:grid-cols-4 gap-6'
+                  : 'grid sm:grid-cols-2 lg:grid-cols-3 gap-6'
+              }
+            >
               {service.products.map((p, i) => (
                 <ProductCard key={p.id} product={p} index={i} />
               ))}
@@ -108,7 +127,7 @@ export default function ServiceContent({ service }) {
         )}
 
         {/* D. Price Table with Brand Filter */}
-        {service.prices?.length > 0 && (
+        {(service.prices?.length > 0 || service.priceTables?.length > 0) && (
           <motion.div {...fadeUp}>
             <SectionTitle label="Bảng Giá" title="Tham Khảo" titleAccent="Dịch Vụ" className="mb-8" />
 
@@ -123,85 +142,109 @@ export default function ServiceContent({ service }) {
               <div className="mb-8 pb-6" style={{ borderBottom: '1px solid #141414' }}>
                 <BrandFilter
                   brands={service.brands}
-                  activeId={activeBrand}
+                  activeId={effectiveBrandId}
                   onSelect={setActiveBrand}
+                  showAll={!hasPriceTables}
                 />
               </div>
             )}
 
-            {/* Price Table + ảnh thương hiệu khi đã chọn brand */}
-            <div
-              className={
-                activeBrandInfo
-                  ? 'grid grid-cols-1 lg:grid-cols-4 gap-6 items-start'
-                  : 'w-full'
-              }
-            >
+            {hasPriceTables ? (
+              <div>
+                <div className="space-y-10">
+                  {visiblePriceTables.map((table) => (
+                    <PriceMatrix key={table.id} table={table} />
+                  ))}
+                </div>
+
+                {service.priceNote && (
+                  <p className="mt-3 text-xs italic" style={{ color: '#595959' }}>
+                    * {service.priceNote}
+                  </p>
+                )}
+
+                <div className="mt-5">
+                  <Link to="/lien-he" className="btn-primary inline-flex">
+                    <Phone size={14} />
+                    LIÊN HỆ BÁO GIÁ
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              /* Price Table + ảnh thương hiệu khi đã chọn brand */
               <div
                 className={
                   activeBrandInfo
-                    ? 'lg:col-span-3 min-w-0 overflow-x-auto'
-                    : 'w-full overflow-x-auto'
+                    ? 'grid grid-cols-1 lg:grid-cols-4 gap-6 items-start'
+                    : 'w-full'
                 }
               >
-                <PriceTable
-                  prices={service.prices.filter(p => !activeBrand || p.brand === activeBrandInfo?.name)}
-                  note={service.priceNote}
-                  serviceLabel={service.label}
-                />
-              </div>
-
-              {activeBrandInfo && (
-                <motion.aside
-                  key={activeBrandInfo.id}
-                  initial={{ opacity: 0, x: 16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-                  className="lg:col-span-1 lg:sticky lg:top-36"
-                  aria-label={`Ảnh minh họa thương hiệu ${activeBrandInfo.name}`}
+                <div
+                  className={
+                    activeBrandInfo
+                      ? 'lg:col-span-3 min-w-0 overflow-x-auto'
+                      : 'w-full overflow-x-auto'
+                  }
                 >
-                  <div
-                    className="overflow-hidden"
-                    style={{ border: '1px solid #141414', background: '#F5F5F5' }}
+                  <PriceTable
+                    prices={service.prices.filter(p => !activeBrand || p.brand === activeBrandInfo?.name)}
+                    note={service.priceNote}
+                    serviceLabel={service.label}
+                  />
+                </div>
+
+                {activeBrandInfo && (
+                  <motion.aside
+                    key={activeBrandInfo.id}
+                    initial={{ opacity: 0, x: 16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+                    className="lg:col-span-1 lg:sticky lg:top-36"
+                    aria-label={`Ảnh minh họa thương hiệu ${activeBrandInfo.name}`}
                   >
-                    <div className="relative overflow-hidden aspect-[4/3] lg:aspect-[3/4]">
-                      <img
-                        src={activeBrandInfo.image}
-                        alt={activeBrandInfo.imageAlt || activeBrandInfo.name}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                        style={{ display: 'block' }}
-                      />
-                      <div
-                        className="absolute inset-0 pointer-events-none"
-                        style={{
-                          background:
-                            'linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.15) 45%, transparent 100%)',
-                        }}
-                      />
-                      <div className="absolute bottom-0 left-0 right-0 p-4">
-                        <p className="font-display font-black text-white text-lg leading-tight uppercase tracking-wide">
-                          {activeBrandInfo.name}
-                        </p>
+                    <div
+                      className="overflow-hidden"
+                      style={{ border: '1px solid #141414', background: '#F5F5F5' }}
+                    >
+                      <div className="relative overflow-hidden aspect-[4/3] lg:aspect-[3/4]">
+                        <img
+                          src={activeBrandInfo.image}
+                          alt={activeBrandInfo.imageAlt || activeBrandInfo.name}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                          style={{ display: 'block' }}
+                        />
+                        <div
+                          className="absolute inset-0 pointer-events-none"
+                          style={{
+                            background:
+                              'linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.15) 45%, transparent 100%)',
+                          }}
+                        />
+                        <div className="absolute bottom-0 left-0 right-0 p-4">
+                          <p className="font-display font-black text-white text-lg leading-tight uppercase tracking-wide">
+                            {activeBrandInfo.name}
+                          </p>
+                        </div>
                       </div>
+                      {activeBrandInfo.description && (
+                        <div className="p-4">
+                          <p
+                            className="font-display font-semibold text-xs uppercase tracking-widest mb-1"
+                            style={{ color: '#D71920' }}
+                          >
+                            Thương hiệu đã chọn
+                          </p>
+                          <p className="text-sm leading-relaxed" style={{ color: '#4A4A4A' }}>
+                            {activeBrandInfo.description}
+                          </p>
+                        </div>
+                      )}
                     </div>
-                    {activeBrandInfo.description && (
-                      <div className="p-4">
-                        <p
-                          className="font-display font-semibold text-xs uppercase tracking-widest mb-1"
-                          style={{ color: '#D71920' }}
-                        >
-                          Thương hiệu đã chọn
-                        </p>
-                        <p className="text-sm leading-relaxed" style={{ color: '#4A4A4A' }}>
-                          {activeBrandInfo.description}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </motion.aside>
-              )}
-            </div>
+                  </motion.aside>
+                )}
+              </div>
+            )}
           </motion.div>
         )}
 

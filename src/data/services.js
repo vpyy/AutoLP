@@ -4,6 +4,18 @@
  * Do NOT hard-code this content in components.
  */
 
+import ppf1 from '../assets/images/showcase/ppf-1.jpg'
+import ppf2 from '../assets/images/showcase/ppf-2.jpg'
+import ppf3 from '../assets/images/showcase/ppf-3.jpg'
+import ppf4 from '../assets/images/showcase/ppf-4.jpg'
+import ppf5 from '../assets/images/showcase/ppf-5.jpg'
+import wrap1 from '../assets/images/showcase/wrap-1.jpg'
+import wrap2 from '../assets/images/showcase/wrap-2.jpg'
+import wrap3 from '../assets/images/showcase/wrap-3.jpg'
+import wrap4 from '../assets/images/showcase/wrap-4.jpg'
+
+const PRICE_NOTE = 'Giá phụ thuộc vào dòng xe, tình trạng thực tế và hạng mục lựa chọn. Liên hệ để được khảo sát và báo giá chính xác cho dòng xe của bạn.'
+
 export const SERVICE_TABS = [
   {
     id: 'phim-cach-nhiet',
@@ -48,17 +60,17 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
         highlight: 'Bảo hành chính hãng toàn quốc',
       },
       {
-        id: 'other-film',
-        brand: 'Các dòng khác',
-        name: 'Solar Gard / LLumar',
+        id: 'protec-film',
+        brand: 'Protec',
+        name: 'Protec Nano Ceramic',
         image: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
         imageBefore: 'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=600&q=75',
         imageAfter: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
-        description: 'Solar Gard và LLumar là hai thương hiệu phim quốc tế được phân phối chính hãng tại Việt Nam. Chất lượng ổn định, giá cạnh tranh — lựa chọn tốt cho ngân sách trung bình.',
-        highlight: 'Phù hợp nhiều ngân sách',
+        description: 'Phim Protec Nano Ceramic nhập khẩu Mỹ — khả năng cản nhiệt và tia UV hiệu quả, duy trì độ trong sáng, bảo hành trọn đời.',
+        highlight: 'Nano Ceramic nhập khẩu Mỹ',
       },
     ],
-    priceNote: 'Giá phụ thuộc vào dòng xe, loại phim và vị trí dán. Liên hệ để được báo giá chính xác — không phát sinh chi phí ngoài báo giá ban đầu.',
+    priceNote: PRICE_NOTE,
     brands: [
       {
         id: 'vkool',
@@ -75,20 +87,251 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
         imageAlt: '3M phim cách nhiệt – ảnh minh họa',
       },
       {
-        id: 'solar-gard-llumar',
-        name: 'Solar Gard / LLumar',
-        description: 'Giá cạnh tranh',
+        id: 'protec',
+        name: 'Protec',
+        description: 'Nano Ceramic nhập khẩu Mỹ, bảo hành trọn đời',
         image: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
-        imageAlt: 'Solar Gard LLumar phim cách nhiệt – ảnh minh họa',
+        imageAlt: 'Protec phim cách nhiệt – ảnh minh họa',
       },
     ],
-    prices: [
-      { item: 'V-KOOL VK40 – Kính lái', description: 'Phim cách nhiệt kính trước, tầm nhìn rõ, cản nhiệt cao', price: 'Liên hệ', brand: 'V-KOOL' },
-      { item: 'V-KOOL VK40 – 4 kính hông', description: 'Dán 4 kính sườn, giảm nóng và chói hai bên', price: 'Liên hệ', brand: 'V-KOOL' },
-      { item: 'V-KOOL VK40 – Full xe', description: 'Trọn gói kính lái + kính hông + kính hậu', price: 'Liên hệ', brand: 'V-KOOL' },
-      { item: '3M Ceramic IR – Kính lái', description: 'Phim ceramic kính trước, cản tia UV và hồng ngoại', price: 'Liên hệ', brand: '3M' },
-      { item: '3M Ceramic IR – Full xe', description: 'Trọn gói phim ceramic toàn bộ kính xe', price: 'Liên hệ', brand: '3M' },
-      { item: 'Gói cơ bản (Solar Gard / LLumar)', description: 'Phương án tiết kiệm cho nhu cầu cản nhiệt cơ bản', price: 'Liên hệ', brand: 'Solar Gard / LLumar' },
+    priceTables: [
+      {
+        id: 'vkool',
+        brands: ['V-KOOL'],
+        title: 'Phim cách nhiệt V-KOOL',
+        subtitle: 'Bảng giá tham khảo theo vị trí kính và gói phim',
+        columns: [
+          { title: 'Luxury' },
+          { title: 'VIP' },
+          { title: 'VK Series', subtitle: 'VK-70' },
+          { title: 'VK Series', subtitle: 'VK-55/40' },
+          { title: 'X-Series' },
+          { title: 'K-Series' },
+        ],
+        rows: [
+          {
+            position: 'Kính lái',
+            cells: [
+              { code: 'VK-55/VK-40', price: '7.500.000 đ' },
+              { code: 'VK-55/VK-40', price: '7.500.000 đ' },
+              { code: 'VK-70', price: '6.200.000 đ' },
+              { code: 'VK-55/VK-40', price: '7.500.000 đ' },
+              { code: 'VK-70', price: '6.200.000 đ' },
+              { code: 'VK-70', price: '6.200.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính sườn trước',
+            cells: [
+              { code: 'VK-10', price: '7.500.000 đ' },
+              { code: 'VK-10', price: '7.500.000 đ' },
+              { code: 'VK-30', price: '5.500.000 đ' },
+              { code: 'VK-30', price: '5.500.000 đ' },
+              { code: 'X15/X05', price: '3.700.000 đ' },
+              { code: 'K28/K14', price: '3.000.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính sườn sau',
+            cells: [
+              { code: 'VK-10', price: '7.500.000 đ' },
+              { code: 'X-05', price: '3.700.000 đ' },
+              { code: 'VK-30', price: '5.500.000 đ' },
+              { code: 'VK-30', price: '5.500.000 đ' },
+              { code: 'X15/X05', price: '3.700.000 đ' },
+              { code: 'K28/K14', price: '3.000.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính hậu',
+            cells: [
+              { code: 'VK-10', price: '5.600.000 đ' },
+              { code: 'X-05', price: '3.100.000 đ' },
+              { code: 'VK-30', price: '5.000.000 đ' },
+              { code: 'VK-30', price: '5.000.000 đ' },
+              { code: 'X15/X05', price: '3.100.000 đ' },
+              { code: 'K28/K14', price: '2.500.000 đ' },
+            ],
+          },
+          {
+            position: 'Trọn gói Sedan',
+            total: true,
+            cells: [
+              { price: '27.900.000 đ' },
+              { price: '21.700.000 đ' },
+              { price: '22.100.000 đ' },
+              { price: '23.300.000 đ' },
+              { price: '16.800.000 đ' },
+              { price: '14.700.000 đ' },
+            ],
+          },
+          {
+            position: 'Trọn gói SUV',
+            total: true,
+            cells: [
+              { price: '31.700.000 đ' },
+              { price: '23.600.000 đ' },
+              { price: '24.800.000 đ' },
+              { price: '26.100.000 đ' },
+              { price: '18.600.000 đ' },
+              { price: '16.100.000 đ' },
+            ],
+          },
+          {
+            position: 'Trọn gói MPV',
+            total: true,
+            cells: [
+              { price: '35.400.000 đ' },
+              { price: '25.500.000 đ' },
+              { price: '27.600.000 đ' },
+              { price: '28.800.000 đ' },
+              { price: '20.500.000 đ' },
+              { price: '17.600.000 đ' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '3m',
+        brands: ['3M'],
+        title: 'Phim cách nhiệt 3M',
+        subtitle: 'Bảng giá tham khảo theo vị trí kính và gói phim',
+        columns: [
+          { title: 'Crystalline BLK', subtitle: 'Gói thương gia' },
+          { title: 'Crystalline + Ceramic hồng ngoại', subtitle: 'Gói siêu cấp' },
+          { title: 'Ceramic hồng ngoại', subtitle: 'Gói cao cấp' },
+          { title: 'Ceramic siêu tiết kiệm', subtitle: 'Gói tiêu chuẩn' },
+        ],
+        rows: [
+          {
+            position: 'Kính lái',
+            cells: [
+              { code: 'CR BLK 50/60', price: '5.700.000 đ' },
+              { code: 'CR BLK 50/60', price: '5.700.000 đ' },
+              { code: 'IR50', price: '3.300.000 đ' },
+              { code: 'Ceramic 70', price: '2.400.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính sườn trước',
+            cells: [
+              { code: 'CR BLK 35/15', price: '2.600.000 đ' },
+              { code: 'IR25/IR15', price: '1.800.000 đ' },
+              { code: 'IR25/IR15', price: '1.800.000 đ' },
+              { code: 'Ceramic 15/35', price: '1.400.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính sườn sau',
+            cells: [
+              { code: 'CR BLK 35/15', price: '2.600.000 đ' },
+              { code: 'IR25/IR15', price: '1.800.000 đ' },
+              { code: 'IR25/IR15', price: '1.800.000 đ' },
+              { code: 'Ceramic 15/35', price: '1.400.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính hậu',
+            cells: [
+              { code: 'CR BLK 35/15', price: '4.100.000 đ' },
+              { code: 'IR25/IR15', price: '2.300.000 đ' },
+              { code: 'IR25/IR15', price: '2.300.000 đ' },
+              { code: 'Ceramic 15/35', price: '1.700.000 đ' },
+            ],
+          },
+          {
+            position: 'Trọn gói Sedan',
+            total: true,
+            cells: [
+              { price: '14.800.000 đ' },
+              { price: '11.400.000 đ' },
+              { price: '9.000.000 đ' },
+              { price: '6.900.000 đ' },
+            ],
+          },
+          {
+            position: 'Trọn gói SUV',
+            total: true,
+            cells: [
+              { price: '17.600.000 đ' },
+              { price: '12.900.000 đ' },
+              { price: '10.500.000 đ' },
+              { price: '8.300.000 đ' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'protec',
+        brands: ['Protec', 'Centurion'],
+        title: 'Phim cách nhiệt Protec & Centurion',
+        subtitle: 'Công nghệ Nano Ceramic nhập khẩu Mỹ – bảo hành trọn đời',
+        columns: [
+          { title: 'Protec', subtitle: 'Gói Cao Cấp' },
+          { title: 'Centurion', subtitle: 'Gói Siêu Cấp' },
+        ],
+        rows: [
+          {
+            position: 'Kính lái',
+            cells: [
+              { code: 'Truyền sáng 35%/50%', price: '3.000.000 đ' },
+              { code: 'Truyền sáng 35%/50%', price: '3.500.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính sườn trước',
+            cells: [
+              { code: 'Truyền sáng 15%', price: '1.600.000 đ' },
+              { code: 'Truyền sáng 15%', price: '2.000.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính sườn sau',
+            cells: [
+              { price: '1.600.000 đ' },
+              { price: '1.600.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính khoang',
+            cells: [
+              { code: 'Truyền sáng 5%/15%', price: '800.000 đ' },
+              { code: 'Truyền sáng 5%/15%', price: '1.200.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính lưng',
+            cells: [
+              { code: 'Truyền sáng 5%/15%', price: '1.800.000 đ' },
+              { code: 'Truyền sáng 5%/15%', price: '2.200.000 đ' },
+            ],
+          },
+          {
+            position: 'Trọn gói xe 4–5 chỗ',
+            total: true,
+            cells: [
+              { price: '8.300.000 đ' },
+              { price: '11.000.000 đ' },
+            ],
+          },
+          {
+            position: 'Trọn gói xe 7 chỗ',
+            total: true,
+            cells: [
+              { price: '9.500.000 đ' },
+              { price: '12.600.000 đ' },
+            ],
+          },
+          {
+            position: 'Tổng trọn gói VF3',
+            total: true,
+            cells: [
+              { price: '7.200.000 đ' },
+              { price: '8.900.000 đ' },
+            ],
+          },
+        ],
+      },
     ],
     galleryImages: [
       'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=800&q=80',
@@ -102,7 +345,7 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
     slug: 'ppf',
     label: 'Dán PPF',
     labelEn: 'Paint Protection Film',
-    description: 'Bảo vệ sơn xe toàn diện với màng PPF self-healing cao cấp — chống xước, chống đá bắn, giữ màu sơn gốc lâu dài.',
+    description: 'Bảo vệ sơn xe toàn diện với màng PPF self-healing cao cấp — chống xước, chống đá bắn, giữ màu sơn gốc lâu dài. PPF bảo vệ sơn ngoại thất. Chính sách chung: dán lại tính 50% giá ban đầu của từng hạng mục.',
     bannerImage: 'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=1400&q=80',
     intro: `PPF (Paint Protection Film) là lớp màng bảo vệ trong suốt dán lên bề mặt sơn xe, bảo vệ khỏi xước xát, đá bắn, nhựa cây, phân chim và tia UV. Với công nghệ self-healing (tự phục hồi), các vết xước mờ tự biến mất khi gặp nhiệt — sơn xe luôn trong tình trạng như mới.
 
@@ -121,65 +364,221 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
     products: [
       {
         id: 'vkool-ppf',
-        brand: 'V-KOOL PPF',
+        brand: 'V-KOOL',
         name: 'V-KOOL Self-Healing PPF',
-        image: 'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=600&q=75',
+        image: ppf1,
+        imageBefore: ppf5,
+        imageAfter: ppf1,
         description: 'PPF V-KOOL với lớp top coat self-healing tiên tiến — trong suốt tuyệt đối, không ố vàng theo thời gian. Độ dày 8 mil, bảo hành 10 năm chống bong tróc, vàng và mờ đục.',
         highlight: 'Bảo hành 10 năm',
-      },
-      {
-        id: '3m-ppf',
-        brand: '3M PPF',
-        name: '3M Scotchgard Pro Series',
-        image: 'https://images.unsplash.com/photo-1617469955236-c6b5eb5de5e1?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1617469955236-c6b5eb5de5e1?w=600&q=75',
-        description: 'Dòng PPF cao cấp nhất từ 3M — độ dày 8 mil, khả năng bảo vệ vượt trội, lớp adhesive không để lại vết khi tháo đúng quy trình. Tiêu chuẩn được nhiều hãng xe luxury khuyến nghị.',
-        highlight: 'Tiêu chuẩn xe cao cấp',
       },
       {
         id: 'protec-ppf',
         brand: 'Protec',
         name: 'Protec PPF Series',
-        image: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=600&q=75',
+        image: ppf2,
+        imageBefore: ppf1,
+        imageAfter: ppf2,
         description: 'Giải pháp PPF chất lượng tốt với mức giá hợp lý hơn — phù hợp cho xe phổ thông cần bảo vệ những vị trí xung yếu như nắp ca-pô, cản trước và chắn bùn.',
         highlight: 'Giá trị tối ưu',
       },
+      {
+        id: 'teckwrap-ppf',
+        brand: 'TeckWrap',
+        name: 'TeckWrap PPF Series',
+        image: ppf3,
+        imageBefore: ppf5,
+        imageAfter: ppf3,
+        description: 'PPF TeckWrap xuất xứ USA với các dòng X75, G75 và S75+/BLK — độ dày 7.5 mils, độ bóng cao, khả năng chống xước và trôi nước tốt. Bảo hành 5 năm.',
+        highlight: 'Bảo hành 5 năm',
+      },
+      {
+        id: 'gswf-ppf',
+        brand: 'GSWF',
+        name: 'GSWF Ultra & Platinum PPF',
+        image: ppf4,
+        imageBefore: ppf1,
+        imageAfter: ppf4,
+        description: 'PPF GSWF xuất xứ USA với hai dòng ULTRA (7.5 mils, bóng >140%) và PLATINUM (8 mils, bóng >150%) — bảo vệ bề mặt tối ưu, độ bóng cao, bảo hành 7 năm.',
+        highlight: 'Bảo hành 7 năm',
+      },
     ],
-    priceNote: 'Giá PPF tính theo diện tích và vị trí dán. Có thể dán từng phần hoặc toàn xe theo ngân sách. Báo giá chi tiết sau khi kiểm tra xe thực tế — không phát sinh thêm.',
+    priceNote: PRICE_NOTE,
     brands: [
       {
         id: 'vkool-ppf',
-        name: 'V-KOOL PPF',
-        description: 'Bảo hành 10 năm',
+        name: 'V-KOOL',
+        description: 'Xuất xứ USA · Bảo hành 10 năm',
         image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=75',
         imageAlt: 'V-KOOL PPF – ảnh minh họa',
       },
       {
-        id: '3m-ppf',
-        name: '3M Scotchgard',
-        description: 'Tiêu chuẩn xe cao cấp',
-        image: 'https://images.unsplash.com/photo-1617469955236-c6b5eb5de5e1?w=600&q=75',
-        imageAlt: '3M Scotchgard PPF – ảnh minh họa',
-      },
-      {
         id: 'protec-ppf',
         name: 'Protec',
-        description: 'Giá trị tối ưu',
+        description: 'Giải pháp PPF tối ưu chi phí',
         image: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=600&q=75',
         imageAlt: 'Protec PPF – ảnh minh họa',
       },
+      {
+        id: 'teckwrap-ppf',
+        name: 'TeckWrap',
+        description: 'Xuất xứ USA · Bảo hành 5 năm',
+        image: 'https://images.unsplash.com/photo-1617469955236-c6b5eb5de5e1?w=600&q=75',
+        imageAlt: 'TeckWrap PPF – ảnh minh họa',
+      },
+      {
+        id: 'gswf-ppf',
+        name: 'GSWF',
+        description: 'Xuất xứ USA · Bảo hành 7 năm',
+        image: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
+        imageAlt: 'GSWF PPF – ảnh minh họa',
+      },
     ],
-    prices: [
-      { item: 'PPF – Nắp ca-pô', description: 'Dán PPF bảo vệ bề mặt nắp ca-pô', price: 'Liên hệ', brand: 'V-KOOL PPF' },
-      { item: 'PPF – Nắp ca-pô + 2 chắn bùn trước', description: 'Bảo vệ vùng mặt trước thường bị đá bắn', price: 'Liên hệ', brand: 'V-KOOL PPF' },
-      { item: 'PPF – Full mũi xe (cản + nắp + chắn bùn)', description: 'Cản trước, nắp ca-pô và 2 chắn bùn trước', price: 'Liên hệ', brand: '3M Scotchgard' },
-      { item: 'PPF – Full xe toàn thân', description: 'Dán PPF toàn bộ thân xe, bảo vệ sơn tối đa', price: 'Liên hệ', brand: '3M Scotchgard' },
-      { item: 'PPF – Full xe + phủ Ceramic Coating', description: 'PPF toàn xe kèm lớp phủ Ceramic bóng bền', price: 'Liên hệ', brand: 'Protec' },
+    priceTables: [
+      {
+        id: 'vkool-ppf',
+        brands: ['V-KOOL'],
+        title: 'Dán PPF V-KOOL',
+        subtitle: 'Xuất xứ USA · Bảo hành 10 năm · Giá tham khảo theo phân khúc xe',
+        rowHeader: 'Hạng mục / Dòng xe',
+        columns: [{ title: 'Giá tham khảo' }],
+        rows: [
+          {
+            position: 'Nắp ca-pô',
+            cells: [{ price: 'Liên hệ' }],
+          },
+          {
+            position: 'Full mũi xe (cản + nắp + chắn bùn)',
+            cells: [{ price: 'Liên hệ' }],
+          },
+          {
+            position: 'Full xe Sedan / Hatchback',
+            total: true,
+            cells: [{ price: '33.000.000 đ' }],
+          },
+          {
+            position: 'Full xe SUV / MPV',
+            total: true,
+            cells: [{ price: '40.000.000 đ' }],
+          },
+          {
+            position: 'Full xe sang (E/C)',
+            total: true,
+            cells: [{ price: '53.000.000 đ' }],
+          },
+          {
+            position: 'Full xe siêu xe / xe cổ',
+            total: true,
+            cells: [{ price: '80.000.000 đ' }],
+          },
+          {
+            position: 'Full xe + phủ Ceramic Coating',
+            cells: [{ price: 'Liên hệ' }],
+          },
+        ],
+      },
+      {
+        id: 'protec-ppf',
+        brands: ['Protec'],
+        title: 'Dán PPF Protec',
+        subtitle: 'Giải pháp PPF tối ưu chi phí · Liên hệ để được báo giá theo dòng xe',
+        rowHeader: 'Hạng mục',
+        columns: [{ title: 'Giá tham khảo' }],
+        rows: [
+          {
+            position: 'Nắp ca-pô',
+            cells: [{ price: 'Liên hệ' }],
+          },
+          {
+            position: 'Nắp ca-pô + 2 chắn bùn trước',
+            cells: [{ price: 'Liên hệ' }],
+          },
+          {
+            position: 'Full mũi xe (cản + nắp + chắn bùn)',
+            cells: [{ price: 'Liên hệ' }],
+          },
+          {
+            position: 'Full xe toàn thân',
+            cells: [{ price: 'Liên hệ' }],
+          },
+          {
+            position: 'Full xe + phủ Ceramic Coating',
+            cells: [{ price: 'Liên hệ' }],
+          },
+        ],
+      },
+      {
+        id: 'teckwrap-ppf',
+        brands: ['TeckWrap'],
+        title: 'Dán PPF TeckWrap',
+        subtitle: 'Xuất xứ USA · Bảo hành 5 năm · Quà tặng: 20 phiếu rửa xe & chăm sóc PPF (3.600.000 đ) + PPF nội thất (3.600.000 đ) · G75 tặng kèm PPF đèn pha/hậu',
+        rowHeader: 'Dòng xe',
+        columns: [
+          {
+            title: 'Tiêu chuẩn',
+            subtitle: 'X75 · 7.5 mils · Bóng >110% · Chống xước tốt · Trôi nước khá',
+          },
+          {
+            title: 'Cao cấp',
+            subtitle: 'G75 · 7.5 mils · Bóng >120% · Chống xước cực tốt · Trôi nước tốt',
+          },
+          {
+            title: 'Đặc biệt',
+            subtitle: 'S75+/BLK · 7.5 mils · Bóng >130% · Chống xước cực tốt · Trôi nước rất tốt',
+          },
+        ],
+        rows: [
+          {
+            position: 'Large',
+            cells: [
+              { original: '43.000.000 đ', price: '28.000.000 đ' },
+              { original: '57.300.000 đ', price: '40.700.000 đ' },
+              { original: '69.300.000 đ', price: '49.500.000 đ' },
+            ],
+          },
+          {
+            position: 'XLarge',
+            cells: [
+              { original: '47.500.000 đ', price: '30.000.000 đ' },
+              { original: '63.000.000 đ', price: '44.770.000 đ' },
+              { original: '76.000.000 đ', price: '54.450.000 đ' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'gswf-ppf',
+        brands: ['GSWF'],
+        title: 'Dán PPF GSWF',
+        subtitle: 'Xuất xứ USA · Bảo hành 7 năm',
+        rowHeader: 'Dòng xe',
+        columns: [
+          {
+            title: 'Siêu cấp',
+            subtitle: 'ULTRA · 7.5 mils · Bóng >140% · Chống xước cực tốt · Trôi nước rất tốt',
+          },
+          {
+            title: 'Thượng gia',
+            subtitle: 'PLATINUM · 8 mils · Bóng >150% · Chống xước cực tốt · Trôi nước trọn đời',
+          },
+        ],
+        rows: [
+          {
+            position: 'Medium',
+            cells: [
+              { original: '104.720.000 đ', price: '74.800.000 đ' },
+              { original: '147.840.000 đ', price: '105.600.000 đ' },
+            ],
+          },
+          {
+            position: 'XLarge',
+            cells: [
+              { original: '132.300.000 đ', price: '94.380.000 đ' },
+              { original: '172.900.000 đ', price: '123.500.000 đ' },
+            ],
+          },
+        ],
+      },
     ],
     galleryImages: [
       'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=800&q=80',
@@ -210,53 +609,180 @@ Trước khi thi công, chúng tôi làm sạch toàn bộ bề mặt xe, kiểm
     target: 'Phù hợp cho chủ xe muốn thay đổi màu sắc, cá nhân hóa phong cách hoặc bảo vệ sơn gốc. Đặc biệt phổ biến với xe thể thao và xe SUV.',
     products: [
       {
-        id: 'eckwrap',
-        brand: 'Eckwrap',
-        name: 'Eckwrap Premium Vinyl',
-        image: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=75',
-        description: 'Decal cao cấp với lớp keo air-release — thi công sạch, không bong bóng, bền màu theo thời gian. Bộ sưu tập màu đa dạng, cập nhật liên tục theo xu hướng mới nhất.',
-        highlight: 'Hơn 500 màu sắc',
+        id: 'vinyl-frog-kw-pro',
+        brand: 'Vinyl Frog',
+        name: 'Vinyl Frog KW PRO+',
+        image: wrap1,
+        imageBefore: wrap2,
+        imageAfter: wrap1,
+        description: 'Gói wrap tiêu chuẩn với độ sâu màu lôi cuốn, bề mặt mịn, độ bóng cao và khả năng chống bám bẩn tốt. Lớp keo bám tốt giúp hạn chế lỗi mép trong quá trình sử dụng.',
+        highlight: 'Bảo hành 4 năm',
       },
       {
-        id: 'other-wrap',
-        brand: 'Avery / Oracal / 3M Wrap',
-        name: 'Avery Dennison & Oracal',
-        image: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=600&q=75',
-        description: 'Avery Dennison Supreme Wrapping Film và Oracal 970 — hai thương hiệu được các shop wrap chuyên nghiệp trên toàn thế giới tin dùng. Chính hãng, có tem xác thực, bảo hành rõ ràng.',
-        highlight: 'Chính hãng quốc tế',
+        id: 'teckwrap-kw-ultra',
+        brand: 'TeckWrap',
+        name: 'TeckWrap KW ULTRA',
+        image: wrap3,
+        imageBefore: wrap2,
+        imageAfter: wrap3,
+        description: 'Gói wrap cao cấp được lựa chọn nhiều nhất — màu sắc cao cấp, hiệu ứng nổi bật, ánh kim sâu, độ sâu màu rất cao và độ bền vượt trội.',
+        highlight: 'Lựa chọn nhiều nhất',
+      },
+      {
+        id: 'color-ppf-kw-signature',
+        brand: 'Color PPF',
+        name: 'Color PPF KW SIGNATURE',
+        image: wrap4,
+        imageBefore: wrap2,
+        imageAfter: wrap4,
+        description: 'Đỉnh cao của wrap đổi màu kết hợp bảo vệ sơn — PPF màu tự phục hồi vết xước, chống ố, chống bám bẩn. Tặng 2 lần phủ Ceramic bề mặt PPF + PPF bảo vệ nội thất, ưu đãi khi đặt lịch trước.',
+        highlight: 'Đỉnh cao · Bảo hành 6 năm',
       },
     ],
-    priceNote: 'Giá wrap tính theo dòng xe và loại vật liệu. Liên hệ để xem bảng màu thực tế và nhận báo giá — không phát sinh chi phí ngoài cam kết.',
+    priceNote: PRICE_NOTE,
     brands: [
       {
-        id: 'eckwrap',
-        name: 'Eckwrap',
-        description: 'Hơn 500 màu sắc',
-        image: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&q=75',
-        imageAlt: 'Eckwrap vinyl wrap – ảnh minh họa',
+        id: 'vinyl-frog',
+        name: 'Vinyl Frog',
+        description: 'KW PRO+ · Bảo hành 4 năm',
+        image: wrap1,
+        imageAlt: 'Vinyl Frog wrap – ảnh minh họa',
       },
       {
-        id: 'avery-oracal',
-        name: 'Avery & Oracal',
-        description: 'Chính hãng quốc tế',
-        image: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=600&q=75',
-        imageAlt: 'Avery Dennison Oracal wrap – ảnh minh họa',
+        id: 'teckwrap-wrap',
+        name: 'TeckWrap',
+        description: 'KW ULTRA · Bảo hành 5 năm',
+        image: wrap3,
+        imageAlt: 'TeckWrap wrap – ảnh minh họa',
+      },
+      {
+        id: 'color-ppf',
+        name: 'Color PPF',
+        description: 'KW SIGNATURE · Bảo hành 6 năm',
+        image: wrap4,
+        imageAlt: 'Color PPF wrap – ảnh minh họa',
       },
     ],
-    prices: [
-      { item: 'Wrap đổi màu – Xe 4 chỗ (Matte/Satin)', description: 'Decal đổi màu bề mặt nhám/bóng mờ cho xe 4 chỗ', price: 'Liên hệ', brand: 'Eckwrap' },
-      { item: 'Wrap đổi màu – Xe 7 chỗ / SUV', description: 'Decal đổi màu theo dòng xe 7 chỗ, SUV', price: 'Liên hệ', brand: 'Eckwrap' },
-      { item: 'Wrap Chrome / Specialty', description: 'Bề mặt chrome, bóng gương hoặc hiệu ứng đặc biệt', price: 'Liên hệ', brand: 'Avery & Oracal' },
-      { item: 'Wrap accent / một phần xe', description: 'Wrap điểm nhấn một phần thân xe, không cần full xe', price: 'Liên hệ', brand: 'Avery & Oracal' },
+    priceTables: [
+      {
+        id: 'vinyl-frog',
+        brands: ['Vinyl Frog'],
+        title: 'Dán Wrap Vinyl Frog – KW PRO+',
+        subtitle: 'Tiêu chuẩn · Bảo hành 4 năm · Độ sâu màu lôi cuốn, bề mặt mịn, độ bóng cao, chống bám bẩn tốt, keo bám tốt hạn chế lỗi mép',
+        rowHeader: 'Hạng mục',
+        columns: [
+          { title: 'Medium' },
+          { title: 'Large' },
+          { title: 'XLarge' },
+        ],
+        rows: [
+          {
+            position: 'Full xe',
+            total: true,
+            cells: [
+              { price: '18.500.000 đ' },
+              { price: '20.000.000 đ' },
+              { price: '21.500.000 đ' },
+            ],
+          },
+          {
+            position: 'Nắp ca-pô / nóc xe',
+            cells: [
+              { price: 'Liên hệ' },
+              { price: 'Liên hệ' },
+              { price: 'Liên hệ' },
+            ],
+          },
+          {
+            position: 'Wrap một phần / hiệu ứng đặc biệt',
+            cells: [
+              { price: 'Liên hệ' },
+              { price: 'Liên hệ' },
+              { price: 'Liên hệ' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'teckwrap-wrap',
+        brands: ['TeckWrap'],
+        title: 'Dán Wrap TeckWrap – KW ULTRA',
+        subtitle: 'Cao cấp (lựa chọn nhiều nhất) · Bảo hành 5 năm · Màu sắc cao cấp, hiệu ứng nổi bật, ánh kim sâu, độ sâu màu rất cao, độ bền cao',
+        rowHeader: 'Hạng mục',
+        columns: [
+          { title: 'Medium' },
+          { title: 'Large' },
+          { title: 'XLarge' },
+        ],
+        rows: [
+          {
+            position: 'Full xe',
+            total: true,
+            cells: [
+              { price: '21.500.000 đ' },
+              { price: '22.500.000 đ' },
+              { price: '23.500.000 đ' },
+            ],
+          },
+          {
+            position: 'Nắp ca-pô / nóc xe',
+            cells: [
+              { price: 'Liên hệ' },
+              { price: 'Liên hệ' },
+              { price: 'Liên hệ' },
+            ],
+          },
+          {
+            position: 'Wrap một phần / hiệu ứng đặc biệt',
+            cells: [
+              { price: 'Liên hệ' },
+              { price: 'Liên hệ' },
+              { price: 'Liên hệ' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'color-ppf',
+        brands: ['Color PPF'],
+        title: 'Dán Wrap Color PPF – KW SIGNATURE',
+        subtitle: 'Đỉnh cao · Đổi màu + bảo vệ · Bảo hành 6 năm · PPF màu tự phục hồi vết xước, chống ố, chống bám bẩn · Tặng 2 lần phủ Ceramic bề mặt PPF + PPF bảo vệ nội thất, ưu đãi khi đặt lịch trước',
+        rowHeader: 'Hạng mục',
+        columns: [
+          { title: 'Medium' },
+          { title: 'Large' },
+          { title: 'XLarge' },
+        ],
+        rows: [
+          {
+            position: 'Full xe',
+            total: true,
+            cells: [
+              { price: '49.000.000 đ' },
+              { price: '52.000.000 đ' },
+              { price: '56.000.000 đ' },
+            ],
+          },
+          {
+            position: 'Nắp ca-pô / nóc xe',
+            cells: [
+              { price: 'Liên hệ' },
+              { price: 'Liên hệ' },
+              { price: 'Liên hệ' },
+            ],
+          },
+          {
+            position: 'Wrap một phần / hiệu ứng đặc biệt',
+            cells: [
+              { price: 'Liên hệ' },
+              { price: 'Liên hệ' },
+              { price: 'Liên hệ' },
+            ],
+          },
+        ],
+      },
     ],
-    galleryImages: [
-      'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80',
-      'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=800&q=80',
-    ],
+    galleryImages: [wrap1, wrap3],
   },
 
   {
@@ -302,7 +828,7 @@ Chúng tôi sử dụng thiết bị đo âm thanh thực tế để kiểm tra 
         highlight: 'Bass chất, căn chỉnh chuẩn',
       },
     ],
-    priceNote: 'Giá phụ thuộc vào thương hiệu, cấu hình hệ thống và công lắp đặt. Liên hệ để được tư vấn hệ thống phù hợp trước khi báo giá.',
+    priceNote: PRICE_NOTE,
     prices: [
       { item: 'Nâng cấp loa cơ bản (thay loa 4 cánh cửa)', price: 'Liên hệ' },
       { item: 'Hệ thống loa component hi-fi', price: 'Liên hệ' },
@@ -368,7 +894,7 @@ Bạn được chọn mẫu da, màu chỉ và kiểu dáng đường may trực
         highlight: 'Xử lý bề mặt trước khi bọc',
       },
     ],
-    priceNote: 'Giá nội thất phụ thuộc vào xe, vật liệu và hạng mục. Liên hệ để xem mẫu thật và nhận báo giá chi tiết — tất cả được thống nhất trước khi bắt tay thi công.',
+    priceNote: PRICE_NOTE,
     prices: [
       { item: 'Thảm sàn Limousine (bộ đầy đủ)', price: 'Liên hệ' },
       { item: 'Bọc ghế da – 2 ghế trước', price: 'Liên hệ' },
@@ -435,7 +961,7 @@ Với body kit và mâm xe, chúng tôi kiểm tra khả năng lắp vừa của
         highlight: 'Kiểm tra fit trước khi chốt',
       },
     ],
-    priceNote: 'Giá phụ thuộc vào hạng mục và thương hiệu sản phẩm. Liên hệ để được tư vấn kỹ thuật và báo giá bao gồm cả công lắp đặt.',
+    priceNote: PRICE_NOTE,
     prices: [
       { item: 'Lắp thanh giằng tháp phuộc trước', price: 'Liên hệ' },
       { item: 'Lắp bộ phuộc nâng cấp (4 cái + alignment)', price: 'Liên hệ' },
@@ -502,7 +1028,7 @@ Với camera hành trình, chúng tôi đi dây ẩn hoàn toàn trong trần xe
         highlight: 'Giữ màn hình & tính năng gốc',
       },
     ],
-    priceNote: 'Giá thiết bị và công lắp đặt tính riêng theo dòng xe. Liên hệ để được tư vấn thiết bị phù hợp trước khi báo giá — không ép mua thiết bị đắt hơn nhu cầu.',
+    priceNote: PRICE_NOTE,
     prices: [
       { item: 'Màn hình Android (màn + công lắp)', price: 'Liên hệ' },
       { item: 'Camera hành trình 1 kênh (đi dây ẩn)', price: 'Liên hệ' },
@@ -520,22 +1046,22 @@ Với camera hành trình, chúng tôi đi dây ẩn hoàn toàn trong trần xe
     slug: 'cach-am',
     label: 'Detailing',
     labelEn: 'Detailing & Ceramic Coating',
-    description: 'Làm mới và bảo vệ xe toàn diện từ ngoại thất đến nội thất: rửa xe chuẩn Detailing, tẩy sạch bụi sắt, đánh bóng xử lý xước và phủ Ceramic Coating 9H.',
+    description: 'Làm mới và bảo vệ xe toàn diện với gói Detailing chi tiết 8 bước hoặc các hạng mục vệ sinh, phục hồi làm riêng theo nhu cầu.',
     bannerImage: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1400&q=80',
-    intro: `Detailing không đơn thuần là rửa xe — đó là quy trình chăm sóc và làm mới xe toàn diện, từ bề mặt sơn, la-zăng, khe kẽ ngoại thất cho đến từng chi tiết nhỏ nhất bên trong cabin. Một chiếc xe được Detailing đúng cách không chỉ sạch sâu mà còn giữ được độ bóng và lớp sơn bền đẹp lâu dài.
+    intro: `Detailing không đơn thuần là rửa xe — đó là quy trình làm sạch, phục hồi và bảo vệ xe toàn diện từ cabin, khoang máy, kính xe, điều hòa cho đến bề mặt sơn và gầm xe.
 
-Tại SaiGon AutoArt, quy trình Detailing 8 bước được thực hiện bài bản từ khâu tiếp nhận kiểm tra tình trạng xe, rửa xe 2 bước (pre-wash và hand wash), tẩy bụi sắt, nhựa đường bằng dung dịch chuyên dụng kết hợp clay bar làm sạch sâu bề mặt sơn, cho đến đánh bóng bằng máy dual action và vệ sinh nội thất chi tiết. Máy đánh bóng dual action an toàn hơn máy xoay tốc độ cao, hạn chế swirl mark và burn-through khi xử lý các vết xước nhẹ, ố vàng, xỉn màu.
+Gói Detailing chi tiết 8 bước tại SaiGon AutoArt thực hiện đầy đủ: dọn nội thất chi tiết kết hợp dưỡng da và khử khuẩn Ozone, vệ sinh khoang máy, tẩy ố kính, tẩy nhựa đường, đánh bóng hiệu chỉnh sơn, vệ sinh khoang điều hòa bằng máy nội soi, rửa gầm và rửa xe chi tiết nhiều công đoạn.
 
-Sau khi bề mặt đã đạt độ bóng mong muốn, xe được phủ lớp bảo vệ như wax chuyên dụng hoặc Ceramic Coating 9H với khả năng chống thấm nước (hydrophobic), chống bám bẩn và giữ độ bóng lâu dài. Các hạng mục gói Detailing cơ bản, nâng cao và cao cấp đều được tư vấn rõ ràng theo tình trạng thực tế của từng xe, không làm thêm hạng mục không cần thiết.`,
+Bên cạnh gói tổng thể, khách hàng có thể chọn từng hạng mục làm riêng theo nhu cầu như chăm sóc ngoại thất, phục hồi & bảo vệ sơn, chăm sóc kính & đèn, phục hồi nội thất, vệ sinh khoang máy – gầm xe hay hệ thống điều hòa.`,
     benefits: [
-      'Rửa xe 2 bước chuẩn Detailing, hạn chế trầy xước và swirl mark trên bề mặt sơn',
-      'Tẩy bụi sắt, nhựa đường và clay bar — bề mặt sơn mượt mịn trước khi xử lý',
-      'Đánh bóng máy dual action an toàn, phục hồi độ bóng và màu sắc ban đầu của sơn',
-      'Vệ sinh nội thất chuyên sâu: ghế, trần, thảm sàn, khe kẽ và táp-lô sạch sâu',
-      'Phủ Ceramic Coating 9H chống bám bẩn, hydrophobic mạnh, bảo vệ sơn 2–5 năm',
-      'Quy trình 8 bước rõ ràng, kiểm tra kỹ từng chi tiết trước khi bàn giao xe',
+      'Quy trình 8 bước bài bản, làm sạch sâu từ nội thất, khoang máy đến gầm xe',
+      'Dưỡng da, phục hồi nội thất, khử mùi và khử khuẩn cabin bằng máy Ozone',
+      'Tẩy sạch ố kính, nhựa đường và bụi bẩn cứng đầu bám trên bề mặt xe',
+      'Vệ sinh điều hòa bằng máy nội soi giúp kiểm tra trực quan dàn lạnh',
+      'Đánh bóng hiệu chỉnh xước xoáy, khôi phục độ bóng bề mặt sơn',
+      'Linh hoạt chọn gói 8 bước tổng thể hoặc từng hạng mục làm riêng',
     ],
-    target: 'Phù hợp cho xe mới muốn giữ lớp sơn như lúc mới xuất xưởng, hoặc xe đã sử dụng lâu năm bị xỉn màu, xước nhẹ, nội thất xuống cấp cần làm mới toàn diện.',
+    target: 'Phù hợp cho xe mới muốn chăm sóc giữ bền đẹp, xe đã sử dụng lâu cần làm sạch sâu và làm mới toàn diện, hoặc xe cần xử lý riêng một hạng mục cụ thể.',
     products: [
       {
         id: 'cach-am-vl',
@@ -568,7 +1094,7 @@ Sau khi bề mặt đã đạt độ bóng mong muốn, xe được phủ lớp 
         highlight: 'Phục hồi vẻ sáng bóng',
       },
     ],
-    priceNote: 'Giá phụ thuộc vào xe, vật liệu và hạng mục. Liên hệ để được khảo sát và báo giá chính xác — tất cả thống nhất trước khi thi công, không phát sinh thêm.',
+    priceNote: PRICE_NOTE,
     prices: [
       { item: 'Cách âm 4 cánh cửa (Noico/STP)', price: 'Liên hệ' },
       { item: 'Cách âm sàn xe', price: 'Liên hệ' },

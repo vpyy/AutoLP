@@ -1,127 +1,195 @@
 /**
- * Dữ liệu cho Tab 8 – Cách âm & Chăm sóc xe (id: cach-am)
- * Ghi chú: "Quy trình tham khảo – chủ dự án xác nhận"
+ * Dữ liệu cho Tab Detailing (id: cach-am, label: Detailing)
+ * Thay ảnh thật: thay đường dẫn import tương ứng bên dưới.
+ * Khi chưa có đơn giá, trường price để 'Liên hệ' (hoặc bỏ trống để tự động hiển thị Liên hệ).
  */
 import bannerImg from '../../assets/images/demo/cach-am/banner.jpg'
-// Ảnh 8 bước
-import imgStep01 from '../../assets/images/demo/cach-am/step-01-tiep-nhan.jpg'
-import imgStep02 from '../../assets/images/demo/cach-am/step-02-rua-xe.jpg'
-import imgStep03 from '../../assets/images/demo/cach-am/step-03-tay-bui.jpg'
-import imgStep04 from '../../assets/images/demo/cach-am/step-04-danh-bong.jpg'
-import imgStep05 from '../../assets/images/demo/cach-am/step-05-phu-bao-ve.jpg'
-import imgStep06 from '../../assets/images/demo/cach-am/step-06-noi-that.jpg'
-import imgStep07 from '../../assets/images/demo/cach-am/step-07-kinh-mam.jpg'
-import imgStep08 from '../../assets/images/demo/cach-am/step-08-ban-giao.jpg'
-// Ảnh vị trí cách âm
-import imgSan from '../../assets/images/demo/cach-am/san.jpg'
-import imgCua from '../../assets/images/demo/cach-am/cua.jpg'
-import imgTran from '../../assets/images/demo/cach-am/tran.jpg'
-import imgCapo from '../../assets/images/demo/cach-am/capo.jpg'
-import imgHocBanh from '../../assets/images/demo/cach-am/hoc-banh.jpg'
-import imgCop from '../../assets/images/demo/cach-am/cop.jpg'
+import imgInterior from '../../assets/images/showcase/tint-2.jpg'
+import imgSprayClean from '../../assets/images/showcase/ppf-3.jpg'
+import imgGlass from '../../assets/images/showcase/tint-4.jpg'
+import imgDecon from '../../assets/images/showcase/tint-5.jpg'
+import imgPolish from '../../assets/images/showcase/tint-1.jpg'
+import imgUnderbody from '../../assets/images/showcase/tint-7.jpg'
+import imgFoamWash from '../../assets/images/showcase/ppf-1.jpg'
+import imgWaterBeads from '../../assets/images/showcase/ppf-4.jpg'
+import imgHeadlight from '../../assets/images/showcase/ppf-5.jpg'
+import imgFoamDetail from '../../assets/images/showcase/ppf-2.jpg'
 
 export const CARE_BANNER = {
   image: bannerImg,
-  imageAlt: 'Chăm sóc và cách âm ô tô – ảnh minh họa',
+  imageAlt: 'Dịch vụ Detailing chăm sóc xe toàn diện – SaiGon AutoArt',
 }
 
 /**
- * 8 bước quy trình chăm sóc xe.
- * Ghi chú: "Quy trình tham khảo – chủ dự án xác nhận"
+ * Gói Detailing chi tiết 8 bước – dùng chung cho phần hiển thị quy trình và Bảng 1.
  */
 export const CARE_STEPS = [
   {
-    id: 'step-01',
+    id: 'noi-that-chi-tiet',
+    step: 1,
     number: '01',
-    title: 'Tiếp nhận & kiểm tra xe',
-    description: 'Tiếp nhận xe, ghi nhận tình trạng sơn, nội ngoại thất và xác nhận yêu cầu dịch vụ với khách hàng.',
-    image: imgStep01,
-    imageAlt: 'Tiếp nhận kiểm tra xe bước 1 – ảnh minh họa',
+    title: 'Dọn nội thất chi tiết',
+    description: 'Vệ sinh ghế, sàn, taplo, ron cửa; dưỡng và phục hồi da; khử mùi, khử khuẩn bằng máy ozone.',
+    price: 'Liên hệ',
+    image: imgInterior,
+    imageAlt: 'Dọn nội thất chi tiết – bước 1 gói Detailing',
   },
   {
-    id: 'step-02',
+    id: 've-sinh-khoang-may',
+    step: 2,
     number: '02',
-    title: 'Rửa xe & làm sạch bề mặt',
-    description: 'Rửa xe 2 bước (pre-wash + hand wash), làm sạch gầm xe và vành mâm trước khi xử lý sơn.',
-    image: imgStep02,
-    imageAlt: 'Rửa xe làm sạch bề mặt bước 2 – ảnh minh họa',
+    title: 'Vệ sinh khoang máy',
+    description: 'Làm sạch bụi bẩn, dầu mỡ và dưỡng các chi tiết trong khoang máy.',
+    price: 'Liên hệ',
+    image: imgSprayClean,
+    imageAlt: 'Vệ sinh khoang máy – bước 2 gói Detailing',
   },
   {
-    id: 'step-03',
+    id: 'tay-o-kinh',
+    step: 3,
     number: '03',
-    title: 'Tẩy bụi sắt, nhựa đường, làm sạch sâu sơn',
-    description: 'Dùng iron remover, clay bar xử lý bụi sắt và nhựa đường bám vào sơn — bước quan trọng trước đánh bóng.',
-    image: imgStep03,
-    imageAlt: 'Tẩy bụi sắt nhựa đường clay bar bước 3 – ảnh minh họa',
+    title: 'Tẩy ố kính',
+    description: 'Loại bỏ vết ố nước, cặn khoáng, giúp kính trong và dễ quan sát.',
+    price: 'Liên hệ',
+    image: imgGlass,
+    imageAlt: 'Tẩy ố kính ô tô – bước 3 gói Detailing',
   },
   {
-    id: 'step-04',
+    id: 'tay-nhua-duong',
+    step: 4,
     number: '04',
-    title: 'Đánh bóng, xử lý xước nhẹ',
-    description: 'Đánh bóng bằng máy dual action, loại trừ swirl mark và xước mịn — phục hồi độ bóng sơn gốc.',
-    image: imgStep04,
-    imageAlt: 'Đánh bóng xử lý xước sơn xe bước 4 – ảnh minh họa',
+    title: 'Tẩy nhựa đường',
+    description: 'Làm sạch nhựa đường bám trên thân và gầm xe.',
+    price: 'Liên hệ',
+    image: imgDecon,
+    imageAlt: 'Tẩy nhựa đường thân và gầm xe – bước 4 gói Detailing',
   },
   {
-    id: 'step-05',
+    id: 'danh-bong-hieu-chinh-son',
+    step: 5,
     number: '05',
-    title: 'Phủ bảo vệ (Ceramic / Wax)',
-    description: 'Phủ ceramic coating 9H hoặc wax cao cấp — bảo vệ sơn, chống bám bẩn, tạo hydrophobic effect.',
-    image: imgStep05,
-    imageAlt: 'Phủ ceramic coating wax bảo vệ sơn xe bước 5 – ảnh minh họa',
+    title: 'Đánh bóng & hiệu chỉnh sơn',
+    description: 'Xử lý xước xoáy, vết xước nhẹ, khôi phục độ bóng bề mặt sơn.',
+    price: 'Liên hệ',
+    image: imgPolish,
+    imageAlt: 'Đánh bóng hiệu chỉnh sơn – bước 5 gói Detailing',
   },
   {
-    id: 'step-06',
+    id: 've-sinh-dieu-hoa',
+    step: 6,
     number: '06',
-    title: 'Vệ sinh khoang máy & nội thất',
-    description: 'Vệ sinh khoang máy, hút bụi nội thất, làm sạch da ghế, nhựa và ốp cửa.',
-    image: imgStep06,
-    imageAlt: 'Vệ sinh khoang máy nội thất xe bước 6 – ảnh minh họa',
+    title: 'Vệ sinh khoang điều hòa',
+    description: 'Kiểm tra và vệ sinh bằng máy nội soi, giảm mùi hôi và bụi bẩn.',
+    price: 'Liên hệ',
+    image: imgInterior,
+    imageAlt: 'Vệ sinh khoang điều hòa bằng máy nội soi – bước 6 gói Detailing',
   },
   {
-    id: 'step-07',
+    id: 'rua-gam-chi-tiet',
+    step: 7,
     number: '07',
-    title: 'Chăm sóc kính, mâm, nhựa & cao su',
-    description: 'Đánh bóng và xử lý kính, làm sạch mâm xe, dưỡng nhựa và cao su chống phai theo thời gian.',
-    image: imgStep07,
-    imageAlt: 'Chăm sóc kính mâm nhựa cao su xe bước 7 – ảnh minh họa',
+    title: 'Rửa gầm chi tiết',
+    description: 'Làm sạch gầm, hốc bánh, hệ thống treo.',
+    price: 'Liên hệ',
+    image: imgUnderbody,
+    imageAlt: 'Rửa gầm hốc bánh chi tiết – bước 7 gói Detailing',
   },
   {
-    id: 'step-08',
+    id: 'rua-xe-chi-tiet',
+    step: 8,
     number: '08',
-    title: 'Kiểm tra cuối & bàn giao',
-    description: 'Kiểm tra toàn bộ kết quả dưới ánh sáng chuyên dụng, bàn giao xe và tư vấn chăm sóc tại nhà.',
-    image: imgStep08,
-    imageAlt: 'Kiểm tra cuối bàn giao xe bước 8 – ảnh minh họa',
+    title: 'Rửa xe chi tiết',
+    description: 'Rửa nhiều công đoạn, làm sạch logo, khe kẽ, mâm và lốp.',
+    price: 'Liên hệ',
+    image: imgFoamWash,
+    imageAlt: 'Rửa xe chi tiết nhiều công đoạn – bước 8 gói Detailing',
   },
 ]
 
-export const SOUNDDEADENING_CATEGORIES = []
-
-export const CARE_TABLE_COLUMNS = [
-  { key: 'category', label: 'Hạng mục' },
-  { key: 'detail', label: 'Chi tiết' },
-  { key: 'price', label: 'Giá' },
+/**
+ * Dịch vụ Detailing làm riêng theo nhu cầu – 6 nhóm từ bảng dữ liệu gốc + 3 mục bổ sung phổ biến.
+ */
+export const CARE_INDIVIDUAL_SERVICES = [
+  {
+    id: 'cham-soc-ngoai-that',
+    category: 'Chăm sóc ngoại thất',
+    detail: 'Tẩy nhiễm bề mặt, làm sạch mâm lốp, chrome và các khe kẽ',
+    price: 'Liên hệ',
+    image: imgUnderbody,
+    imageAlt: 'Chăm sóc ngoại thất, làm sạch mâm lốp và khe kẽ',
+  },
+  {
+    id: 'phuc-hoi-bao-ve-son',
+    category: 'Phục hồi & bảo vệ sơn',
+    detail: 'Đánh bóng, xử lý xước, phủ Ceramic hoặc Graphene, dưỡng nhựa ngoài',
+    price: 'Liên hệ',
+    image: imgWaterBeads,
+    imageAlt: 'Phục hồi và bảo vệ sơn bằng Ceramic hoặc Graphene',
+  },
+  {
+    id: 'cham-soc-kinh-den',
+    category: 'Chăm sóc kính & đèn',
+    detail: 'Tẩy ố, đánh bóng, phủ chống bám nước kính; phục hồi đèn mờ, ố vàng',
+    price: 'Liên hệ',
+    image: imgHeadlight,
+    imageAlt: 'Chăm sóc kính và phục hồi đèn pha ô tô',
+  },
+  {
+    id: 'cham-soc-phuc-hoi-noi-that',
+    category: 'Chăm sóc & phục hồi nội thất',
+    detail: 'Giặt ghế, trần, thảm; dưỡng và phục hồi da, nhựa; khử mùi, khử khuẩn',
+    price: 'Liên hệ',
+    image: imgInterior,
+    imageAlt: 'Giặt ghế, dưỡng da và vệ sinh nội thất ô tô',
+  },
+  {
+    id: 'khoang-may-gam-xe',
+    category: 'Khoang máy & gầm xe',
+    detail: 'Vệ sinh khoang máy, gầm, phanh, hệ thống treo; phủ bảo vệ gầm',
+    price: 'Liên hệ',
+    image: imgDecon,
+    imageAlt: 'Vệ sinh khoang máy, gầm xe và phủ bảo vệ gầm',
+  },
+  {
+    id: 'he-thong-dieu-hoa',
+    category: 'Hệ thống điều hòa',
+    detail: 'Vệ sinh dàn lạnh, cửa gió, thay hoặc vệ sinh lọc gió cabin, khử mùi',
+    price: 'Liên hệ',
+    image: imgFoamDetail,
+    imageAlt: 'Vệ sinh hệ thống điều hòa và cửa gió điều hòa',
+  },
+  {
+    id: 'danh-bong-hieu-chinh-sau',
+    category: 'Đánh bóng & hiệu chỉnh sơn',
+    detail: 'Loại bỏ xước xoáy, vết xước mịn, phục hồi độ bóng và màu sắc nguyên bản của sơn',
+    price: 'Liên hệ',
+    image: imgPolish,
+    imageAlt: 'Đánh bóng và hiệu chỉnh bề mặt sơn chuyên sâu',
+  },
+  {
+    id: 'tay-nhua-duong-bui-sat',
+    category: 'Tẩy nhựa đường & bụi sắt',
+    detail: 'Dung dịch chuyên dụng loại bỏ nhựa đường, bụi phanh và bụi sắt bám trên thân xe, vành mâm',
+    price: 'Liên hệ',
+    image: imgSprayClean,
+    imageAlt: 'Tẩy nhựa đường và bụi sắt trên thân xe',
+  },
 ]
 
-export const CARE_TABLE_ROWS = [
-  // Gói Detailing
+export const CARE_PACKAGE_PRICE_ITEM = 'Gói Detailing Chi Tiết 8 Bước'
+
+/**
+ * Bảng giá tham khảo gộp chung: 1 dòng gói 8 bước + các hạng mục làm riêng.
+ */
+export const CARE_PRICE_ROWS = [
   {
-    group: 'cham-soc',
-    category: 'Gói Detailing Cơ bản',
-    detail: 'Rửa xe 2 bước, hút bụi, vệ sinh nội thất – cần cập nhật',
+    item: CARE_PACKAGE_PRICE_ITEM,
+    description: 'Thực hiện đầy đủ 8 bước trong quy trình chung Detailing',
     price: 'Liên hệ',
   },
-  {
-    group: 'cham-soc',
-    category: 'Gói Detailing Nâng cao',
-    detail: 'Đánh bóng, tẩy bụi sắt, clay bar, wax bảo vệ – cần cập nhật',
-    price: 'Liên hệ',
-  },
-  {
-    group: 'cham-soc',
-    category: 'Gói Detailing Cao cấp',
-    detail: 'Đầy đủ 8 bước + Ceramic Coating 9H bảo vệ sơn – cần cập nhật',
-    price: 'Liên hệ',
-  },
+  ...CARE_INDIVIDUAL_SERVICES.map((item) => ({
+    item: item.category,
+    description: item.detail,
+    price: item.price || 'Liên hệ',
+  })),
 ]

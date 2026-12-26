@@ -1,7 +1,7 @@
 /**
  * BrandFilter – Lọc theo thương hiệu với phân trang
  * - Căn lề trái
- * - Tab "Tất cả" ở đầu
+ * - Tab "Tất cả" ở đầu (ẩn khi showAll=false)
  * - 10 item/trang, phân trang nếu nhiều hơn
  */
 import { useState, useId } from 'react'
@@ -9,7 +9,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const ITEMS_PER_PAGE = 10
 
-export default function BrandFilter({ brands = [], activeId = null, onSelect }) {
+export default function BrandFilter({ brands = [], activeId = null, onSelect, showAll = true }) {
   const filterId = useId()
   const [currentPage, setCurrentPage] = useState(1)
 
@@ -20,7 +20,11 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
   const paginatedBrands = brands.slice(startIdx, endIdx)
 
   const handleSelectBrand = (brandId) => {
-    onSelect(brandId === activeId ? null : brandId)
+    if (brandId === activeId) {
+      if (showAll) onSelect(null)
+      return
+    }
+    onSelect(brandId)
   }
 
   return (
@@ -99,16 +103,18 @@ export default function BrandFilter({ brands = [], activeId = null, onSelect }) 
         aria-label="Lọc theo thương hiệu"
       >
         {/* Tab "Tất cả" */}
-        <button
-          onClick={() => {
-            onSelect(null)
-            setCurrentPage(1)
-          }}
-          className={`brand-btn relative px-3 md:px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none ${activeId === null ? 'is-active' : ''}`}
-          aria-pressed={activeId === null}
-        >
-          Tất Cả
-        </button>
+        {showAll && (
+          <button
+            onClick={() => {
+              onSelect(null)
+              setCurrentPage(1)
+            }}
+            className={`brand-btn relative px-3 md:px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none ${activeId === null ? 'is-active' : ''}`}
+            aria-pressed={activeId === null}
+          >
+            Tất Cả
+          </button>
+        )}
 
         {/* Các thương hiệu */}
         {paginatedBrands.map((brand) => {

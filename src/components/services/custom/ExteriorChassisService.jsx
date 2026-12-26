@@ -1,6 +1,6 @@
 /**
  * ExteriorChassisService – Tab 6: Ngoại thất & Khung gầm (id: ngoai-that)
- * Có 2 nhóm: KHUNG GẦM và NGOẠI THẤT với 2 CategoryImageStrip riêng.
+ * Mỗi nhóm (Khung Gầm / Ngoại Thất) có dải hạng mục và bảng giá riêng ngay bên dưới.
  */
 import { useState } from 'react'
 import { motion } from 'framer-motion'
@@ -15,6 +15,7 @@ import {
   EXTERIOR_CATEGORIES,
   EXTERIOR_TABLE_COLUMNS,
   EXTERIOR_TABLE_ROWS,
+  EXTERIOR_PRICE_NOTE,
 } from '../../../data/services/exteriorChassis'
 
 const fadeUp = {
@@ -24,21 +25,41 @@ const fadeUp = {
   transition: { duration: 0.6 },
 }
 
-export default function ExteriorChassisService({ service }) {
-  const [activeCategory, setActiveCategory] = useState(null)
+const CHASSIS_IDS = new Set(CHASSIS_CATEGORIES.map((cat) => cat.id))
+const EXTERIOR_IDS = new Set(EXTERIOR_CATEGORIES.map((cat) => cat.id))
+const CHASSIS_TABLE_ROWS = EXTERIOR_TABLE_ROWS.filter((row) => CHASSIS_IDS.has(row.group))
+const EXTERIOR_SECTION_ROWS = EXTERIOR_TABLE_ROWS.filter((row) => EXTERIOR_IDS.has(row.group))
 
-  const handleCategorySelect = (id) => {
-    setActiveCategory(id)
-    if (id) {
-      setTimeout(() => {
-        document.getElementById('exterior-table')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 50)
-    }
+export default function ExteriorChassisService({ service }) {
+  const [activeChassis, setActiveChassis] = useState(null)
+  const [activeExterior, setActiveExterior] = useState(null)
+
+  const scrollToTable = (id) => {
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 50)
   }
 
-  // Lấy nhãn nhóm hiện tại
-  const activeCatInfo =
-    [...CHASSIS_CATEGORIES, ...EXTERIOR_CATEGORIES].find((c) => c.id === activeCategory)
+  const handleChassisSelect = (id) => {
+    setActiveChassis(id)
+    if (id) scrollToTable('exterior-chassis-table')
+  }
+
+  const handleExteriorSelect = (id) => {
+    setActiveExterior(id)
+    if (id) scrollToTable('exterior-outside-table')
+  }
+
+  const toggleChassisTab = (id) => {
+    setActiveChassis((prev) => (prev === id ? null : id))
+  }
+
+  const toggleExteriorTab = (id) => {
+    setActiveExterior((prev) => (prev === id ? null : id))
+  }
+
+  const activeChassisInfo = CHASSIS_CATEGORIES.find((cat) => cat.id === activeChassis)
+  const activeExteriorInfo = EXTERIOR_CATEGORIES.find((cat) => cat.id === activeExterior)
 
   return (
     <div>
@@ -81,7 +102,7 @@ export default function ExteriorChassisService({ service }) {
       </div>
 
       <div className="container-custom space-y-16 py-14">
-        {/* C. Nhóm KHUNG GẦM */}
+        {/* B. Nhóm KHUNG GẦM – danh mục + bảng giá ngay sau */}
         <motion.section {...fadeUp} aria-labelledby="chassis-heading">
           <div className="mb-6 flex items-center gap-4">
             <div className="h-px flex-1" style={{ background: '#141414' }} />
@@ -95,12 +116,71 @@ export default function ExteriorChassisService({ service }) {
           </div>
           <CategoryImageStrip
             categories={CHASSIS_CATEGORIES}
-            activeId={activeCategory}
-            onSelect={handleCategorySelect}
+            activeId={activeChassis}
+            onSelect={handleChassisSelect}
           />
+
+          <div
+            id="exterior-chassis-table"
+            aria-labelledby="exterior-chassis-table-heading"
+            style={{ scrollMarginTop: '100px' }}
+            className="mt-10"
+          >
+            <h3
+              id="exterior-chassis-table-heading"
+              className="font-display font-bold text-[#141414] text-xl md:text-2xl mb-4 leading-tight tracking-normal"
+            >
+              Bảng Giá Khung Gầm{' '}
+              <span style={{ color: '#D71920' }}>
+                {activeChassisInfo ? `– ${activeChassisInfo.name}` : 'Tham Khảo'}
+              </span>
+            </h3>
+
+            <div
+              role="tablist"
+              aria-label="Lọc bảng giá khung gầm"
+              className="flex flex-wrap gap-2 md:gap-3 mb-5"
+            >
+              {CHASSIS_CATEGORIES.map((cat) => {
+                const isActive = activeChassis === cat.id
+                return (
+                  <button
+                    key={cat.id}
+                    id={`chassis-tab-${cat.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls="exterior-chassis-price-panel"
+                    onClick={() => toggleChassisTab(cat.id)}
+                    className={`filter-btn ${isActive ? 'filter-btn-active' : ''} px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none`}
+                  >
+                    {cat.name}
+                  </button>
+                )
+              })}
+            </div>
+
+            <div
+              id="exterior-chassis-price-panel"
+              role="tabpanel"
+              aria-labelledby={activeChassis ? `chassis-tab-${activeChassis}` : undefined}
+            >
+              <DataTable
+                columns={EXTERIOR_TABLE_COLUMNS}
+                rows={CHASSIS_TABLE_ROWS}
+                highlightGroup={activeChassis}
+                caption="Bảng giá khung gầm tham khảo"
+                hideDemoNotice
+                minWidth="900px"
+              />
+              <p className="mt-3 text-xs italic" style={{ color: '#595959' }}>
+                * {EXTERIOR_PRICE_NOTE}
+              </p>
+            </div>
+          </div>
         </motion.section>
 
-        {/* B2. Nhóm NGOẠI THẤT */}
+        {/* C. Nhóm NGOẠI THẤT – danh mục + bảng giá ngay sau */}
         <motion.section {...fadeUp} aria-labelledby="exterior-heading">
           <div className="mb-6 flex items-center gap-4">
             <div className="h-px flex-1" style={{ background: '#141414' }} />
@@ -113,52 +193,70 @@ export default function ExteriorChassisService({ service }) {
             <div className="h-px flex-1" style={{ background: '#141414' }} />
           </div>
 
-          {/* Badge "Được quan tâm nhiều" cho mâm&lốp và đèn */}
-          <div className="mb-4 flex flex-wrap gap-2">
-            {EXTERIOR_CATEGORIES.filter((c) => c.featured).map((c) => (
-              <span
-                key={c.id}
-                className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1"
-                style={{
-                  background: 'rgba(215,25,32,0.12)',
-                  color: '#D71920',
-                  border: '1px solid rgba(215,25,32,0.35)',
-                }}
-              >
-                ★ {c.name} – Được quan tâm nhiều
-              </span>
-            ))}
-          </div>
-
           <CategoryImageStrip
             categories={EXTERIOR_CATEGORIES}
-            activeId={activeCategory}
-            onSelect={handleCategorySelect}
+            activeId={activeExterior}
+            onSelect={handleExteriorSelect}
           />
-        </motion.section>
 
-        {/* C. Bảng DataTable */}
-        <motion.section
-          {...fadeUp}
-          id="exterior-table"
-          aria-labelledby="exterior-table-heading"
-          style={{ scrollMarginTop: '100px' }}
-        >
-          <h2
-            id="exterior-table-heading"
-            className="font-display font-bold text-[#141414] text-2xl md:text-3xl mb-4 leading-tight tracking-normal"
+          <div
+            id="exterior-outside-table"
+            aria-labelledby="exterior-outside-table-heading"
+            style={{ scrollMarginTop: '100px' }}
+            className="mt-10"
           >
-            Hãng & Sản Phẩm{' '}
-            <span style={{ color: '#D71920' }}>
-              {activeCatInfo ? `– ${activeCatInfo.name}` : 'Tham Khảo'}
-            </span>
-          </h2>
-          <DataTable
-            columns={EXTERIOR_TABLE_COLUMNS}
-            rows={EXTERIOR_TABLE_ROWS}
-            highlightGroup={activeCategory}
-            caption="Bảng hãng và sản phẩm ngoại thất khung gầm tham khảo"
-          />
+            <h3
+              id="exterior-outside-table-heading"
+              className="font-display font-bold text-[#141414] text-xl md:text-2xl mb-4 leading-tight tracking-normal"
+            >
+              Bảng Giá Ngoại Thất{' '}
+              <span style={{ color: '#D71920' }}>
+                {activeExteriorInfo ? `– ${activeExteriorInfo.name}` : 'Tham Khảo'}
+              </span>
+            </h3>
+
+            <div
+              role="tablist"
+              aria-label="Lọc bảng giá ngoại thất"
+              className="flex flex-wrap gap-2 md:gap-3 mb-5"
+            >
+              {EXTERIOR_CATEGORIES.map((cat) => {
+                const isActive = activeExterior === cat.id
+                return (
+                  <button
+                    key={cat.id}
+                    id={`exterior-tab-${cat.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls="exterior-outside-price-panel"
+                    onClick={() => toggleExteriorTab(cat.id)}
+                    className={`filter-btn ${isActive ? 'filter-btn-active' : ''} px-4 py-2 font-display font-semibold text-xs md:text-sm uppercase tracking-widest outline-none`}
+                  >
+                    {cat.name}
+                  </button>
+                )
+              })}
+            </div>
+
+            <div
+              id="exterior-outside-price-panel"
+              role="tabpanel"
+              aria-labelledby={activeExterior ? `exterior-tab-${activeExterior}` : undefined}
+            >
+              <DataTable
+                columns={EXTERIOR_TABLE_COLUMNS}
+                rows={EXTERIOR_SECTION_ROWS}
+                highlightGroup={activeExterior}
+                caption="Bảng giá ngoại thất tham khảo"
+                hideDemoNotice
+                minWidth="900px"
+              />
+              <p className="mt-3 text-xs italic" style={{ color: '#595959' }}>
+                * {EXTERIOR_PRICE_NOTE}
+              </p>
+            </div>
+          </div>
         </motion.section>
 
         {/* Giới thiệu + Lợi ích – đặt sau bảng giá */}
