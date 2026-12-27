@@ -67,8 +67,20 @@ const RAW_GROUPS = [
 // Chu kỳ W-N-T-W-N lấp khít 2 hàng x 4 cột mỗi vòng, không để lại ô trống giữa lưới
 const SIZE_PATTERN = ['wide', 'normal', 'tall', 'wide', 'normal']
 
+// Giữ đều các hạng mục, tổng 100 ảnh => thư viện vừa đúng 10 trang (10 ảnh/trang)
+const CATEGORY_LIMITS = {
+  'phim-cach-nhiet': 10,
+  ppf: 11,
+  wrap: 10,
+  'am-thanh': 15,
+  'noi-that': 14,
+  'ngoai-that': 21,
+  'cach-am': 12,
+  detailing: 7,
+}
+
 export const GALLERY_ITEMS = RAW_GROUPS.flatMap(({ category, entries }) =>
-  entries.map((entry, idx) => ({
+  entries.slice(0, CATEGORY_LIMITS[category] ?? entries.length).map((entry, idx) => ({
     id: `${category}-${idx + 1}`,
     src: entry.src,
     thumb: entry.thumb,

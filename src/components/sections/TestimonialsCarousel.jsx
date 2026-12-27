@@ -13,11 +13,10 @@ const TestimonialCard = ({ testimonial }) => (
   >
     {/* Avatar */}
     <div className="flex justify-center mb-4">
-      <img
-        src={testimonial.avatar}
-        alt={testimonial.name}
+      <div
         className="w-12 h-12 rounded-full border-2"
-        style={{ borderColor: '#D71920' }}
+        style={{ borderColor: '#D71920', background: '#FFFFFF' }}
+        aria-hidden="true"
       />
     </div>
 
