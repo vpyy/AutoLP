@@ -32,7 +32,7 @@ export default function PageBanner({ title, titleAccent, subtitle, label, image 
           {label && (
             <p
               className="font-display font-semibold tracking-[0.22em] uppercase text-xs mb-2"
-              style={{ color: '#D71920' }}
+              style={{ color: '#F0C612' }}
             >
               {label}
             </p>
@@ -43,7 +43,7 @@ export default function PageBanner({ title, titleAccent, subtitle, label, image 
           >
             {title}
             {titleAccent && (
-              <span style={{ color: '#D71920' }}> {titleAccent}</span>
+              <span style={{ color: '#F0C612' }}> {titleAccent}</span>
             )}
           </h1>
           {subtitle && (

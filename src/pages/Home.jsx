@@ -198,7 +198,7 @@ function HeroBanner() {
                   animate="visible"
                   className="max-w-2xl"
                 >
-                  <motion.p variants={line} className="section-label mb-4">
+                  <motion.p variants={line} className="section-label mb-4" style={{ color: "#F0C612" }}>
                     Sài Gòn Auto Art - King Wrap Đà Nẵng
                   </motion.p>
                   <motion.h1
@@ -206,7 +206,7 @@ function HeroBanner() {
                     className="font-display font-black text-white leading-[0.95] mb-3"
                     style={{ fontSize: "clamp(1.85rem, 3.8vw, 3.75rem)" }}
                   >
-                    SAIGON <span style={{ color: "#D71920" }}>AUTO ART</span>
+                    SAIGON <span style={{ color: "#F0C612" }}>AUTO ART</span>
                   </motion.h1>
                   <motion.p
                     variants={line}

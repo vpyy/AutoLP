@@ -91,7 +91,7 @@ export default function ServiceContent({ service }) {
         />
         <div className="relative z-10 container-custom flex items-center" style={{ minHeight: '260px' }}>
           <div className="py-12">
-            <p className="font-display font-semibold text-sm tracking-[0.22em] uppercase mb-2" style={{ color: '#D71920' }}>
+            <p className="font-display font-semibold text-sm tracking-[0.22em] uppercase mb-2" style={{ color: '#F0C612' }}>
               {service.labelEn}
             </p>
             <h1

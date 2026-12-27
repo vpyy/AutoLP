@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Star } from 'lucide-react'
 import SectionTitle from '../common/SectionTitle'
 import { TESTIMONIALS } from '../../data/testimonials'
+import avatarPlaceholder from '../../assets/images/avatar-placeholder.png'
 
 const GAP = 20 // = gap-5
 
@@ -13,8 +14,10 @@ const TestimonialCard = ({ testimonial }) => (
   >
     {/* Avatar */}
     <div className="flex justify-center mb-4">
-      <div
-        className="w-12 h-12 rounded-full border-2"
+      <img
+        src={avatarPlaceholder}
+        alt=""
+        className="w-12 h-12 rounded-full border-2 object-cover"
         style={{ borderColor: '#D71920', background: '#FFFFFF' }}
         aria-hidden="true"
       />

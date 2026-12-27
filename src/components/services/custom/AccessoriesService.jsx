@@ -64,7 +64,7 @@ export default function AccessoriesService({ service }) {
           <div className="py-12">
             <p
               className="font-display font-semibold text-sm tracking-[0.22em] uppercase mb-2"
-              style={{ color: '#D71920' }}
+              style={{ color: '#F0C612' }}
             >
               {service.labelEn}
             </p>
