@@ -1,18 +1,13 @@
 /**
  * Dữ liệu cho Tab 7 – Phụ kiện & Thiết bị (id: man-hinh)
  */
-import bannerImg from '../../assets/images/demo/man-hinh/banner.jpg'
-import imgManHinh from '../../assets/images/demo/man-hinh/man-hinh.jpg'
-import imgAndroidBox from '../../assets/images/demo/man-hinh/android-box.jpg'
-import imgCameraHanhTrinh from '../../assets/images/showcase/cam-1.jpg'
-import imgThamSan from '../../assets/images/demo/man-hinh/tham-san.jpg'
-import imgCamBienApSuatLop from '../../assets/images/demo/man-hinh/cam-bien-ap-suat-lop.jpg'
-import imgCamera360 from '../../assets/images/demo/man-hinh/camera-360.jpg'
-import imgEpBienSo from '../../assets/images/demo/man-hinh/ep-bien-so.jpg'
+import { FOLDER_IMAGES } from './galleryImages'
+
+const ACCESSORIES_IMAGES = FOLDER_IMAGES.accessories
 
 export const ACCESSORIES_BANNER = {
-  image: bannerImg,
-  imageAlt: 'Phụ kiện thiết bị ô tô màn hình Android – ảnh minh họa',
+  image: ACCESSORIES_IMAGES['pk-manhinh3'],
+  imageAlt: 'Phụ kiện thiết bị ô tô màn hình Android – SaiGon AutoArt',
 }
 
 export const ACCESSORIES_CATEGORIES = [
@@ -20,50 +15,64 @@ export const ACCESSORIES_CATEGORIES = [
     id: 'man-hinh',
     name: 'Màn hình',
     description: 'Android theo dòng xe',
-    image: imgManHinh,
-    imageAlt: 'Màn hình Android ô tô theo từng dòng xe – ảnh minh họa',
+    image: ACCESSORIES_IMAGES['pk-manhinh1'],
+    imageAlt: 'Màn hình Android ô tô theo từng dòng xe – SaiGon AutoArt',
   },
   {
     id: 'android-box',
     name: 'Android Box',
     description: 'Vietmap, Carlinkit, Ottocast',
-    image: imgAndroidBox,
-    imageAlt: 'Android Box CarPlay ô tô – ảnh minh họa',
+    image: ACCESSORIES_IMAGES['pk-androidbox1'],
+    imageAlt: 'Android Box CarPlay ô tô – SaiGon AutoArt',
   },
   {
     id: 'camera-hanh-trinh',
     name: 'Camera hành trình',
     description: 'Vietmap, 70mai, TS2K',
-    image: imgCameraHanhTrinh,
-    imageAlt: 'Camera hành trình ô tô – ảnh minh họa',
+    image: ACCESSORIES_IMAGES['pk-cameraht1'],
+    imageAlt: 'Camera hành trình ô tô – SaiGon AutoArt',
   },
   {
     id: 'tham-san',
     name: 'Thảm sàn',
     description: 'Loại 5D/6D, TPE, cao su',
-    image: imgThamSan,
-    imageAlt: 'Thảm sàn 5D 6D da cao su ô tô – ảnh minh họa',
+    image: ACCESSORIES_IMAGES['pk-thamsan1'],
+    imageAlt: 'Thảm sàn 5D 6D da cao su ô tô – SaiGon AutoArt',
   },
   {
     id: 'cam-bien-ap-suat-lop',
     name: 'Cảm biến áp suất lốp',
     description: 'TPMS – Steelmate',
-    image: imgCamBienApSuatLop,
-    imageAlt: 'Cảm biến áp suất lốp TPMS ô tô – ảnh minh họa',
+    image: ACCESSORIES_IMAGES['pk-cambienapsuat'],
+    imageAlt: 'Cảm biến áp suất lốp TPMS ô tô – SaiGon AutoArt',
   },
   {
     id: 'camera-360',
     name: 'Camera 360',
     description: 'Elliview, Zestech',
-    image: imgCamera360,
-    imageAlt: 'Camera 360 ô tô – ảnh minh họa',
+    image: ACCESSORIES_IMAGES['pk-cam360'],
+    imageAlt: 'Camera 360 ô tô – SaiGon AutoArt',
   },
   {
     id: 'ep-bien-so',
     name: 'Ép biển số cao cấp',
     description: 'Inox, chống nước',
-    image: imgEpBienSo,
-    imageAlt: 'Ép biển số cao cấp ô tô – ảnh minh họa',
+    image: ACCESSORIES_IMAGES['pk-bienso'],
+    imageAlt: 'Ép biển số cao cấp ô tô – SaiGon AutoArt',
+  },
+  {
+    id: 'gia-noc',
+    name: 'Giá nóc',
+    description: 'Thanh dọc, thanh ngang, thùng đồ',
+    image: ACCESSORIES_IMAGES['pk-gianoc1'],
+    imageAlt: 'Giá nóc ô tô – SaiGon AutoArt',
+  },
+  {
+    id: 'tem-xe',
+    name: 'Tem xe',
+    description: 'Decal, tem trang trí theo yêu cầu',
+    image: ACCESSORIES_IMAGES['pk-temxe1'],
+    imageAlt: 'Tem xe ô tô – SaiGon AutoArt',
   },
 ]
 
@@ -204,5 +213,33 @@ export const ACCESSORIES_TABLE_ROWS = [
     unit: 'Cặp',
     price: '500.000 đ',
     note: 'Tùy mẫu',
+  },
+
+  // Giá nóc
+  {
+    group: 'gia-noc',
+    category: 'Giá nóc',
+    product: 'Giá nóc thanh dọc / thanh ngang theo dòng xe',
+    unit: 'Bộ',
+    price: 'Liên hệ',
+    note: 'Tùy dòng xe',
+  },
+  {
+    group: 'gia-noc',
+    category: 'Giá nóc',
+    product: 'Thùng đồ / hộp đựng đồ trên nóc xe',
+    unit: 'Bộ',
+    price: 'Liên hệ',
+    note: 'Tùy mẫu, dung tích',
+  },
+
+  // Tem xe
+  {
+    group: 'tem-xe',
+    category: 'Tem xe',
+    product: 'Tem / decal trang trí theo yêu cầu',
+    unit: 'Bộ',
+    price: 'Liên hệ',
+    note: 'Tùy mẫu, kích thước',
   },
 ]

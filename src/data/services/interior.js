@@ -1,21 +1,13 @@
 /**
  * Dữ liệu cho Tab 5 – Nội thất & Cách âm (id: noi-that)
  */
-import bannerImg from '../../assets/images/demo/noi-that/banner.jpg'
-import imgDoiMau from '../../assets/images/demo/noi-that/doi-mau-noi-that.jpg'
-import imgSanLimousine from '../../assets/images/demo/noi-that/san-limousine.jpg'
-import imgBocDa from '../../assets/images/demo/noi-that/boc-da.jpg'
-import imgTranDen from '../../assets/images/demo/noi-that/tran-den-noi-that.jpg'
-// Cách âm
-import imgCachAmSan from '../../assets/images/demo/cach-am/san.jpg'
-import imgCachAmCua from '../../assets/images/demo/cach-am/cua.jpg'
-import imgCachAmTran from '../../assets/images/demo/cach-am/tran.jpg'
-import imgCachAmCapo from '../../assets/images/demo/cach-am/capo.jpg'
-import imgCachAmHocBanh from '../../assets/images/demo/cach-am/hoc-banh.jpg'
+import { FOLDER_IMAGES } from './galleryImages'
+
+const INTERIOR_IMAGES = FOLDER_IMAGES.interior
 
 export const INTERIOR_BANNER = {
-  image: bannerImg,
-  imageAlt: 'Nội thất ô tô cao cấp – ảnh minh họa',
+  image: INTERIOR_IMAGES['nt-bocda2'],
+  imageAlt: 'Nội thất ô tô cao cấp – SaiGon AutoArt',
 }
 
 export const INTERIOR_CATEGORIES = [
@@ -23,36 +15,36 @@ export const INTERIOR_CATEGORIES = [
     id: 'doi-mau-noi-that',
     name: 'Đổi màu nội thất',
     description: 'Taplo, cửa, vô lăng, cột',
-    image: imgDoiMau,
-    imageAlt: 'Đổi màu nội thất bọc da decal taplo cánh cửa vô lăng – ảnh minh họa',
+    image: INTERIOR_IMAGES['nt-doimaunotthat3'],
+    imageAlt: 'Đổi màu nội thất bọc da decal taplo cánh cửa vô lăng – SaiGon AutoArt',
   },
   {
     id: 'san-limousine',
     name: 'Sàn Limousine',
     description: 'Sàn gỗ/ván theo dòng xe',
-    image: imgSanLimousine,
-    imageAlt: 'Sàn Limousine gỗ ván lắp đặt ô tô – ảnh minh họa',
+    image: INTERIOR_IMAGES['nt-sanlimo1'],
+    imageAlt: 'Sàn Limousine gỗ ván lắp đặt ô tô – SaiGon AutoArt',
   },
   {
     id: 'ghe-thuong-gia',
     name: 'Ghế thương gia',
     description: 'Sofabed, ghế limo MBS',
-    image: imgBocDa,
-    imageAlt: 'Ghế thương gia Sofabed nội thất ô tô – ảnh minh họa',
+    image: INTERIOR_IMAGES['nt-ghe1'],
+    imageAlt: 'Ghế thương gia Sofabed nội thất ô tô – SaiGon AutoArt',
   },
   {
     id: 'boc-da',
     name: 'Bọc da',
     description: 'Da Nappa, PU, Alcantara',
-    image: imgBocDa,
-    imageAlt: 'Bọc ghế da Nappa Alcantara ô tô cao cấp – ảnh minh họa',
+    image: INTERIOR_IMAGES['nt-bocda1'],
+    imageAlt: 'Bọc ghế da Nappa Alcantara ô tô cao cấp – SaiGon AutoArt',
   },
   {
     id: 'tran-den',
     name: 'Trần & đèn nội thất',
     description: 'Trần sao, đèn viền LED',
-    image: imgTranDen,
-    imageAlt: 'Trần sao đèn viền nội thất ô tô – ảnh minh họa',
+    image: INTERIOR_IMAGES['nt-lednoithat3'],
+    imageAlt: 'Trần sao đèn viền nội thất ô tô – SaiGon AutoArt',
   },
 ]
 
@@ -250,40 +242,40 @@ export const SOUNDDEADENING_CATEGORIES = [
     id: 'san-cach-am',
     name: 'Sàn xe',
     description: 'Vị trí dán chủ lực',
-    image: imgCachAmSan,
-    imageAlt: 'Cách âm sàn xe ô tô – ảnh minh họa',
+    image: INTERIOR_IMAGES['ca-san1'],
+    imageAlt: 'Cách âm sàn xe ô tô – SaiGon AutoArt',
     match: 'Sàn',
   },
   {
     id: 'cua-cach-am',
     name: 'Cánh cửa',
     description: 'Cửa trước và cửa sau',
-    image: imgCachAmCua,
-    imageAlt: 'Cách âm cánh cửa ô tô – ảnh minh họa',
+    image: INTERIOR_IMAGES['ca-canh1'],
+    imageAlt: 'Cách âm cánh cửa ô tô – SaiGon AutoArt',
     match: '4 cửa',
   },
   {
     id: 'tran-cach-am',
     name: 'Trần xe',
     description: 'Giảm nhiệt & tiếng gió',
-    image: imgCachAmTran,
-    imageAlt: 'Cách âm trần xe ô tô – ảnh minh họa',
+    image: INTERIOR_IMAGES['ca-tran1'],
+    imageAlt: 'Cách âm trần xe ô tô – SaiGon AutoArt',
     match: 'Trần',
   },
   {
     id: 'capo-cach-am',
     name: 'Capo / Vách động cơ',
     description: 'Giảm tiếng ồn động cơ',
-    image: imgCachAmCapo,
-    imageAlt: 'Cách âm capo vách động cơ ô tô – ảnh minh họa',
+    image: INTERIOR_IMAGES['ca-nocapo1'],
+    imageAlt: 'Cách âm capo vách động cơ ô tô – SaiGon AutoArt',
     match: 'Nắp capo, chân kính',
   },
   {
     id: 'hoc-banh-cach-am',
     name: 'Hốc bánh',
     description: 'Giảm tiếng đá bắn',
-    image: imgCachAmHocBanh,
-    imageAlt: 'Cách âm hốc bánh ô tô – ảnh minh họa',
+    image: INTERIOR_IMAGES['ca-hoclop1'],
+    imageAlt: 'Cách âm hốc bánh ô tô – SaiGon AutoArt',
     match: 'Hốc bánh, lồng vè',
   },
 ]

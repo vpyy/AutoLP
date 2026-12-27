@@ -2,16 +2,13 @@
  * Dữ liệu cho Tab 4 – Âm thanh ô tô (id: am-thanh)
  * Giá có sẵn từ chủ dự án được giữ nguyên; giá bổ sung là giá tham khảo thị trường đã làm tròn.
  */
-import bannerImg from '../../assets/images/demo/am-thanh/banner.jpg'
-import imgLoaCanhCua from '../../assets/images/demo/am-thanh/loa-canh-cua.jpg'
-import imgLoaTweeter from '../../assets/images/demo/am-thanh/loa-tweeter.jpg'
-import imgSubwoofer from '../../assets/images/demo/am-thanh/subwoofer.jpg'
-import imgAmpli from '../../assets/images/demo/am-thanh/ampli.jpg'
-import imgDsp from '../../assets/images/demo/am-thanh/dsp.jpg'
+import { FOLDER_IMAGES } from './galleryImages'
+
+const AUDIO_IMAGES = FOLDER_IMAGES.audio
 
 export const AUDIO_BANNER = {
-  image: bannerImg,
-  imageAlt: 'Hệ thống âm thanh ô tô cao cấp – ảnh minh họa',
+  image: AUDIO_IMAGES['loa1'],
+  imageAlt: 'Hệ thống âm thanh ô tô cao cấp – SaiGon AutoArt',
 }
 
 export const AUDIO_CATEGORIES = [
@@ -19,40 +16,40 @@ export const AUDIO_CATEGORIES = [
     id: 'loa-canh-cua',
     name: 'Loa cánh cửa',
     description: 'Lắp tại cánh cửa trước/sau',
-    image: imgLoaCanhCua,
-    imageAlt: 'Loa component 2 đường lắp cánh cửa ô tô – ảnh minh họa',
+    image: AUDIO_IMAGES['loa6'],
+    imageAlt: 'Loa component 2 đường lắp cánh cửa ô tô – SaiGon AutoArt',
     priceTab: 'loa',
   },
   {
     id: 'loa-tweeter',
     name: 'Loa tweeter & loa trung',
     description: 'Lắp cột A, taplo',
-    image: imgLoaTweeter,
-    imageAlt: 'Loa tweeter lắp cột A taplo ô tô – ảnh minh họa',
+    image: AUDIO_IMAGES['loa4'],
+    imageAlt: 'Loa tweeter lắp cột A taplo ô tô – SaiGon AutoArt',
     priceTab: 'loa',
   },
   {
     id: 'subwoofer',
     name: 'Loa Sub',
     description: 'Hộp sub, sub gầm ghế, sub cốp',
-    image: imgSubwoofer,
-    imageAlt: 'Subwoofer hộp lắp cốp hoặc gầm ghế xe ô tô – ảnh minh họa',
+    image: AUDIO_IMAGES['loasub2'],
+    imageAlt: 'Subwoofer hộp lắp cốp hoặc gầm ghế xe ô tô – SaiGon AutoArt',
     priceTab: 'loa-sub',
   },
   {
     id: 'ampli',
     name: 'Amply',
     description: 'Lắp dưới ghế hoặc cốp',
-    image: imgAmpli,
-    imageAlt: 'Amply 4 kênh âm thanh ô tô – ảnh minh họa',
+    image: AUDIO_IMAGES['loasub1'],
+    imageAlt: 'Amply 4 kênh âm thanh ô tô – SaiGon AutoArt',
     priceTab: 'amply',
   },
   {
     id: 'dsp',
     name: 'DSP',
     description: 'Bộ xử lý tín hiệu âm thanh kỹ thuật số',
-    image: imgDsp,
-    imageAlt: 'DSP bộ xử lý tín hiệu âm thanh số ô tô – ảnh minh họa',
+    image: AUDIO_IMAGES['loadsp1'],
+    imageAlt: 'DSP bộ xử lý tín hiệu âm thanh số ô tô – SaiGon AutoArt',
     priceTab: 'dsp',
   },
 ]

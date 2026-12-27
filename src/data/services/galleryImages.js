@@ -1,209 +1,212 @@
-// Ảnh dải trượt cho tab 1–3 và bộ 3 ảnh cho từng card hạng mục ở tab 4–7.
-const showcaseFiles = import.meta.glob('../../assets/images/showcase/*.jpg', {
+// Ảnh thật theo từng folder dịch vụ trong src/assets/images.
+// - Tab 1–3: ảnh chia theo brand, ảnh chỉ có số (nếu có) là ảnh chung dự phòng.
+// - Tab 4–7: tối đa 3 ảnh cho mỗi card hạng mục.
+// - Tab 8: ảnh đánh số 1–8 dùng cho Các Hạng Mục Làm Riêng.
+const imageFiles = import.meta.glob('../../assets/images/*/*.{png,jpg,jpeg,webp}', {
   eager: true,
   import: 'default',
 })
 
-const demoFiles = import.meta.glob('../../assets/images/demo/**/*.jpg', {
-  eager: true,
-  import: 'default',
-})
-
-const show = (name) => showcaseFiles[`../../assets/images/showcase/${name}.jpg`]
-const demo = (folder, name) => demoFiles[`../../assets/images/demo/${folder}/${name}.jpg`]
-
-// 6 ảnh mỗi tab 1–3, hiển thị 4 ảnh/hàng và trượt ngang lặp lại
-export const SERVICE_TAB_GALLERY = {
-  'phim-cach-nhiet': [
-    { src: show('tint-1'), label: 'Dán kính sườn', alt: 'Thi công dán phim cách nhiệt kính sườn' },
-    { src: show('tint-2'), label: 'Sấy ép kính chắn gió', alt: 'Sấy ép phim cách nhiệt kính chắn gió' },
-    { src: show('tint-3'), label: 'Hiệu ứng sau dán', alt: 'Hiệu ứng kính xe sau khi dán phim cách nhiệt' },
-    { src: show('tint-4'), label: 'Phim phản quang', alt: 'Phim cách nhiệt phản quang trên kính sườn' },
-    { src: show('tint-5'), label: 'Tầm nhìn trong xe', alt: 'Tầm nhìn từ trong xe với phim tối màu' },
-    { src: show('tint-7'), label: 'Kính xe sau thi công', alt: 'Kính sườn xe sedan sau khi dán phim cách nhiệt' },
-  ],
-  ppf: [
-    { src: show('ppf-1'), label: 'Dán PPF nắp capo', alt: 'Dán PPF bảo vệ nắp capo và hông xe' },
-    { src: show('ppf-2'), label: 'Bảo vệ cụm đèn', alt: 'Dán PPF bảo vệ cụm đèn pha' },
-    { src: show('ppf-3'), label: 'Thi công PPF', alt: 'Kỹ thuật viên thi công PPF xe thể thao' },
-    { src: show('ppf-4'), label: 'PPF ướt bề mặt', alt: 'Thi công PPF ướt bề mặt hông xe' },
-    { src: show('ppf-6'), label: 'Vuốt ép ôm cua', alt: 'Vuốt ép PPF ôm sát đường nét thân xe' },
-    { src: show('ppf-8'), label: 'Bề mặt bóng mịn', alt: 'Bề mặt sơn bóng mịn sau khi dán PPF' },
-  ],
-  wrap: [
-    { src: show('wrap-1'), label: 'Wrap xanh lá bóng', alt: 'Wrap đổi màu xanh lá bóng cho xe' },
-    { src: show('wrap-2'), label: 'Dán decal wrap', alt: 'Thi công dán decal wrap màu xanh' },
-    { src: show('wrap-3'), label: 'Wrap chuyển sắc', alt: 'Wrap đổi màu chuyển sắc cam đỏ cá tính' },
-    { src: show('wrap-4'), label: 'Wrap xám nhám', alt: 'Wrap xám nhám phối sọc vàng nổi bật' },
-    { src: show('wrap-6'), label: 'Wrap đổi màu độc đáo', alt: 'Wrap chuyển màu đổi sắc độc đáo' },
-    { src: show('wrap-8'), label: 'Wrap xanh ngọc lục bảo', alt: 'Xe sedan wrap đổi màu xanh ngọc lục bảo' },
-  ],
+const FOLDER_NAMES = {
+  pcn: 'PCN',
+  ppf: 'PPF',
+  wrap: 'DecalDoiMau',
+  audio: 'AmThanh',
+  interior: 'Noithat-Cacham',
+  exterior: 'Ngoaithat-Khunggam',
+  accessories: 'Phukien-Thietbi',
+  detailing: 'Detailing',
 }
 
-// 3 ảnh cho mỗi card hạng mục ở tab 4–7 (gồm cả nhóm Cách âm trong tab Nội thất)
+function filesByFolder(folder) {
+  const prefix = `../../assets/images/${folder}/`
+  return Object.entries(imageFiles)
+    .filter(([path]) => path.startsWith(prefix))
+    .map(([path, src]) => {
+      const file = path.slice(prefix.length)
+      return { file, name: file.replace(/\.[^.]+$/, ''), src }
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }))
+}
+
+const FILE_SETS = Object.fromEntries(
+  Object.entries(FOLDER_NAMES).map(([key, folder]) => [key, filesByFolder(folder)])
+)
+
+export const FOLDER_IMAGE_LISTS = FILE_SETS
+
+export const FOLDER_IMAGES = Object.fromEntries(
+  Object.entries(FILE_SETS).map(([key, list]) => [
+    key,
+    Object.fromEntries(list.map((item) => [item.name, item.src])),
+  ])
+)
+
+const pic = (folderKey, ...names) =>
+  names.map((name) => FOLDER_IMAGES[folderKey]?.[name]).filter(Boolean)
+
+// Tên file chỉ gồm chữ cái đầu dịch vụ (nếu có) + chữ số => ảnh chung.
+const GENERAL_NAME = /^(?:[a-z]{2,}-)?\d+$/
+
+const generalImages = (folderKey) =>
+  FILE_SETS[folderKey].filter((item) => GENERAL_NAME.test(item.name)).map((item) => item.src)
+
+function brandImages(folderKey, prefix, token) {
+  const specific = FILE_SETS[folderKey]
+    .filter(
+      (item) =>
+        item.name === `${prefix}-${token}` || item.name.startsWith(`${prefix}-${token}`)
+    )
+    .map((item) => item.src)
+
+  if (specific.length) return specific
+
+  const general = generalImages(folderKey)
+  if (general.length) return general
+
+  return FILE_SETS[folderKey].map((item) => item.src)
+}
+
+const TAB_BRAND_CONFIG = {
+  'phim-cach-nhiet': {
+    folderKey: 'pcn',
+    prefix: 'pcn',
+    brands: {
+      vkool: 'vkool',
+      '3m': '3m',
+      protec: 'protec',
+    },
+  },
+  ppf: {
+    folderKey: 'ppf',
+    prefix: 'ppf',
+    brands: {
+      'vkool-ppf': 'vkool',
+      'protec-ppf': 'vinil',
+      'teckwrap-ppf': 'techwrap',
+      'gswf-ppf': 'gswf',
+    },
+  },
+  wrap: {
+    folderKey: 'wrap',
+    prefix: 'ddm',
+    brands: {
+      'vinyl-frog': 'vnill',
+      'teckwrap-wrap': 'techwrap',
+      'color-ppf': 'color',
+    },
+  },
+}
+
+export const TAB_BRAND_IMAGES = Object.fromEntries(
+  Object.entries(TAB_BRAND_CONFIG).map(([tabId, config]) => [
+    tabId,
+    Object.fromEntries(
+      Object.entries(config.brands).map(([brandId, token]) => [
+        brandId,
+        brandImages(config.folderKey, config.prefix, token),
+      ])
+    ),
+  ])
+)
+
+const BRAND_TOKENS = [
+  ['3m', '3M'],
+  ['vkool', 'V-KOOL'],
+  ['protec', 'Protec'],
+  ['gswf', 'GSWF'],
+  ['techwrap', 'TeckWrap'],
+  ['vinil', 'Vinyl Frog'],
+  ['vnill', 'Vinyl Frog'],
+  ['color', 'Color PPF'],
+]
+
+const brandLabel = (name) => {
+  const hit = BRAND_TOKENS.find(([token]) => name.includes(`-${token}`))
+  return hit ? hit[1] : 'Thi Công'
+}
+
+// Tất cả ảnh trong folder dịch vụ, lặp lại vô hạn trên dải ảnh trước bảng giá.
+export const SERVICE_TAB_GALLERY = {
+  'phim-cach-nhiet': FILE_SETS.pcn.map((item) => {
+    const brand = brandLabel(item.name)
+    return {
+      src: item.src,
+      label: brand,
+      alt: `Thi công phim cách nhiệt ${brand} – SaiGon AutoArt`,
+    }
+  }),
+  ppf: FILE_SETS.ppf.map((item) => {
+    const brand = brandLabel(item.name)
+    return {
+      src: item.src,
+      label: brand,
+      alt: `Thi công PPF ${brand} – SaiGon AutoArt`,
+    }
+  }),
+  wrap: FILE_SETS.wrap.map((item) => {
+    const brand = brandLabel(item.name)
+    return {
+      src: item.src,
+      label: brand,
+      alt: `Thi công wrap đổi màu ${brand} – SaiGon AutoArt`,
+    }
+  }),
+}
+
+// Tối đa 3 ảnh cho mỗi card hạng mục ở tab 4–7.
 export const CATEGORY_CARD_IMAGES = {
   // Tab 4 – Âm thanh
-  'loa-canh-cua': [
-    demo('am-thanh', 'loa-canh-cua'),
-    show('spk-1'),
-    show('spk-4'),
-  ],
-  'loa-tweeter': [
-    demo('am-thanh', 'loa-tweeter'),
-    show('spk-2'),
-    show('spk-3'),
-  ],
-  subwoofer: [
-    demo('am-thanh', 'subwoofer'),
-    show('sub-1'),
-    show('sub-4'),
-  ],
-  ampli: [
-    demo('am-thanh', 'ampli'),
-    show('audio-sys-1'),
-    show('audio-sys-2'),
-  ],
-  dsp: [
-    demo('am-thanh', 'dsp'),
-    show('audio-sys-5'),
-    show('audio-sys-7'),
-  ],
-  'cach-am-lap-dat': [
-    demo('am-thanh', 'cach-am-hop-loa'),
-    show('audio-sys-3'),
-    demo('cach-am', 'cua'),
-  ],
+  'loa-canh-cua': pic('audio', 'loa6', 'loa5', 'loa7'),
+  'loa-tweeter': pic('audio', 'loa4', 'loa3', 'loa1'),
+  subwoofer: pic('audio', 'loasub2', 'loasub3', 'loasub4'),
+  ampli: pic('audio', 'loasub1', 'web-ampli-focal', 'web-ampli-audison'),
+  dsp: pic('audio', 'loa8', 'loadsp1', 'loadsp2'),
 
   // Tab 5 – Nội thất
-  'doi-mau-noi-that': [
-    demo('noi-that', 'doi-mau-noi-that'),
-    demo('noi-that', 'boc-da'),
-    demo('noi-that', 'tran-den-noi-that'),
-  ],
-  'san-limousine': [
-    demo('noi-that', 'san-limousine'),
-    demo('man-hinh', 'tham-san'),
-    demo('cach-am', 'san'),
-  ],
-  'boc-da': [
-    demo('noi-that', 'boc-da'),
-    demo('noi-that', 'doi-mau-noi-that'),
-    demo('noi-that', 'san-limousine'),
-  ],
-  'tran-den': [
-    demo('noi-that', 'tran-den-noi-that'),
-    demo('noi-that', 'doi-mau-noi-that'),
-    demo('noi-that', 'boc-da'),
-  ],
+  'doi-mau-noi-that': pic(
+    'interior',
+    'nt-doimaunotthat1',
+    'nt-doimaunotthat2',
+    'nt-doimaunotthat3'
+  ),
+  'san-limousine': pic('interior', 'nt-sanlimo1', 'nt-sanlimo2', 'nt-sanlimo3'),
+  'ghe-thuong-gia': pic('interior', 'nt-ghe1', 'nt-ghe2', 'nt-ghe3'),
+  'boc-da': pic('interior', 'nt-bocda1', 'nt-bocda2', 'nt-bocda3'),
+  'tran-den': pic('interior', 'nt-lednoithat1', 'nt-lednoithat2', 'nt-lednoithat3'),
 
   // Nhóm cách âm (hiển thị trong tab 5)
-  'san-cach-am': [
-    demo('cach-am', 'san'),
-    demo('cach-am', 'step-02-rua-xe'),
-    demo('cach-am', 'step-04-danh-bong'),
-  ],
-  'cua-cach-am': [
-    demo('cach-am', 'cua'),
-    demo('cach-am', 'step-01-tiep-nhan'),
-    demo('cach-am', 'step-03-tay-bui'),
-  ],
-  'tran-cach-am': [
-    demo('cach-am', 'tran'),
-    demo('cach-am', 'step-05-phu-bao-ve'),
-    demo('cach-am', 'step-06-noi-that'),
-  ],
-  'capo-cach-am': [
-    demo('cach-am', 'capo'),
-    demo('cach-am', 'step-01-tiep-nhan'),
-    demo('cach-am', 'step-04-danh-bong'),
-  ],
-  'hoc-banh-cach-am': [
-    demo('cach-am', 'hoc-banh'),
-    demo('cach-am', 'step-02-rua-xe'),
-    demo('cach-am', 'step-07-kinh-mam'),
-  ],
-  'cop-cach-am': [
-    demo('cach-am', 'cop'),
-    demo('cach-am', 'step-08-ban-giao'),
-    demo('cach-am', 'step-06-noi-that'),
-  ],
+  'san-cach-am': pic('interior', 'ca-san1', 'ca-san2', 'ca-san3'),
+  'cua-cach-am': pic('interior', 'ca-canh1', 'ca-canh2', 'ca-canh3'),
+  'tran-cach-am': pic('interior', 'ca-tran1', 'ca-tran2', 'ca-tran3'),
+  'capo-cach-am': pic('interior', 'ca-nocapo1', 'ca-nocapo2', 'ca-nocapo3'),
+  'hoc-banh-cach-am': pic('interior', 'ca-hoclop1', 'ca-hoclop2', 'ca-hoclop3'),
 
   // Tab 6 – Ngoại thất & Khung gầm
-  'thanh-giang': [
-    demo('ngoai-that', 'thanh-giang'),
-    demo('ngoai-that', 'phuoc-lo-xo'),
-    demo('ngoai-that', 'phanh'),
-  ],
-  'phuoc-lo-xo': [
-    demo('ngoai-that', 'phuoc-lo-xo'),
-    demo('ngoai-that', 'mam-lop'),
-    demo('ngoai-that', 'thanh-giang'),
-  ],
-  phanh: [
-    demo('ngoai-that', 'phanh'),
-    demo('ngoai-that', 'mam-lop'),
-    demo('ngoai-that', 'phuoc-lo-xo'),
-  ],
-  'body-kit': [
-    demo('ngoai-that', 'body-kit'),
-    show('wrap-1'),
-    show('ppf-3'),
-  ],
-  'mam-lop': [
-    demo('ngoai-that', 'mam-lop'),
-    demo('ngoai-that', 'phanh'),
-    show('ppf-5'),
-  ],
-  'den-do': [
-    demo('ngoai-that', 'den-do'),
-    show('led-1'),
-    show('led-4'),
-  ],
-  'ong-xa': [
-    demo('ngoai-that', 'ong-xa'),
-    demo('ngoai-that', 'body-kit'),
-    show('wrap-6'),
-  ],
+  'thanh-giang': pic(
+    'exterior',
+    'kg-thanhgiang1',
+    'kg-thanhgiang2',
+    'kg-thanhgiang3'
+  ),
+  'phuoc-lo-xo': pic('exterior', 'kg-phuoc1', 'kg-phuoc2', 'kg-phuoc3'),
+  phanh: pic('exterior', 'kg-phanh1', 'kg-phanh2', 'kg-phanh3'),
+  'body-kit': pic('exterior', 'ngth-bodykit1', 'ngth-bodykit2', 'ngth-bodykit3'),
+  'mam-lop': pic('exterior', 'ngth-mam1', 'ngth-mam2', 'ngth-mam3'),
+  'den-do': pic('exterior', 'ngth-den1', 'ngth-den2', 'ngth-den3'),
+  'ong-xa': pic('exterior', 'ngth-ongxa1', 'ngth-ongxa2', 'ngth-ongxa3'),
+  'be-buoc-dien': pic('exterior', 'ngth-bebuoc1', 'ngth-bebuoc2', 'ngth-bebuoc3'),
+  'cua-hit': pic('exterior', 'ngth-cuahit1'),
+  'hoa-nhua-long-ve': pic('exterior', 'ngth-hoanhualongve1'),
 
-  // Tab 7 – Màn hình & Phụ kiện
-  'do-den': [
-    demo('man-hinh', 'do-den'),
-    show('led-2'),
-    show('led-6'),
-  ],
-  'man-hinh': [
-    demo('man-hinh', 'man-hinh'),
-    show('scr-1'),
-    show('scr-3'),
-  ],
-  'android-box': [
-    demo('man-hinh', 'android-box'),
-    show('scr-2'),
-    show('scr-5'),
-  ],
-  'tham-san': [
-    demo('man-hinh', 'tham-san'),
-    demo('noi-that', 'san-limousine'),
-    demo('noi-that', 'doi-mau-noi-that'),
-  ],
-  'cam-bien-ap-suat-lop': [
-    demo('man-hinh', 'cam-bien-ap-suat-lop'),
-    demo('ngoai-that', 'mam-lop'),
-    demo('man-hinh', 'camera-360'),
-  ],
-  'am-thanh-phu': [
-    demo('man-hinh', 'am-thanh-phu'),
-    show('spk-5'),
-    show('audio-sys-2'),
-  ],
-  'camera-360': [
-    demo('man-hinh', 'camera-360'),
-    show('cam-1'),
-    show('cam-4'),
-  ],
-  'ep-bien-so': [
-    demo('man-hinh', 'ep-bien-so'),
-    show('cam-6'),
-    show('scr-7'),
-  ],
+  // Tab 7 – Phụ kiện & Thiết bị
+  'man-hinh': pic('accessories', 'pk-manhinh1', 'pk-manhinh2', 'pk-manhinh3'),
+  'android-box': pic('accessories', 'pk-androidbox1', 'pk-androidbox2', 'pk-androidbox3'),
+  'camera-hanh-trinh': pic('accessories', 'pk-cameraht1', 'pk-cameraht2', 'pk-cameraht3'),
+  'tham-san': pic('accessories', 'pk-thamsan1', 'pk-thamsan2', 'pk-thamsan3'),
+  'cam-bien-ap-suat-lop': pic('accessories', 'pk-cambienapsuat', 'pk-cambienapsuat1'),
+  'camera-360': pic('accessories', 'pk-cam360', 'pk-cam3601', 'pk-cam3602'),
+  'ep-bien-so': pic('accessories', 'pk-bienso'),
+  'gia-noc': pic('accessories', 'pk-gianoc1', 'pk-gianoc2'),
+  'tem-xe': pic('accessories', 'pk-temxe1', 'pk-temxe2'),
 }

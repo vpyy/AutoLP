@@ -4,15 +4,11 @@
  * Do NOT hard-code this content in components.
  */
 
-import ppf1 from '../assets/images/showcase/ppf-1.jpg'
-import ppf2 from '../assets/images/showcase/ppf-2.jpg'
-import ppf3 from '../assets/images/showcase/ppf-3.jpg'
-import ppf4 from '../assets/images/showcase/ppf-4.jpg'
-import ppf5 from '../assets/images/showcase/ppf-5.jpg'
-import wrap1 from '../assets/images/showcase/wrap-1.jpg'
-import wrap2 from '../assets/images/showcase/wrap-2.jpg'
-import wrap3 from '../assets/images/showcase/wrap-3.jpg'
-import wrap4 from '../assets/images/showcase/wrap-4.jpg'
+import { TAB_BRAND_IMAGES } from './services/galleryImages'
+
+const PCN_IMAGES = TAB_BRAND_IMAGES['phim-cach-nhiet']
+const PPF_IMAGES = TAB_BRAND_IMAGES.ppf
+const WRAP_IMAGES = TAB_BRAND_IMAGES.wrap
 
 const PRICE_NOTE = 'Giá phụ thuộc vào dòng xe, tình trạng thực tế và hạng mục lựa chọn. Liên hệ để được khảo sát và báo giá chính xác cho dòng xe của bạn.'
 
@@ -23,7 +19,7 @@ export const SERVICE_TABS = [
     label: 'Phim Cách Nhiệt',
     labelEn: 'Window Film',
     description: 'Giải pháp bảo vệ nội thất và giảm nhiệt độ trong xe hiệu quả với các dòng phim hàng đầu thế giới.',
-    bannerImage: 'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=1400&q=80',
+    bannerImage: PCN_IMAGES.vkool[0],
     intro: `Phim cách nhiệt là một trong những hạng mục được khách hàng tin tưởng đầu tư sớm nhất khi nhận xe mới — và lý do hoàn toàn hợp lý. Với điều kiện thời tiết nắng nóng tại Việt Nam, nhiệt độ trong xe có thể lên đến 60–70°C nếu không có phim bảo vệ, gây hại trực tiếp cho da ghế, taplo và hệ thống điện tử nội thất.
 
 Tại SaiGon AutoArt, chúng tôi chỉ sử dụng phim chính hãng có tem nhãn và chứng từ xuất xứ rõ ràng — khách hàng hoàn toàn có thể kiểm tra trước khi thi công. Thợ dán phim của chúng tôi được đào tạo bài bản, thi công trong không gian sạch, không bụi để đảm bảo không có bọt khí hay bụi kẹt dưới phim sau khi hoàn thiện.
@@ -43,9 +39,7 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
         id: 'vkool-film',
         brand: 'V-KOOL',
         name: 'V-KOOL Premium Series',
-        image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=75',
+        images: PCN_IMAGES.vkool,
         description: 'Phim V-KOOL sản xuất tại Mỹ với công nghệ magnetron sputtering — độ trong suốt cao, không gây mờ tầm nhìn ban đêm, cản nhiệt vượt trội. Dòng phim được nhiều hãng xe cao cấp khuyến nghị.',
         highlight: 'Thương hiệu hàng đầu thế giới',
       },
@@ -53,9 +47,7 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
         id: '3m-film',
         brand: '3M',
         name: '3M Automotive Film',
-        image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=75',
+        images: PCN_IMAGES['3m'],
         description: 'Phim 3M chính hãng với công nghệ nano ceramic tiên tiến — đa dạng mức độ cản nhiệt và tối sắc. Bảo hành chính hãng, có thể tra cứu serial online để xác thực xuất xứ.',
         highlight: 'Bảo hành chính hãng toàn quốc',
       },
@@ -63,9 +55,7 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
         id: 'protec-film',
         brand: 'Protec',
         name: 'Protec Nano Ceramic',
-        image: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
+        images: PCN_IMAGES.protec,
         description: 'Phim Protec Nano Ceramic nhập khẩu Mỹ — khả năng cản nhiệt và tia UV hiệu quả, duy trì độ trong sáng, bảo hành trọn đời.',
         highlight: 'Nano Ceramic nhập khẩu Mỹ',
       },
@@ -76,22 +66,22 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
         id: 'vkool',
         name: 'V-KOOL',
         description: 'Thương hiệu hàng đầu',
-        image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=75',
-        imageAlt: 'V-KOOL phim cách nhiệt – ảnh minh họa',
+        image: PCN_IMAGES.vkool[0],
+        imageAlt: 'V-KOOL phim cách nhiệt – SaiGon AutoArt',
       },
       {
         id: '3m',
         name: '3M',
         description: 'Bảo hành chính hãng',
-        image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=75',
-        imageAlt: '3M phim cách nhiệt – ảnh minh họa',
+        image: PCN_IMAGES['3m'][0],
+        imageAlt: '3M phim cách nhiệt – SaiGon AutoArt',
       },
       {
         id: 'protec',
         name: 'Protec',
         description: 'Nano Ceramic nhập khẩu Mỹ, bảo hành trọn đời',
-        image: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
-        imageAlt: 'Protec phim cách nhiệt – ảnh minh họa',
+        image: PCN_IMAGES.protec[0],
+        imageAlt: 'Protec phim cách nhiệt – SaiGon AutoArt',
       },
     ],
     priceTables: [
@@ -333,11 +323,7 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
         ],
       },
     ],
-    galleryImages: [
-      'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=800&q=80',
-      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80',
-      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80',
-    ],
+    galleryImages: [...PCN_IMAGES.vkool, ...PCN_IMAGES['3m'], ...PCN_IMAGES.protec],
   },
 
   {
@@ -346,7 +332,7 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
     label: 'Dán PPF',
     labelEn: 'Paint Protection Film',
     description: 'Bảo vệ sơn xe toàn diện với màng PPF self-healing cao cấp — chống xước, chống đá bắn, giữ màu sơn gốc lâu dài. PPF bảo vệ sơn ngoại thất. Chính sách chung: dán lại tính 50% giá ban đầu của từng hạng mục.',
-    bannerImage: 'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=1400&q=80',
+    bannerImage: PPF_IMAGES['vkool-ppf'][0],
     intro: `PPF (Paint Protection Film) là lớp màng bảo vệ trong suốt dán lên bề mặt sơn xe, bảo vệ khỏi xước xát, đá bắn, nhựa cây, phân chim và tia UV. Với công nghệ self-healing (tự phục hồi), các vết xước mờ tự biến mất khi gặp nhiệt — sơn xe luôn trong tình trạng như mới.
 
 Dán PPF là khoản đầu tư bảo vệ tài sản thực sự — đặc biệt với xe mới, xe nhập hoặc xe có màu sơn khó sơn lại (đen bóng, trắng ngọc trai, xanh lá...). Chi phí dán PPF luôn thấp hơn nhiều so với chi phí sơn lại một mảng hoặc toàn xe khi sơn gốc bị hư.
@@ -366,9 +352,7 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
         id: 'vkool-ppf',
         brand: 'V-KOOL',
         name: 'V-KOOL Self-Healing PPF',
-        image: ppf1,
-        imageBefore: ppf5,
-        imageAfter: ppf1,
+        images: PPF_IMAGES['vkool-ppf'],
         description: 'PPF V-KOOL với lớp top coat self-healing tiên tiến — trong suốt tuyệt đối, không ố vàng theo thời gian. Độ dày 8 mil, bảo hành 10 năm chống bong tróc, vàng và mờ đục.',
         highlight: 'Bảo hành 10 năm',
       },
@@ -376,9 +360,7 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
         id: 'protec-ppf',
         brand: 'Protec',
         name: 'Protec PPF Series',
-        image: ppf2,
-        imageBefore: ppf1,
-        imageAfter: ppf2,
+        images: PPF_IMAGES['protec-ppf'],
         description: 'Giải pháp PPF chất lượng tốt với mức giá hợp lý hơn — phù hợp cho xe phổ thông cần bảo vệ những vị trí xung yếu như nắp ca-pô, cản trước và chắn bùn.',
         highlight: 'Giá trị tối ưu',
       },
@@ -386,9 +368,7 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
         id: 'teckwrap-ppf',
         brand: 'TeckWrap',
         name: 'TeckWrap PPF Series',
-        image: ppf3,
-        imageBefore: ppf5,
-        imageAfter: ppf3,
+        images: PPF_IMAGES['teckwrap-ppf'],
         description: 'PPF TeckWrap xuất xứ USA với các dòng X75, G75 và S75+/BLK — độ dày 7.5 mils, độ bóng cao, khả năng chống xước và trôi nước tốt. Bảo hành 5 năm.',
         highlight: 'Bảo hành 5 năm',
       },
@@ -396,9 +376,7 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
         id: 'gswf-ppf',
         brand: 'GSWF',
         name: 'GSWF Ultra & Platinum PPF',
-        image: ppf4,
-        imageBefore: ppf1,
-        imageAfter: ppf4,
+        images: PPF_IMAGES['gswf-ppf'],
         description: 'PPF GSWF xuất xứ USA với hai dòng ULTRA (7.5 mils, bóng >140%) và PLATINUM (8 mils, bóng >150%) — bảo vệ bề mặt tối ưu, độ bóng cao, bảo hành 7 năm.',
         highlight: 'Bảo hành 7 năm',
       },
@@ -409,29 +387,29 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
         id: 'vkool-ppf',
         name: 'V-KOOL',
         description: 'Xuất xứ USA · Bảo hành 10 năm',
-        image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=75',
-        imageAlt: 'V-KOOL PPF – ảnh minh họa',
+        image: PPF_IMAGES['vkool-ppf'][0],
+        imageAlt: 'V-KOOL PPF – SaiGon AutoArt',
       },
       {
         id: 'protec-ppf',
         name: 'Protec',
         description: 'Giải pháp PPF tối ưu chi phí',
-        image: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=600&q=75',
-        imageAlt: 'Protec PPF – ảnh minh họa',
+        image: PPF_IMAGES['protec-ppf'][0],
+        imageAlt: 'Protec PPF – SaiGon AutoArt',
       },
       {
         id: 'teckwrap-ppf',
         name: 'TeckWrap',
         description: 'Xuất xứ USA · Bảo hành 5 năm',
-        image: 'https://images.unsplash.com/photo-1617469955236-c6b5eb5de5e1?w=600&q=75',
-        imageAlt: 'TeckWrap PPF – ảnh minh họa',
+        image: PPF_IMAGES['teckwrap-ppf'][0],
+        imageAlt: 'TeckWrap PPF – SaiGon AutoArt',
       },
       {
         id: 'gswf-ppf',
         name: 'GSWF',
         description: 'Xuất xứ USA · Bảo hành 7 năm',
-        image: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAlt: 'GSWF PPF – ảnh minh họa',
+        image: PPF_IMAGES['gswf-ppf'][0],
+        imageAlt: 'GSWF PPF – SaiGon AutoArt',
       },
     ],
     priceTables: [
@@ -581,8 +559,10 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
       },
     ],
     galleryImages: [
-      'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=800&q=80',
-      'https://images.unsplash.com/photo-1617469955236-c6b5eb5de5e1?w=800&q=80',
+      ...PPF_IMAGES['vkool-ppf'],
+      ...PPF_IMAGES['protec-ppf'],
+      ...PPF_IMAGES['teckwrap-ppf'],
+      ...PPF_IMAGES['gswf-ppf'],
     ],
   },
 
@@ -592,7 +572,7 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
     label: 'Wrap Đổi Màu',
     labelEn: 'Color Change Wrap',
     description: 'Thay đổi diện mạo xe hoàn toàn với decal đổi màu cao cấp — đa dạng bề mặt, giữ nguyên sơn gốc, có thể hoàn nguyên.',
-    bannerImage: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1400&q=80',
+    bannerImage: WRAP_IMAGES['vinyl-frog'][0],
     intro: `Wrap đổi màu cho phép thay đổi hoàn toàn diện mạo xe mà không cần sơn lại — sơn gốc được giữ nguyên 100% bên dưới. Đây là giải pháp được nhiều chủ xe lựa chọn khi muốn cá nhân hóa xe, thay đổi phong cách hoặc đơn giản là chán màu cũ mà không muốn mất đi màu sơn gốc.
 
 Chất lượng wrap phụ thuộc rất lớn vào tay nghề thợ thi công — một bộ wrap đẹp cần đường cắt sạch, không bong mép, không nhăn tại các góc cạnh phức tạp. Thợ wrap tại SaiGon AutoArt được đào tạo chuyên sâu và thực hành trên nhiều dòng xe khác nhau trước khi nhận xe khách.
@@ -612,9 +592,7 @@ Trước khi thi công, chúng tôi làm sạch toàn bộ bề mặt xe, kiểm
         id: 'vinyl-frog-kw-pro',
         brand: 'Vinyl Frog',
         name: 'Vinyl Frog KW PRO+',
-        image: wrap1,
-        imageBefore: wrap2,
-        imageAfter: wrap1,
+        images: WRAP_IMAGES['vinyl-frog'],
         description: 'Gói wrap tiêu chuẩn với độ sâu màu lôi cuốn, bề mặt mịn, độ bóng cao và khả năng chống bám bẩn tốt. Lớp keo bám tốt giúp hạn chế lỗi mép trong quá trình sử dụng.',
         highlight: 'Bảo hành 4 năm',
       },
@@ -622,9 +600,7 @@ Trước khi thi công, chúng tôi làm sạch toàn bộ bề mặt xe, kiểm
         id: 'teckwrap-kw-ultra',
         brand: 'TeckWrap',
         name: 'TeckWrap KW ULTRA',
-        image: wrap3,
-        imageBefore: wrap2,
-        imageAfter: wrap3,
+        images: WRAP_IMAGES['teckwrap-wrap'],
         description: 'Gói wrap cao cấp được lựa chọn nhiều nhất — màu sắc cao cấp, hiệu ứng nổi bật, ánh kim sâu, độ sâu màu rất cao và độ bền vượt trội.',
         highlight: 'Lựa chọn nhiều nhất',
       },
@@ -632,9 +608,7 @@ Trước khi thi công, chúng tôi làm sạch toàn bộ bề mặt xe, kiểm
         id: 'color-ppf-kw-signature',
         brand: 'Color PPF',
         name: 'Color PPF KW SIGNATURE',
-        image: wrap4,
-        imageBefore: wrap2,
-        imageAfter: wrap4,
+        images: WRAP_IMAGES['color-ppf'],
         description: 'Đỉnh cao của wrap đổi màu kết hợp bảo vệ sơn — PPF màu tự phục hồi vết xước, chống ố, chống bám bẩn. Tặng 2 lần phủ Ceramic bề mặt PPF + PPF bảo vệ nội thất, ưu đãi khi đặt lịch trước.',
         highlight: 'Đỉnh cao · Bảo hành 6 năm',
       },
@@ -645,22 +619,22 @@ Trước khi thi công, chúng tôi làm sạch toàn bộ bề mặt xe, kiểm
         id: 'vinyl-frog',
         name: 'Vinyl Frog',
         description: 'KW PRO+ · Bảo hành 4 năm',
-        image: wrap1,
-        imageAlt: 'Vinyl Frog wrap – ảnh minh họa',
+        image: WRAP_IMAGES['vinyl-frog'][0],
+        imageAlt: 'Vinyl Frog wrap – SaiGon AutoArt',
       },
       {
         id: 'teckwrap-wrap',
         name: 'TeckWrap',
         description: 'KW ULTRA · Bảo hành 5 năm',
-        image: wrap3,
-        imageAlt: 'TeckWrap wrap – ảnh minh họa',
+        image: WRAP_IMAGES['teckwrap-wrap'][0],
+        imageAlt: 'TeckWrap wrap – SaiGon AutoArt',
       },
       {
         id: 'color-ppf',
         name: 'Color PPF',
         description: 'KW SIGNATURE · Bảo hành 6 năm',
-        image: wrap4,
-        imageAlt: 'Color PPF wrap – ảnh minh họa',
+        image: WRAP_IMAGES['color-ppf'][0],
+        imageAlt: 'Color PPF wrap – SaiGon AutoArt',
       },
     ],
     priceTables: [
@@ -782,7 +756,11 @@ Trước khi thi công, chúng tôi làm sạch toàn bộ bề mặt xe, kiểm
         ],
       },
     ],
-    galleryImages: [wrap1, wrap3],
+    galleryImages: [
+      ...WRAP_IMAGES['vinyl-frog'],
+      ...WRAP_IMAGES['teckwrap-wrap'],
+      ...WRAP_IMAGES['color-ppf'],
+    ],
   },
 
   {

@@ -3,20 +3,12 @@
  * Thay ảnh thật: thay đường dẫn import tương ứng bên dưới.
  * Khi chưa có đơn giá, trường price để 'Liên hệ' (hoặc bỏ trống để tự động hiển thị Liên hệ).
  */
-import bannerImg from '../../assets/images/demo/cach-am/banner.jpg'
-import imgInterior from '../../assets/images/showcase/tint-2.jpg'
-import imgSprayClean from '../../assets/images/showcase/ppf-3.jpg'
-import imgGlass from '../../assets/images/showcase/tint-4.jpg'
-import imgDecon from '../../assets/images/showcase/tint-5.jpg'
-import imgPolish from '../../assets/images/showcase/tint-1.jpg'
-import imgUnderbody from '../../assets/images/showcase/tint-7.jpg'
-import imgFoamWash from '../../assets/images/showcase/ppf-1.jpg'
-import imgWaterBeads from '../../assets/images/showcase/ppf-4.jpg'
-import imgHeadlight from '../../assets/images/showcase/ppf-5.jpg'
-import imgFoamDetail from '../../assets/images/showcase/ppf-2.jpg'
+import { FOLDER_IMAGES } from './galleryImages'
+
+const DETAILING_IMAGES = FOLDER_IMAGES.detailing
 
 export const CARE_BANNER = {
-  image: bannerImg,
+  image: DETAILING_IMAGES['detailing-6'],
   imageAlt: 'Dịch vụ Detailing chăm sóc xe toàn diện – SaiGon AutoArt',
 }
 
@@ -31,7 +23,7 @@ export const CARE_STEPS = [
     title: 'Dọn nội thất chi tiết',
     description: 'Vệ sinh ghế, sàn, taplo, ron cửa; dưỡng và phục hồi da; khử mùi, khử khuẩn bằng máy ozone.',
     price: 'Liên hệ',
-    image: imgInterior,
+    image: DETAILING_IMAGES['detailing-7'],
     imageAlt: 'Dọn nội thất chi tiết – bước 1 gói Detailing',
   },
   {
@@ -41,7 +33,7 @@ export const CARE_STEPS = [
     title: 'Vệ sinh khoang máy',
     description: 'Làm sạch bụi bẩn, dầu mỡ và dưỡng các chi tiết trong khoang máy.',
     price: 'Liên hệ',
-    image: imgSprayClean,
+    image: DETAILING_IMAGES['detailing-4'],
     imageAlt: 'Vệ sinh khoang máy – bước 2 gói Detailing',
   },
   {
@@ -51,7 +43,7 @@ export const CARE_STEPS = [
     title: 'Tẩy ố kính',
     description: 'Loại bỏ vết ố nước, cặn khoáng, giúp kính trong và dễ quan sát.',
     price: 'Liên hệ',
-    image: imgGlass,
+    image: DETAILING_IMAGES['detailing-3'],
     imageAlt: 'Tẩy ố kính ô tô – bước 3 gói Detailing',
   },
   {
@@ -61,7 +53,7 @@ export const CARE_STEPS = [
     title: 'Tẩy nhựa đường',
     description: 'Làm sạch nhựa đường bám trên thân và gầm xe.',
     price: 'Liên hệ',
-    image: imgDecon,
+    image: DETAILING_IMAGES['detailing-8'],
     imageAlt: 'Tẩy nhựa đường thân và gầm xe – bước 4 gói Detailing',
   },
   {
@@ -71,7 +63,7 @@ export const CARE_STEPS = [
     title: 'Đánh bóng & hiệu chỉnh sơn',
     description: 'Xử lý xước xoáy, vết xước nhẹ, khôi phục độ bóng bề mặt sơn.',
     price: 'Liên hệ',
-    image: imgPolish,
+    image: DETAILING_IMAGES['detailing-6'],
     imageAlt: 'Đánh bóng hiệu chỉnh sơn – bước 5 gói Detailing',
   },
   {
@@ -81,7 +73,7 @@ export const CARE_STEPS = [
     title: 'Vệ sinh khoang điều hòa',
     description: 'Kiểm tra và vệ sinh bằng máy nội soi, giảm mùi hôi và bụi bẩn.',
     price: 'Liên hệ',
-    image: imgInterior,
+    image: DETAILING_IMAGES['detailing-5'],
     imageAlt: 'Vệ sinh khoang điều hòa bằng máy nội soi – bước 6 gói Detailing',
   },
   {
@@ -91,7 +83,7 @@ export const CARE_STEPS = [
     title: 'Rửa gầm chi tiết',
     description: 'Làm sạch gầm, hốc bánh, hệ thống treo.',
     price: 'Liên hệ',
-    image: imgUnderbody,
+    image: DETAILING_IMAGES['detailing-4'],
     imageAlt: 'Rửa gầm hốc bánh chi tiết – bước 7 gói Detailing',
   },
   {
@@ -101,13 +93,13 @@ export const CARE_STEPS = [
     title: 'Rửa xe chi tiết',
     description: 'Rửa nhiều công đoạn, làm sạch logo, khe kẽ, mâm và lốp.',
     price: 'Liên hệ',
-    image: imgFoamWash,
+    image: DETAILING_IMAGES['detailing-1'],
     imageAlt: 'Rửa xe chi tiết nhiều công đoạn – bước 8 gói Detailing',
   },
 ]
 
 /**
- * Dịch vụ Detailing làm riêng theo nhu cầu – 6 nhóm từ bảng dữ liệu gốc + 3 mục bổ sung phổ biến.
+ * Dịch vụ Detailing làm riêng theo nhu cầu – xếp theo thứ tự ảnh đánh số 1–8.
  */
 export const CARE_INDIVIDUAL_SERVICES = [
   {
@@ -115,7 +107,7 @@ export const CARE_INDIVIDUAL_SERVICES = [
     category: 'Chăm sóc ngoại thất',
     detail: 'Tẩy nhiễm bề mặt, làm sạch mâm lốp, chrome và các khe kẽ',
     price: 'Liên hệ',
-    image: imgUnderbody,
+    image: DETAILING_IMAGES['detailing-1'],
     imageAlt: 'Chăm sóc ngoại thất, làm sạch mâm lốp và khe kẽ',
   },
   {
@@ -123,7 +115,7 @@ export const CARE_INDIVIDUAL_SERVICES = [
     category: 'Phục hồi & bảo vệ sơn',
     detail: 'Đánh bóng, xử lý xước, phủ Ceramic hoặc Graphene, dưỡng nhựa ngoài',
     price: 'Liên hệ',
-    image: imgWaterBeads,
+    image: DETAILING_IMAGES['detailing-2'],
     imageAlt: 'Phục hồi và bảo vệ sơn bằng Ceramic hoặc Graphene',
   },
   {
@@ -131,23 +123,15 @@ export const CARE_INDIVIDUAL_SERVICES = [
     category: 'Chăm sóc kính & đèn',
     detail: 'Tẩy ố, đánh bóng, phủ chống bám nước kính; phục hồi đèn mờ, ố vàng',
     price: 'Liên hệ',
-    image: imgHeadlight,
+    image: DETAILING_IMAGES['detailing-3'],
     imageAlt: 'Chăm sóc kính và phục hồi đèn pha ô tô',
-  },
-  {
-    id: 'cham-soc-phuc-hoi-noi-that',
-    category: 'Chăm sóc & phục hồi nội thất',
-    detail: 'Giặt ghế, trần, thảm; dưỡng và phục hồi da, nhựa; khử mùi, khử khuẩn',
-    price: 'Liên hệ',
-    image: imgInterior,
-    imageAlt: 'Giặt ghế, dưỡng da và vệ sinh nội thất ô tô',
   },
   {
     id: 'khoang-may-gam-xe',
     category: 'Khoang máy & gầm xe',
     detail: 'Vệ sinh khoang máy, gầm, phanh, hệ thống treo; phủ bảo vệ gầm',
     price: 'Liên hệ',
-    image: imgDecon,
+    image: DETAILING_IMAGES['detailing-4'],
     imageAlt: 'Vệ sinh khoang máy, gầm xe và phủ bảo vệ gầm',
   },
   {
@@ -155,7 +139,7 @@ export const CARE_INDIVIDUAL_SERVICES = [
     category: 'Hệ thống điều hòa',
     detail: 'Vệ sinh dàn lạnh, cửa gió, thay hoặc vệ sinh lọc gió cabin, khử mùi',
     price: 'Liên hệ',
-    image: imgFoamDetail,
+    image: DETAILING_IMAGES['detailing-5'],
     imageAlt: 'Vệ sinh hệ thống điều hòa và cửa gió điều hòa',
   },
   {
@@ -163,15 +147,23 @@ export const CARE_INDIVIDUAL_SERVICES = [
     category: 'Đánh bóng & hiệu chỉnh sơn',
     detail: 'Loại bỏ xước xoáy, vết xước mịn, phục hồi độ bóng và màu sắc nguyên bản của sơn',
     price: 'Liên hệ',
-    image: imgPolish,
+    image: DETAILING_IMAGES['detailing-6'],
     imageAlt: 'Đánh bóng và hiệu chỉnh bề mặt sơn chuyên sâu',
+  },
+  {
+    id: 'cham-soc-phuc-hoi-noi-that',
+    category: 'Chăm sóc & phục hồi nội thất',
+    detail: 'Giặt ghế, trần, thảm; dưỡng và phục hồi da, nhựa; khử mùi, khử khuẩn',
+    price: 'Liên hệ',
+    image: DETAILING_IMAGES['detailing-7'],
+    imageAlt: 'Giặt ghế, dưỡng da và vệ sinh nội thất ô tô',
   },
   {
     id: 'tay-nhua-duong-bui-sat',
     category: 'Tẩy nhựa đường & bụi sắt',
     detail: 'Dung dịch chuyên dụng loại bỏ nhựa đường, bụi phanh và bụi sắt bám trên thân xe, vành mâm',
     price: 'Liên hệ',
-    image: imgSprayClean,
+    image: DETAILING_IMAGES['detailing-8'],
     imageAlt: 'Tẩy nhựa đường và bụi sắt trên thân xe',
   },
 ]

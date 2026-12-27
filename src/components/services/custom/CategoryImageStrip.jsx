@@ -8,13 +8,13 @@
  *   title?: string                – tiêu đề nhóm (H3)
  *
  * Layout: 5 cột desktop, 4 laptop, 3 tablet, 2 mobile.
- * Mỗi card có slider 3 ảnh tự chạy lặp lại + chấm chuyển ảnh thủ công.
+ * Mỗi card có slider 3 ảnh tự chạy lặp lại + nút mũi tên < > chuyển ảnh thủ công.
  * Tên hạng mục và mô tả LUÔN hiển thị đầy đủ.
  * Hỗ trợ bàn phím (Tab, Enter, Space) và aria đầy đủ.
  */
 import { useState, useEffect, useId } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import DemoBadge from './DemoBadge'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { CATEGORY_CARD_IMAGES } from '../../../data/services/galleryImages'
 
 const slideVariants = {
@@ -37,6 +37,16 @@ function CategoryCard({ cat, isActive, onToggle }) {
     }, 3800)
     return () => clearInterval(timer)
   }, [images.length, paused])
+
+  const goPrev = () => {
+    if (images.length <= 1) return
+    setIndex((prev) => (prev - 1 + images.length) % images.length)
+  }
+
+  const goNext = () => {
+    if (images.length <= 1) return
+    setIndex((prev) => (prev + 1) % images.length)
+  }
 
   return (
     <div
@@ -87,29 +97,36 @@ function CategoryCard({ cat, isActive, onToggle }) {
           />
         </button>
 
-        {/* Demo badge góc trên trái */}
-        <div className="absolute top-1.5 left-1.5 z-10 pointer-events-none">
-          <DemoBadge variant="image" />
-        </div>
-
-        {/* Chấm chuyển ảnh */}
+        {/* Nút chuyển ảnh */}
         {images.length > 1 && (
-          <div className="absolute bottom-2.5 left-0 right-0 z-20 flex justify-center gap-1.5">
-            {images.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Xem ảnh ${i + 1} của ${cat.name}`}
-                aria-current={i === index}
-                className="w-2 h-2 rounded-full transition-all duration-300 cursor-pointer"
-                style={{
-                  background: i === index ? '#D71920' : 'rgba(255,255,255,0.75)',
-                  transform: i === index ? 'scale(1.25)' : 'scale(1)',
-                }}
-              />
-            ))}
-          </div>
+          <>
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label={`Ảnh trước của ${cat.name}`}
+              className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 flex items-center justify-center rounded-full transition-colors duration-200 cursor-pointer"
+              style={{
+                background: 'rgba(0,0,0,0.55)',
+                color: '#fff',
+                border: '1px solid rgba(255,255,255,0.3)',
+              }}
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label={`Ảnh tiếp theo của ${cat.name}`}
+              className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 flex items-center justify-center rounded-full transition-colors duration-200 cursor-pointer"
+              style={{
+                background: 'rgba(0,0,0,0.55)',
+                color: '#fff',
+                border: '1px solid rgba(255,255,255,0.3)',
+              }}
+            >
+              <ChevronRight size={18} />
+            </button>
+          </>
         )}
       </div>
 

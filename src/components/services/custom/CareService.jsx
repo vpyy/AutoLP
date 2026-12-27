@@ -200,7 +200,7 @@ export default function CareService({ service }) {
             className="mb-8"
           />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
-            {CARE_INDIVIDUAL_SERVICES.map((item) => {
+            {CARE_INDIVIDUAL_SERVICES.map((item, idx) => {
               const isSelected = selectedCategory === item.category
               return (
                 <div
@@ -222,12 +222,26 @@ export default function CareService({ service }) {
                   }}
                 >
                   <div className="relative overflow-hidden aspect-[4/3]">
-                    <img
-                      src={item.image}
-                      alt={item.imageAlt}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.imageAlt}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    ) : (
+                      <div
+                        className="w-full h-full flex flex-col items-center justify-center gap-1"
+                        style={{ background: '#ECECEC', color: '#8A8A8A' }}
+                        role="img"
+                        aria-label={`${item.category} – ảnh đang cập nhật`}
+                      >
+                        <span className="font-display font-bold text-[11px] tracking-widest uppercase">
+                          Ảnh đang cập nhật
+                        </span>
+                        <span className="text-[11px]">#{String(idx + 1).padStart(2, '0')}</span>
+                      </div>
+                    )}
                   </div>
                   <div className="flex flex-col flex-1 p-3.5 md:p-4">
                     <h3 className="font-display font-bold text-[#141414] text-sm md:text-base leading-snug mb-1.5">
@@ -295,7 +309,7 @@ export default function CareService({ service }) {
         </motion.section>
 
         {/* 5. Video thực tế */}
-        <ServiceVideos />
+        <ServiceVideos serviceId={service.id} />
 
         {/* 6. CTA */}
         <ServiceCTA serviceLabel={service.label} />

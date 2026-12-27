@@ -282,7 +282,7 @@ export default function ServiceContent({ service }) {
         </motion.div>
 
         {/* D2. Video thực tế */}
-        <ServiceVideos />
+        <ServiceVideos serviceId={service.id} />
 
         {/* E. CTA */}
         <motion.div

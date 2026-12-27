@@ -200,7 +200,7 @@ export default function AccessoriesService({ service }) {
         </motion.div>
 
         {/* D. Video thực tế */}
-        <ServiceVideos />
+        <ServiceVideos serviceId={service.id} />
 
         {/* E. CTA */}
         <ServiceCTA serviceLabel={service.label} />

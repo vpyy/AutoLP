@@ -1,10 +1,14 @@
 /**
- * ServiceVideos – section "Video thực tế" (nhúng Facebook) đặt ngay dưới bảng giá.
- * Dữ liệu video: src/data/videos.js
+ * ServiceVideos – section "Video thực tế" (nhúng Facebook) ở cuối mỗi tab dịch vụ.
+ * Mỗi tab lấy 4 embed riêng từ src/data/videos.js theo serviceId.
  */
 import { motion } from 'framer-motion'
 import SectionTitle from '../common/SectionTitle'
-import { SERVICE_VIDEOS } from '../../data/videos'
+import { SERVICE_VIDEOS_BY_SERVICE } from '../../data/videos'
+
+const FRAME_WIDTH = 230
+// Cùng tỉ lệ khung reel dọc 267×476 để reel và bài đăng có kích thước đồng nhất
+const FRAME_HEIGHT = 410
 
 const fadeUp = {
   initial: { opacity: 0, y: 28 },
@@ -14,13 +18,17 @@ const fadeUp = {
 }
 
 function VideoEmbed({ video }) {
+  const scale = FRAME_WIDTH / video.width
+
   return (
     <div
-      className="mx-auto w-full max-w-[320px] overflow-hidden"
+      className="overflow-hidden"
       style={{
-        aspectRatio: `${video.width} / ${video.height}`,
+        width: FRAME_WIDTH,
+        maxWidth: '100%',
+        height: FRAME_HEIGHT,
         border: '1px solid #141414',
-        background: '#F5F5F5',
+        background: '#FFFFFF',
       }}
     >
       <iframe
@@ -28,20 +36,28 @@ function VideoEmbed({ video }) {
         title={video.title}
         width={video.width}
         height={video.height}
-        className="block w-full h-full"
-        style={{ border: 'none', overflow: 'hidden' }}
         scrolling="no"
         frameBorder="0"
         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
         allowFullScreen
         loading="lazy"
+        style={{
+          border: 'none',
+          overflow: 'hidden',
+          display: 'block',
+          width: video.width,
+          height: video.height,
+          transform: `scale(${scale})`,
+          transformOrigin: 'top left',
+        }}
       />
     </div>
   )
 }
 
-export default function ServiceVideos({ videos = SERVICE_VIDEOS }) {
-  if (!videos?.length) return null
+export default function ServiceVideos({ serviceId, videos }) {
+  const items = videos ?? SERVICE_VIDEOS_BY_SERVICE[serviceId] ?? []
+  if (!items.length) return null
 
   return (
     <motion.section {...fadeUp} aria-label="Video thực tế SaiGon AutoArt">
@@ -53,8 +69,8 @@ export default function ServiceVideos({ videos = SERVICE_VIDEOS }) {
         className="mb-8"
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {videos.map((video) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start justify-items-center max-w-[1040px] mx-auto">
+        {items.map((video) => (
           <VideoEmbed key={video.id} video={video} />
         ))}
       </div>

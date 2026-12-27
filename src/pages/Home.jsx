@@ -26,9 +26,11 @@ import mainhomeImg from "../assets/images/demo/home/mainhome.jpg";
 import home1Img from "../assets/images/demo/home/home1.png";
 import home2Img from "../assets/images/demo/home/home2.jpg";
 import home3Img from "../assets/images/demo/home/home3.jpg";
-import decalMainImg from "../assets/images/demo/ngoai-that/den-do.jpg";
-import decalWrapImg from "../assets/images/demo/ngoai-that/banner.jpg";
-import decalRoofImg from "../assets/images/demo/man-hinh/do-den.jpg";
+import { FOLDER_IMAGES } from "../data/services/galleryImages";
+
+const decalMainImg = FOLDER_IMAGES.wrap["ddm-vnill4"];
+const decalWrapImg = FOLDER_IMAGES.audio["loa1"];
+const decalRoofImg = FOLDER_IMAGES.ppf["ppf-vkool2"];
 
 // ── Images ────────────────────────────────────────────────────────────────────
 const ABOUT_MAIN = mainhomeImg;

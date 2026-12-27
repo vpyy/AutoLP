@@ -1,6 +1,6 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ZoomIn } from 'lucide-react'
+import { ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
 import SeoHead from '../components/common/SeoHead'
 import PageBanner from '../components/common/PageBanner'
 import BrandMarquee from '../components/common/BrandMarquee'
@@ -50,9 +50,15 @@ function GalleryItem({ item, index, onClick }) {
   )
 }
 
+const PAGE_SIZE = 10
+// Luôn bắt đầu chu kỳ kích thước ở đầu mỗi trang để lưới 10 ảnh lấp kín 4 hàng, không hở ô
+const SIZE_PATTERN = ['wide', 'normal', 'tall', 'wide', 'normal']
+
 export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState('all')
+  const [page, setPage] = useState(1)
   const [lightboxIndex, setLightboxIndex]   = useState(null)
+  const gridRef = useRef(null)
 
   const filtered = useMemo(
     () => activeCategory === 'all'
@@ -61,8 +67,26 @@ export default function Gallery() {
     [activeCategory]
   )
 
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+  const currentPage = Math.min(page, totalPages)
+  const startIndex = (currentPage - 1) * PAGE_SIZE
+  const paged = filtered
+    .slice(startIndex, startIndex + PAGE_SIZE)
+    .map((item, i) => ({ ...item, size: SIZE_PATTERN[i % SIZE_PATTERN.length] }))
+
+  const handleCategory = (id) => {
+    setActiveCategory(id)
+    setPage(1)
+  }
+
+  const goToPage = (nextPage) => {
+    if (nextPage === currentPage || nextPage < 1 || nextPage > totalPages) return
+    setPage(nextPage)
+    gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   const handleOpen = (item) => {
-    setLightboxIndex(filtered.indexOf(item))
+    setLightboxIndex(filtered.findIndex((g) => g.id === item.id))
   }
 
   return (
@@ -92,7 +116,7 @@ export default function Gallery() {
               return (
                 <button
                   key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
+                  onClick={() => handleCategory(cat.id)}
                   aria-pressed={isActive}
                   className={`font-display font-semibold text-sm tracking-widest uppercase px-6 py-3 cursor-pointer filter-btn ${
                     isActive ? 'filter-btn-active' : ''
@@ -119,28 +143,91 @@ export default function Gallery() {
           `}</style>
 
           {/* Grid */}
-          <motion.div
-            layout
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 overflow-hidden"
-            style={{ gridAutoRows: '220px', gridAutoFlow: 'dense', border: '1px solid #141414' }}
-          >
-            <AnimatePresence mode="popLayout">
-              {filtered.map((item, i) => (
-                <GalleryItem
-                  key={item.id}
-                  item={item}
-                  index={i}
-                  onClick={handleOpen}
-                />
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          <div ref={gridRef} style={{ scrollMarginTop: '110px' }}>
+            <motion.div
+              layout
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 overflow-hidden"
+              style={{ gridAutoRows: '220px', gridAutoFlow: 'dense', border: '1px solid #141414' }}
+            >
+              <AnimatePresence mode="popLayout">
+                {paged.map((item, i) => (
+                  <GalleryItem
+                    key={item.id}
+                    item={item}
+                    index={i}
+                    onClick={handleOpen}
+                  />
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          </div>
 
           {filtered.length === 0 && (
             <div className="py-20 text-center" style={{ color: '#4A4A4A' }}>
               <p className="font-display font-semibold text-lg">Chưa có hình ảnh cho hạng mục này.</p>
               <p className="text-sm mt-2">Vui lòng quay lại sau.</p>
             </div>
+          )}
+
+          {totalPages > 1 && (
+            <nav
+              aria-label="Phân trang thư viện"
+              className="mt-8 flex flex-col items-center gap-3"
+            >
+              <div className="flex items-center justify-center gap-2 flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => goToPage(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  aria-label="Trang trước"
+                  className="w-10 h-10 flex items-center justify-center cursor-pointer transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
+                  style={{
+                    background: '#FFFFFF',
+                    color: '#141414',
+                    border: '1px solid #141414',
+                  }}
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => {
+                  const isCurrent = n === currentPage
+                  return (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => goToPage(n)}
+                      aria-label={`Trang ${n}`}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      className="w-10 h-10 font-display font-semibold text-sm cursor-pointer transition-colors duration-200"
+                      style={{
+                        background: isCurrent ? '#D71920' : '#FFFFFF',
+                        color: isCurrent ? '#FFFFFF' : '#141414',
+                        border: isCurrent ? '1px solid #D71920' : '1px solid #141414',
+                      }}
+                    >
+                      {n}
+                    </button>
+                  )
+                })}
+                <button
+                  type="button"
+                  onClick={() => goToPage(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  aria-label="Trang sau"
+                  className="w-10 h-10 flex items-center justify-center cursor-pointer transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
+                  style={{
+                    background: '#FFFFFF',
+                    color: '#141414',
+                    border: '1px solid #141414',
+                  }}
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+              <p className="text-xs m-0" style={{ color: '#4A4A4A' }}>
+                Trang {currentPage}/{totalPages} · Hiển thị {startIndex + 1}–{Math.min(startIndex + PAGE_SIZE, filtered.length)} trong {filtered.length} ảnh
+              </p>
+            </nav>
           )}
 
           <div style={{ paddingTop: '1.5rem' }}>

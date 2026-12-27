@@ -349,7 +349,7 @@ export default function InteriorService({ service }) {
         </motion.div>
 
         {/* H. Video thực tế */}
-        <ServiceVideos />
+        <ServiceVideos serviceId={service.id} />
 
         {/* I. CTA */}
         <ServiceCTA serviceLabel={service.label} />

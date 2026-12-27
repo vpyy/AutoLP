@@ -1,18 +1,24 @@
 /**
  * ProductCard – displays a single product/brand within a service tab.
- * Before/After images slide smoothly at the same speed.
+ * Supports multiple images with prev/next arrows and auto-advance.
  */
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useEffect } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 export default function ProductCard({ product, index = 0 }) {
   const [imageIndex, setImageIndex] = useState(0)
   const [direction, setDirection] = useState(1)
 
-  const images = [
-    { src: product.imageBefore || product.imageAfter, label: 'Trước' },
-    { src: product.imageAfter, label: 'Sau' },
-  ].filter(img => img.src)
+  const images = (product.images?.length
+    ? product.images
+    : [product.imageBefore, product.imageAfter, product.image]
+  ).filter(Boolean)
+
+  useEffect(() => {
+    setImageIndex(0)
+    setDirection(1)
+  }, [product.id])
 
   // Automatically switch image every 10 seconds
   useEffect(() => {
@@ -24,7 +30,7 @@ export default function ProductCard({ product, index = 0 }) {
     }, 10000)
 
     return () => clearInterval(interval)
-  }, [images.length])
+  }, [images.length, product.id])
 
   const handleImageChange = (newIndex) => {
     if (newIndex === imageIndex) return
@@ -33,9 +39,20 @@ export default function ProductCard({ product, index = 0 }) {
     setImageIndex(newIndex)
   }
 
+  const goPrev = () => {
+    if (images.length <= 1) return
+    setDirection(-1)
+    setImageIndex(prev => (prev - 1 + images.length) % images.length)
+  }
+
+  const goNext = () => {
+    if (images.length <= 1) return
+    setDirection(1)
+    setImageIndex(prev => (prev + 1) % images.length)
+  }
+
   const currentImage = images[imageIndex]
 
-  // Both images use exactly the same movement distance and duration
   const slideVariants = {
     enter: (dir) => ({
       x: dir > 0 ? '100%' : '-100%',
@@ -61,9 +78,9 @@ export default function ProductCard({ product, index = 0 }) {
       <div className="relative overflow-hidden aspect-[4/3]">
         <AnimatePresence mode="sync" custom={direction}>
           <motion.img
-            key={imageIndex}
-            src={currentImage?.src}
-            alt={`${product.brand} – ${product.name} ${currentImage?.label || ''}`}
+            key={`${product.id}-${imageIndex}`}
+            src={currentImage}
+            alt={`${product.brand} – ${product.name}`}
             loading="lazy"
             custom={direction}
             variants={slideVariants}
@@ -98,26 +115,36 @@ export default function ProductCard({ product, index = 0 }) {
           </span>
         )}
 
-        {/* Before/After Tags */}
+        {/* Prev / Next arrows */}
         {images.length > 1 && (
-          <div className="absolute bottom-3 left-3 right-3 flex gap-2 z-10">
-            {images.map((img, idx) => (
-              <button
-                key={idx}
-                onClick={() => handleImageChange(idx)}
-                className="product-view-btn text-xs font-display font-semibold tracking-wider uppercase px-2.5 py-1.5"
-                style={{
-                  background: idx === imageIndex ? '#D71920' : 'rgba(0,0,0,0.6)',
-                  color: '#fff',
-                  border: idx === imageIndex
-                    ? '1px solid #D71920'
-                    : '1px solid rgba(255,255,255,0.3)',
-                }}
-              >
-                {img.label}
-              </button>
-            ))}
-          </div>
+          <>
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label={`Ảnh trước – ${product.name}`}
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center rounded-full transition-colors duration-200"
+              style={{
+                background: 'rgba(0,0,0,0.55)',
+                color: '#fff',
+                border: '1px solid rgba(255,255,255,0.3)',
+              }}
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label={`Ảnh tiếp theo – ${product.name}`}
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center rounded-full transition-colors duration-200"
+              style={{
+                background: 'rgba(0,0,0,0.55)',
+                color: '#fff',
+                border: '1px solid rgba(255,255,255,0.3)',
+              }}
+            >
+              <ChevronRight size={20} />
+            </button>
+          </>
         )}
       </div>
 
