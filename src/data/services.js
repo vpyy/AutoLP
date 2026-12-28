@@ -14,6 +14,62 @@ const PRICE_NOTE = 'Giá phụ thuộc vào dòng xe, tình trạng thực tế 
 
 export const SERVICE_TABS = [
   {
+    id: 'am-thanh',
+    slug: 'am-thanh',
+    label: 'Âm Thanh Ô Tô',
+    labelEn: 'Car Audio',
+    description: 'Nâng cấp hệ thống âm thanh xe với loa, subwoofer và ampli từ các thương hiệu hi-fi hàng đầu — thi công chuẩn, không ảnh hưởng điện gốc.',
+    bannerImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1400&q=80',
+    intro: `Âm thanh ô tô là hạng mục đòi hỏi kỹ thuật cao và kinh nghiệm thực tế — một bộ loa tốt lắp đặt sai cách sẽ cho ra âm thanh tệ hơn loa gốc. Tại SaiGon AutoArt, chúng tôi không chỉ bán và lắp sản phẩm — chúng tôi tư vấn hệ thống phù hợp với không gian nội thất thực tế của từng xe, sở thích âm nhạc và ngân sách của từng khách hàng.
+
+Toàn bộ công đoạn đấu nối điện đều sử dụng dây đúng tiết diện, cầu chì bảo vệ đúng vị trí và không cắt bỏ hay can thiệp không cần thiết vào hệ thống điện gốc của xe. Sau khi lắp đặt, kỹ thuật viên căn chỉnh (tune) hệ thống để âm thanh cân bằng và phù hợp với không gian cụ thể của xe — không phải lắp xong là xong.
+
+Chúng tôi sử dụng thiết bị đo âm thanh thực tế để kiểm tra sau khi hoàn thiện, đảm bảo kết quả đúng với kỳ vọng trước khi bàn giao xe.`,
+    benefits: [
+      'Tư vấn hệ thống thực tế — không đẩy sản phẩm đắt hơn nhu cầu',
+      'Đấu nối điện an toàn, không ảnh hưởng hệ thống điện gốc',
+      'Căn chỉnh (tune) hệ thống sau lắp đặt, không lắp là xong',
+      'Kiểm tra bằng thiết bị đo âm thanh trước bàn giao',
+      'Đa dạng thương hiệu từ phổ thông đến hi-fi cao cấp',
+      'Bảo hành sản phẩm và công lắp đặt rõ ràng',
+    ],
+    target: 'Phù hợp cho người yêu âm nhạc, xe có hệ thống âm thanh gốc yếu, hoặc muốn nâng cấp trải nghiệm giải trí trên xe.',
+    products: [
+      {
+        id: 'speakers',
+        brand: 'Loa',
+        name: 'Loa Component / Coaxial',
+        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75',
+        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
+        imageAfter: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75',
+        description: 'Loa component và coaxial từ JL Audio, Focal, Alpine, Hertz, Morel — đa dạng mức giá, tư vấn chọn theo không gian xe và phong cách âm nhạc thực tế của khách.',
+        highlight: 'Đa dạng thương hiệu',
+      },
+      {
+        id: 'subwoofer',
+        brand: 'Subwoofer & Ampli',
+        name: 'Sub, Ampli & DSP',
+        image: 'https://images.unsplash.com/photo-1565689157206-0fddef7589a2?w=600&q=75',
+        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
+        imageAfter: 'https://images.unsplash.com/photo-1565689157206-0fddef7589a2?w=600&q=75',
+        description: 'Subwoofer và ampli JL Audio, Rockford Fosgate, Helix — bass mạnh mẽ, không ù. DSP (bộ xử lý tín hiệu số) giúp căn chỉnh âm thanh chính xác trong không gian cabin.',
+        highlight: 'Bass chất, căn chỉnh chuẩn',
+      },
+    ],
+    priceNote: PRICE_NOTE,
+    prices: [
+      { item: 'Nâng cấp loa cơ bản (thay loa 4 cánh cửa)', price: 'Liên hệ' },
+      { item: 'Hệ thống loa component hi-fi', price: 'Liên hệ' },
+      { item: 'Thêm subwoofer + ampli', price: 'Liên hệ' },
+      { item: 'Hệ thống hi-fi đầy đủ (loa + sub + ampli + DSP)', price: 'Liên hệ' },
+    ],
+    galleryImages: [
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80',
+      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80',
+    ],
+  },
+
+  {
     id: 'phim-cach-nhiet',
     slug: 'phim-cach-nhiet',
     label: 'Phim Cách Nhiệt',
@@ -764,58 +820,136 @@ Trước khi thi công, chúng tôi làm sạch toàn bộ bề mặt xe, kiểm
   },
 
   {
-    id: 'am-thanh',
-    slug: 'am-thanh',
-    label: 'Âm Thanh Ô Tô',
-    labelEn: 'Car Audio',
-    description: 'Nâng cấp hệ thống âm thanh xe với loa, subwoofer và ampli từ các thương hiệu hi-fi hàng đầu — thi công chuẩn, không ảnh hưởng điện gốc.',
-    bannerImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1400&q=80',
-    intro: `Âm thanh ô tô là hạng mục đòi hỏi kỹ thuật cao và kinh nghiệm thực tế — một bộ loa tốt lắp đặt sai cách sẽ cho ra âm thanh tệ hơn loa gốc. Tại SaiGon AutoArt, chúng tôi không chỉ bán và lắp sản phẩm — chúng tôi tư vấn hệ thống phù hợp với không gian nội thất thực tế của từng xe, sở thích âm nhạc và ngân sách của từng khách hàng.
+    id: 'man-hinh',
+    slug: 'man-hinh',
+    label: 'Phụ Kiện & Thiết Bị',
+    labelEn: 'Screen & Devices',
+    description: 'Nâng cấp màn hình Android, camera hành trình và Android Box — lắp đặt chính xác, không ảnh hưởng điện gốc, bảo hành rõ ràng.',
+    bannerImage: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1400&q=80',
+    intro: `Màn hình và thiết bị công nghệ trên xe là hạng mục có nhiều lựa chọn trên thị trường — từ hàng Trung Quốc giá rẻ đến các thương hiệu chính hãng với bảo hành đầy đủ. Khác biệt lớn nhất không chỉ nằm ở chất lượng sản phẩm mà còn ở chất lượng lắp đặt: đấu dây sai có thể làm cháy cầu chì, mất tính năng an toàn xe hoặc gây lỗi hệ thống CAN bus trên xe hiện đại.
 
-Toàn bộ công đoạn đấu nối điện đều sử dụng dây đúng tiết diện, cầu chì bảo vệ đúng vị trí và không cắt bỏ hay can thiệp không cần thiết vào hệ thống điện gốc của xe. Sau khi lắp đặt, kỹ thuật viên căn chỉnh (tune) hệ thống để âm thanh cân bằng và phù hợp với không gian cụ thể của xe — không phải lắp xong là xong.
+Tại SaiGon AutoArt, chúng tôi chỉ sử dụng thiết bị được thiết kế riêng cho từng dòng xe — không dùng adapter chung chung. Mỗi kết nối đều được kiểm tra chức năng đầy đủ sau lắp đặt: tín hiệu lùi xe, cảm biến đỗ xe, kết nối điều hướng vô lăng, âm lượng đúng nguồn.
 
-Chúng tôi sử dụng thiết bị đo âm thanh thực tế để kiểm tra sau khi hoàn thiện, đảm bảo kết quả đúng với kỳ vọng trước khi bàn giao xe.`,
+Với camera hành trình, chúng tôi đi dây ẩn hoàn toàn trong trần xe và cột — không để dây lộ ra ngoài, không dán băng dính lên kính lái. Kết quả trông như xe xuất xưởng từ nhà máy với camera tích hợp sẵn.`,
     benefits: [
-      'Tư vấn hệ thống thực tế — không đẩy sản phẩm đắt hơn nhu cầu',
-      'Đấu nối điện an toàn, không ảnh hưởng hệ thống điện gốc',
-      'Căn chỉnh (tune) hệ thống sau lắp đặt, không lắp là xong',
-      'Kiểm tra bằng thiết bị đo âm thanh trước bàn giao',
-      'Đa dạng thương hiệu từ phổ thông đến hi-fi cao cấp',
-      'Bảo hành sản phẩm và công lắp đặt rõ ràng',
+      'Thiết bị thiết kế riêng từng dòng xe — không dùng adapter chung',
+      'Kiểm tra đầy đủ tất cả chức năng sau lắp đặt trước khi bàn giao',
+      'Dây điện đi ẩn trong trần và cột — không có dây lộ, không dán băng dính',
+      'Giữ nguyên tính năng an toàn gốc: airbag, ABS, cảnh báo làn đường',
+      'Hỗ trợ cài đặt và hướng dẫn sử dụng tại chỗ',
+      'Bảo hành sản phẩm và công lắp đặt, hỗ trợ từ xa nếu có lỗi phần mềm',
     ],
-    target: 'Phù hợp cho người yêu âm nhạc, xe có hệ thống âm thanh gốc yếu, hoặc muốn nâng cấp trải nghiệm giải trí trên xe.',
+    target: 'Phù hợp cho xe chưa có màn hình hiện đại, xe muốn nâng cấp giải trí hoặc tăng cường an toàn với camera hành trình chất lượng cao.',
     products: [
       {
-        id: 'speakers',
-        brand: 'Loa',
-        name: 'Loa Component / Coaxial',
-        image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75',
+        id: 'man-hinh-android',
+        brand: 'Màn Hình Android',
+        name: 'Màn hình Android theo xe',
+        image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=75',
         imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75',
-        description: 'Loa component và coaxial từ JL Audio, Focal, Alpine, Hertz, Morel — đa dạng mức giá, tư vấn chọn theo không gian xe và phong cách âm nhạc thực tế của khách.',
-        highlight: 'Đa dạng thương hiệu',
+        imageAfter: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=75',
+        description: 'Màn hình Android thiết kế riêng từng dòng xe — giao diện khớp với thiết kế nội thất gốc, tích hợp Apple CarPlay và Android Auto không dây, giữ nguyên điều hướng vô lăng và cảm biến gốc.',
+        highlight: 'Thiết kế theo từng xe',
       },
       {
-        id: 'subwoofer',
-        brand: 'Subwoofer & Ampli',
-        name: 'Sub, Ampli & DSP',
+        id: 'camera-hanh-trinh',
+        brand: 'Camera Hành Trình',
+        name: 'Camera hành trình 4K',
         image: 'https://images.unsplash.com/photo-1565689157206-0fddef7589a2?w=600&q=75',
         imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
         imageAfter: 'https://images.unsplash.com/photo-1565689157206-0fddef7589a2?w=600&q=75',
-        description: 'Subwoofer và ampli JL Audio, Rockford Fosgate, Helix — bass mạnh mẽ, không ù. DSP (bộ xử lý tín hiệu số) giúp căn chỉnh âm thanh chính xác trong không gian cabin.',
-        highlight: 'Bass chất, căn chỉnh chuẩn',
+        description: 'Camera Viofo, BlackVue, Garmin — độ phân giải 4K, có GPS và cảnh báo tốc độ. Dây điện đi ẩn hoàn toàn, không lộ trên kính. Lắp đặt đúng vị trí góc quay tối ưu theo từng xe.',
+        highlight: 'Dây ẩn hoàn toàn',
+      },
+      {
+        id: 'android-box',
+        brand: 'Android Box',
+        name: 'Android Box cho xe',
+        image: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
+        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
+        imageAfter: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
+        description: 'Android Box tích hợp vào màn hình gốc — bổ sung YouTube, Maps, nhạc streaming mà không cần thay màn hình. Giữ nguyên toàn bộ giao diện và tính năng gốc của xe.',
+        highlight: 'Giữ màn hình & tính năng gốc',
       },
     ],
     priceNote: PRICE_NOTE,
     prices: [
-      { item: 'Nâng cấp loa cơ bản (thay loa 4 cánh cửa)', price: 'Liên hệ' },
-      { item: 'Hệ thống loa component hi-fi', price: 'Liên hệ' },
-      { item: 'Thêm subwoofer + ampli', price: 'Liên hệ' },
-      { item: 'Hệ thống hi-fi đầy đủ (loa + sub + ampli + DSP)', price: 'Liên hệ' },
+      { item: 'Màn hình Android (màn + công lắp)', price: 'Liên hệ' },
+      { item: 'Camera hành trình 1 kênh (đi dây ẩn)', price: 'Liên hệ' },
+      { item: 'Camera hành trình 2 kênh trước + sau (đi dây ẩn)', price: 'Liên hệ' },
+      { item: 'Android Box (thiết bị + lắp đặt)', price: 'Liên hệ' },
     ],
     galleryImages: [
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80',
-      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80',
+      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80',
+      'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=800&q=80',
+    ],
+  },
+
+  {
+    id: 'cach-am',
+    slug: 'cach-am',
+    label: 'Detailing',
+    labelEn: 'Detailing & Ceramic Coating',
+    description: 'Làm mới và bảo vệ xe toàn diện với gói Detailing chi tiết 8 bước hoặc các hạng mục vệ sinh, phục hồi làm riêng theo nhu cầu.',
+    bannerImage: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1400&q=80',
+    intro: `Detailing không đơn thuần là rửa xe — đó là quy trình làm sạch, phục hồi và bảo vệ xe toàn diện từ cabin, khoang máy, kính xe, điều hòa cho đến bề mặt sơn và gầm xe.
+
+Gói Detailing chi tiết 8 bước tại SaiGon AutoArt thực hiện đầy đủ: dọn nội thất chi tiết kết hợp dưỡng da và khử khuẩn Ozone, vệ sinh khoang máy, tẩy ố kính, tẩy nhựa đường, đánh bóng hiệu chỉnh sơn, vệ sinh khoang điều hòa bằng máy nội soi, rửa gầm và rửa xe chi tiết nhiều công đoạn.
+
+Bên cạnh gói tổng thể, khách hàng có thể chọn từng hạng mục làm riêng theo nhu cầu như chăm sóc ngoại thất, phục hồi & bảo vệ sơn, chăm sóc kính & đèn, phục hồi nội thất, vệ sinh khoang máy – gầm xe hay hệ thống điều hòa.`,
+    benefits: [
+      'Quy trình 8 bước bài bản, làm sạch sâu từ nội thất, khoang máy đến gầm xe',
+      'Dưỡng da, phục hồi nội thất, khử mùi và khử khuẩn cabin bằng máy Ozone',
+      'Tẩy sạch ố kính, nhựa đường và bụi bẩn cứng đầu bám trên bề mặt xe',
+      'Vệ sinh điều hòa bằng máy nội soi giúp kiểm tra trực quan dàn lạnh',
+      'Đánh bóng hiệu chỉnh xước xoáy, khôi phục độ bóng bề mặt sơn',
+      'Linh hoạt chọn gói 8 bước tổng thể hoặc từng hạng mục làm riêng',
+    ],
+    target: 'Phù hợp cho xe mới muốn chăm sóc giữ bền đẹp, xe đã sử dụng lâu cần làm sạch sâu và làm mới toàn diện, hoặc xe cần xử lý riêng một hạng mục cụ thể.',
+    products: [
+      {
+        id: 'cach-am-vl',
+        brand: 'Vật Liệu Cách Âm',
+        name: 'Noico / Dynamat / STP',
+        image: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=600&q=75',
+        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
+        imageAfter: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=600&q=75',
+        description: 'Tấm cách âm bitumen Noico 80mil, Dynamat Xtreme và STP Gold — dán cửa, sàn, trần xe. Vệ sinh và chuẩn bị bề mặt kỹ trước khi dán để đảm bảo độ bám tối đa.',
+        highlight: 'Giảm 30–50% ồn rung',
+      },
+      {
+        id: 'coating',
+        brand: 'Ceramic Coating',
+        name: 'Phủ Ceramic Coating 9H',
+        image: 'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=600&q=75',
+        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
+        imageAfter: 'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=600&q=75',
+        description: 'Coating 9H nano ceramic — lớp bảo vệ cứng bền cho sơn xe, chống bám bẩn, nước lăn tròn trên bề mặt, chống oxy hóa. Bền 2–5 năm tùy sản phẩm và cách chăm sóc.',
+        highlight: 'Bảo vệ sơn 2–5 năm',
+      },
+      {
+        id: 'cham-soc',
+        brand: 'Detailing & Polishing',
+        name: 'Đánh bóng & Chăm Sóc',
+        image: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
+        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
+        imageAfter: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
+        description: 'Đánh bóng bằng máy dual action loại trừ xước mịn và swirl mark. Wash & wax, vệ sinh nội ngoại thất chi tiết — xe sạch bóng, phục hồi màu sắc như thời điểm xe còn mới.',
+        highlight: 'Phục hồi vẻ sáng bóng',
+      },
+    ],
+    priceNote: PRICE_NOTE,
+    prices: [
+      { item: 'Cách âm 4 cánh cửa (Noico/STP)', price: 'Liên hệ' },
+      { item: 'Cách âm sàn xe', price: 'Liên hệ' },
+      { item: 'Cách âm Full xe (cửa + sàn + trần)', price: 'Liên hệ' },
+      { item: 'Phủ Ceramic Coating ngoại thất', price: 'Liên hệ' },
+      { item: 'Gói Detailing & Polishing cơ bản', price: 'Liên hệ' },
+      { item: 'Gói Detailing đầy đủ (nội + ngoại thất)', price: 'Liên hệ' },
+    ],
+    galleryImages: [
+      'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=800&q=80',
+      'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=800&q=80',
     ],
   },
 
@@ -950,140 +1084,6 @@ Với body kit và mâm xe, chúng tôi kiểm tra khả năng lắp vừa của
     galleryImages: [
       'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=800&q=80',
       'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80',
-    ],
-  },
-
-  {
-    id: 'man-hinh',
-    slug: 'man-hinh',
-    label: 'Phụ kiện & Thiết Bị',
-    labelEn: 'Screen & Devices',
-    description: 'Nâng cấp màn hình Android, camera hành trình và Android Box — lắp đặt chính xác, không ảnh hưởng điện gốc, bảo hành rõ ràng.',
-    bannerImage: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1400&q=80',
-    intro: `Màn hình và thiết bị công nghệ trên xe là hạng mục có nhiều lựa chọn trên thị trường — từ hàng Trung Quốc giá rẻ đến các thương hiệu chính hãng với bảo hành đầy đủ. Khác biệt lớn nhất không chỉ nằm ở chất lượng sản phẩm mà còn ở chất lượng lắp đặt: đấu dây sai có thể làm cháy cầu chì, mất tính năng an toàn xe hoặc gây lỗi hệ thống CAN bus trên xe hiện đại.
-
-Tại SaiGon AutoArt, chúng tôi chỉ sử dụng thiết bị được thiết kế riêng cho từng dòng xe — không dùng adapter chung chung. Mỗi kết nối đều được kiểm tra chức năng đầy đủ sau lắp đặt: tín hiệu lùi xe, cảm biến đỗ xe, kết nối điều hướng vô lăng, âm lượng đúng nguồn.
-
-Với camera hành trình, chúng tôi đi dây ẩn hoàn toàn trong trần xe và cột — không để dây lộ ra ngoài, không dán băng dính lên kính lái. Kết quả trông như xe xuất xưởng từ nhà máy với camera tích hợp sẵn.`,
-    benefits: [
-      'Thiết bị thiết kế riêng từng dòng xe — không dùng adapter chung',
-      'Kiểm tra đầy đủ tất cả chức năng sau lắp đặt trước khi bàn giao',
-      'Dây điện đi ẩn trong trần và cột — không có dây lộ, không dán băng dính',
-      'Giữ nguyên tính năng an toàn gốc: airbag, ABS, cảnh báo làn đường',
-      'Hỗ trợ cài đặt và hướng dẫn sử dụng tại chỗ',
-      'Bảo hành sản phẩm và công lắp đặt, hỗ trợ từ xa nếu có lỗi phần mềm',
-    ],
-    target: 'Phù hợp cho xe chưa có màn hình hiện đại, xe muốn nâng cấp giải trí hoặc tăng cường an toàn với camera hành trình chất lượng cao.',
-    products: [
-      {
-        id: 'man-hinh-android',
-        brand: 'Màn Hình Android',
-        name: 'Màn hình Android theo xe',
-        image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=75',
-        description: 'Màn hình Android thiết kế riêng từng dòng xe — giao diện khớp với thiết kế nội thất gốc, tích hợp Apple CarPlay và Android Auto không dây, giữ nguyên điều hướng vô lăng và cảm biến gốc.',
-        highlight: 'Thiết kế theo từng xe',
-      },
-      {
-        id: 'camera-hanh-trinh',
-        brand: 'Camera Hành Trình',
-        name: 'Camera hành trình 4K',
-        image: 'https://images.unsplash.com/photo-1565689157206-0fddef7589a2?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1565689157206-0fddef7589a2?w=600&q=75',
-        description: 'Camera Viofo, BlackVue, Garmin — độ phân giải 4K, có GPS và cảnh báo tốc độ. Dây điện đi ẩn hoàn toàn, không lộ trên kính. Lắp đặt đúng vị trí góc quay tối ưu theo từng xe.',
-        highlight: 'Dây ẩn hoàn toàn',
-      },
-      {
-        id: 'android-box',
-        brand: 'Android Box',
-        name: 'Android Box cho xe',
-        image: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
-        description: 'Android Box tích hợp vào màn hình gốc — bổ sung YouTube, Maps, nhạc streaming mà không cần thay màn hình. Giữ nguyên toàn bộ giao diện và tính năng gốc của xe.',
-        highlight: 'Giữ màn hình & tính năng gốc',
-      },
-    ],
-    priceNote: PRICE_NOTE,
-    prices: [
-      { item: 'Màn hình Android (màn + công lắp)', price: 'Liên hệ' },
-      { item: 'Camera hành trình 1 kênh (đi dây ẩn)', price: 'Liên hệ' },
-      { item: 'Camera hành trình 2 kênh trước + sau (đi dây ẩn)', price: 'Liên hệ' },
-      { item: 'Android Box (thiết bị + lắp đặt)', price: 'Liên hệ' },
-    ],
-    galleryImages: [
-      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80',
-      'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=800&q=80',
-    ],
-  },
-
-  {
-    id: 'cach-am',
-    slug: 'cach-am',
-    label: 'Detailing',
-    labelEn: 'Detailing & Ceramic Coating',
-    description: 'Làm mới và bảo vệ xe toàn diện với gói Detailing chi tiết 8 bước hoặc các hạng mục vệ sinh, phục hồi làm riêng theo nhu cầu.',
-    bannerImage: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1400&q=80',
-    intro: `Detailing không đơn thuần là rửa xe — đó là quy trình làm sạch, phục hồi và bảo vệ xe toàn diện từ cabin, khoang máy, kính xe, điều hòa cho đến bề mặt sơn và gầm xe.
-
-Gói Detailing chi tiết 8 bước tại SaiGon AutoArt thực hiện đầy đủ: dọn nội thất chi tiết kết hợp dưỡng da và khử khuẩn Ozone, vệ sinh khoang máy, tẩy ố kính, tẩy nhựa đường, đánh bóng hiệu chỉnh sơn, vệ sinh khoang điều hòa bằng máy nội soi, rửa gầm và rửa xe chi tiết nhiều công đoạn.
-
-Bên cạnh gói tổng thể, khách hàng có thể chọn từng hạng mục làm riêng theo nhu cầu như chăm sóc ngoại thất, phục hồi & bảo vệ sơn, chăm sóc kính & đèn, phục hồi nội thất, vệ sinh khoang máy – gầm xe hay hệ thống điều hòa.`,
-    benefits: [
-      'Quy trình 8 bước bài bản, làm sạch sâu từ nội thất, khoang máy đến gầm xe',
-      'Dưỡng da, phục hồi nội thất, khử mùi và khử khuẩn cabin bằng máy Ozone',
-      'Tẩy sạch ố kính, nhựa đường và bụi bẩn cứng đầu bám trên bề mặt xe',
-      'Vệ sinh điều hòa bằng máy nội soi giúp kiểm tra trực quan dàn lạnh',
-      'Đánh bóng hiệu chỉnh xước xoáy, khôi phục độ bóng bề mặt sơn',
-      'Linh hoạt chọn gói 8 bước tổng thể hoặc từng hạng mục làm riêng',
-    ],
-    target: 'Phù hợp cho xe mới muốn chăm sóc giữ bền đẹp, xe đã sử dụng lâu cần làm sạch sâu và làm mới toàn diện, hoặc xe cần xử lý riêng một hạng mục cụ thể.',
-    products: [
-      {
-        id: 'cach-am-vl',
-        brand: 'Vật Liệu Cách Âm',
-        name: 'Noico / Dynamat / STP',
-        image: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=600&q=75',
-        description: 'Tấm cách âm bitumen Noico 80mil, Dynamat Xtreme và STP Gold — dán cửa, sàn, trần xe. Vệ sinh và chuẩn bị bề mặt kỹ trước khi dán để đảm bảo độ bám tối đa.',
-        highlight: 'Giảm 30–50% ồn rung',
-      },
-      {
-        id: 'coating',
-        brand: 'Ceramic Coating',
-        name: 'Phủ Ceramic Coating 9H',
-        image: 'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=600&q=75',
-        description: 'Coating 9H nano ceramic — lớp bảo vệ cứng bền cho sơn xe, chống bám bẩn, nước lăn tròn trên bề mặt, chống oxy hóa. Bền 2–5 năm tùy sản phẩm và cách chăm sóc.',
-        highlight: 'Bảo vệ sơn 2–5 năm',
-      },
-      {
-        id: 'cham-soc',
-        brand: 'Detailing & Polishing',
-        name: 'Đánh bóng & Chăm Sóc',
-        image: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
-        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1536700503491-04b3f68b4bfc?w=600&q=75',
-        description: 'Đánh bóng bằng máy dual action loại trừ xước mịn và swirl mark. Wash & wax, vệ sinh nội ngoại thất chi tiết — xe sạch bóng, phục hồi màu sắc như thời điểm xe còn mới.',
-        highlight: 'Phục hồi vẻ sáng bóng',
-      },
-    ],
-    priceNote: PRICE_NOTE,
-    prices: [
-      { item: 'Cách âm 4 cánh cửa (Noico/STP)', price: 'Liên hệ' },
-      { item: 'Cách âm sàn xe', price: 'Liên hệ' },
-      { item: 'Cách âm Full xe (cửa + sàn + trần)', price: 'Liên hệ' },
-      { item: 'Phủ Ceramic Coating ngoại thất', price: 'Liên hệ' },
-      { item: 'Gói Detailing & Polishing cơ bản', price: 'Liên hệ' },
-      { item: 'Gói Detailing đầy đủ (nội + ngoại thất)', price: 'Liên hệ' },
-    ],
-    galleryImages: [
-      'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=800&q=80',
-      'https://images.unsplash.com/photo-1614026480418-bd11fdb9fa06?w=800&q=80',
     ],
   },
 ]

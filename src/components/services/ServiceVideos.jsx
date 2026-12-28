@@ -19,10 +19,11 @@ const fadeUp = {
 
 function VideoEmbed({ video }) {
   const scale = FRAME_WIDTH / video.width
+  const offsetTop = Math.max(0, (FRAME_HEIGHT - video.height * scale) / 2)
 
   return (
     <div
-      className="overflow-hidden"
+      className="relative overflow-hidden"
       style={{
         width: FRAME_WIDTH,
         maxWidth: '100%',
@@ -45,6 +46,9 @@ function VideoEmbed({ video }) {
           border: 'none',
           overflow: 'hidden',
           display: 'block',
+          position: 'absolute',
+          top: offsetTop,
+          left: 0,
           width: video.width,
           height: video.height,
           transform: `scale(${scale})`,

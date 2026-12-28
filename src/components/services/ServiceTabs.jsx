@@ -4,16 +4,6 @@
  */
 import { useRef } from 'react'
 
-function sentenceCaseLabel(label) {
-  return label
-    .split(' ')
-    .map((word, i) => {
-      if (i === 0) return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
-      return word.length > 1 && word === word.toUpperCase() ? word : word.toLowerCase()
-    })
-    .join(' ')
-}
-
 export default function ServiceTabs({ tabs, activeId, onChange }) {
   const tabRefs = useRef([])
 
@@ -138,7 +128,7 @@ export default function ServiceTabs({ tabs, activeId, onChange }) {
                 aria-hidden="true"
                 className={`tab-fill ${isActive ? 'is-active' : ''}`}
               />
-              <span className="relative z-10">{sentenceCaseLabel(tab.label)}</span>
+              <span className="relative z-10">{tab.label}</span>
             </button>
           )
         })}

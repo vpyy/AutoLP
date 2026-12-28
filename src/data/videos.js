@@ -1,32 +1,31 @@
 /**
- * Video / bài viết thực tế – nhúng Facebook, chia theo từng tab dịch vụ.
+ * Video thực tế – nhúng Facebook (reel / video), chia theo từng tab dịch vụ.
  * Mỗi tab hiển thị 4 embed ở cuối trang. width/height là kích thước gốc của iframe
  * để component thu nhỏ đồng tỉ lệ mà không cắt nội dung.
- * Bài đăng dùng 340×606 (plugin Facebook cần bề rộng tối thiểu ~320px để không cắt chữ),
- * thu về 230×410 khớp khung reel.
+ * Reel dùng 267×476, video ngang dùng 560×314 — đều khớp khung hiển thị.
  */
 export const SERVICE_VIDEOS_BY_SERVICE = {
   'cach-am': [
     {
       id: 'cach-am-1',
-      title: 'Bài viết thực tế Detailing 8 bước – SaiGon AutoArt',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3Dpfbid0jsqvto1bzPDBTNEhqTqVQnLabLLU1j8t6vmapYf8jTUfnEU62HrdVMCZ7ih4jD6Gl%26id%3D61582520635192&show_text=true&width=340',
+      title: 'Video thực tế Detailing 8 bước – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2149543205859420%2F&show_text=false&width=267&t=0',
     },
     {
       id: 'cach-am-2',
-      title: 'Bài viết thực tế Detailing 8 bước – SaiGon AutoArt',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FSaigonAutoArt%2Fposts%2Fpfbid02J7Qs8GKSkUkrJ2XgPUoqmXD2NcXCMQmVreJgnkyVFt6RrX1Fh6xYKe8cCz4hUrovl&show_text=true&width=340',
+      title: 'Video thực tế Detailing 8 bước – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2FSaigonAutoArt%2Fvideos%2F1687224541923845%2F&show_text=false&width=267&t=0',
     },
     {
       id: 'cach-am-3',
-      title: 'Bài viết thực tế Detailing 8 bước – SaiGon AutoArt',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FSaigonAutoArt%2Fposts%2Fpfbid021gE61NzVwSUyq9cx3TtXeEfFL96y7bF3oy2zj2u7Unnywv8KXx9tBFsiaSjkt27pl&show_text=true&width=340',
+      title: 'Video thực tế Detailing 8 bước – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1645661083195795%2F&show_text=false&width=267&t=0',
     },
     {
       id: 'cach-am-4',
@@ -39,10 +38,10 @@ export const SERVICE_VIDEOS_BY_SERVICE = {
   'phim-cach-nhiet': [
     {
       id: 'phim-cach-nhiet-1',
-      title: 'Bài viết thực tế Phim cách nhiệt – SaiGon AutoArt',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3Dpfbid02K7BedUaDreimD2LsV6h79cNeKeLrRgokZkasJzBAUyzmkdjxXzwsmSLPtQXm6Gx6l%26id%3D61582520635192&show_text=true&width=340',
+      title: 'Video thực tế Phim cách nhiệt – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1768154437504100%2F&show_text=false&width=267&t=0',
     },
     {
       id: 'phim-cach-nhiet-2',
@@ -69,31 +68,31 @@ export const SERVICE_VIDEOS_BY_SERVICE = {
   ppf: [
     {
       id: 'ppf-1',
-      title: 'Bài viết thực tế dán PPF – SaiGon AutoArt',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D1030599286159237%26set%3Da.171740518711789%26type%3D3&show_text=true&width=340',
+      title: 'Video thực tế dán PPF – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1678714120550137%2F&show_text=false&width=267&t=0',
     },
     {
       id: 'ppf-2',
-      title: 'Bài viết thực tế dán PPF – SaiGon AutoArt',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3Dpfbid0dFCx6EUU7W4mBM3JnpUBq7AD2ULxFo3s2cL2mYQy7bBu5QDwZgvvsN3dPxT81wjwl%26id%3D61582520635192&show_text=true&width=340',
+      title: 'Video thực tế dán PPF – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1292769502748481%2F&show_text=false&width=267&t=0',
     },
     {
       id: 'ppf-3',
-      title: 'Bài viết thực tế dán PPF – SaiGon AutoArt',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FSaigonAutoArt%2Fposts%2Fpfbid0jvuK3hnPpsQ2na57SurpNvsYTTsph6SD6hRtXMERrMz7bjHEzMo2BuWZQoEa4BeJl&show_text=true&width=340',
+      title: 'Video thực tế dán PPF – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1645661083195795%2F&show_text=false&width=267&t=0',
     },
     {
       id: 'ppf-4',
-      title: 'Bài viết thực tế dán PPF – SaiGon AutoArt',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FSaigonAutoArt%2Fposts%2Fpfbid02emfahAukfD6Gx7pujvb2SqwpFBjHHAqVJwVJL3q4oreSF2ruhNaqm6CVDMGPt5xel&show_text=true&width=340',
+      title: 'Video thực tế dán PPF – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1562696631956192%2F&show_text=false&width=267&t=0',
     },
   ],
   wrap: [
@@ -106,17 +105,17 @@ export const SERVICE_VIDEOS_BY_SERVICE = {
     },
     {
       id: 'wrap-2',
-      title: 'Bài viết thực tế wrap đổi màu – SaiGon AutoArt',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D370337445518761%26set%3Da.171740518711789%26type%3D3&show_text=true&width=340',
+      title: 'Video thực tế wrap đổi màu – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1453378512676367%2F&show_text=false&width=267&t=0',
     },
     {
       id: 'wrap-3',
-      title: 'Bài viết thực tế wrap đổi màu – SaiGon AutoArt',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D971225852096581%26set%3Da.171740518711789%26type%3D3&show_text=true&width=340',
+      title: 'Video thực tế wrap đổi màu – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2098715814013107%2F&show_text=false&width=267&t=0',
     },
     {
       id: 'wrap-4',
@@ -129,31 +128,31 @@ export const SERVICE_VIDEOS_BY_SERVICE = {
   'am-thanh': [
     {
       id: 'am-thanh-1',
-      title: 'Bài viết thực tế nâng cấp âm thanh ô tô – SaiGon AutoArt',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FSaigonAutoArt%2Fposts%2Fpfbid0VJZMRP16FUhJJevq9ige2tBDxih93XhSPvgzdMDoLsd94HpjzNw8n648SZsA4QRZl&show_text=true&width=340',
+      title: 'Video thực tế nâng cấp âm thanh ô tô – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1177225131369589%2F&show_text=false&width=267&t=0',
     },
     {
       id: 'am-thanh-2',
-      title: 'Bài viết thực tế nâng cấp âm thanh ô tô – SaiGon AutoArt',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FSaigonAutoArt%2Fposts%2Fpfbid023uRTJNUz3GoVvxFJkWvMBYXp8XJWr7ARN81GYoFQ9u7dhTAMzxz5yZ922131gpdEl&show_text=true&width=340',
+      title: 'Video thực tế nâng cấp âm thanh ô tô – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1358686336023996%2F&show_text=false&width=267&t=0',
     },
     {
       id: 'am-thanh-3',
       title: 'Video thực tế nâng cấp âm thanh ô tô – SaiGon AutoArt',
       width: 267,
       height: 476,
-      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1562968321986596%2F&show_text=false&width=267&t=0',
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1439132658151644%2F&show_text=false&width=267&t=0',
     },
     {
       id: 'am-thanh-4',
-      title: 'Bài viết thực tế nâng cấp âm thanh ô tô – Âm Thanh Xe Hơi Đà Nẵng',
-      width: 340,
-      height: 606,
-      src: 'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FAmThanhXeHoiDaNang%2Fposts%2Fpfbid012LD5Wdy4paVHH3dwtU2y7MPg6Zk69aEgqwxjqQ8ofkeutvudRaVQmitLdCM4r6rl&show_text=true&width=340',
+      title: 'Video thực tế nâng cấp âm thanh ô tô – SaiGon AutoArt',
+      width: 267,
+      height: 476,
+      src: 'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F3734534220021097%2F&show_text=false&width=267&t=0',
     },
   ],
   'ngoai-that': [

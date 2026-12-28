@@ -2,8 +2,8 @@
  * ServiceContent – renders the full content block for one service tab.
  * Sections: banner, intro, products, price table, gallery images, CTA.
  *
- * Tab 1–3 (phim-cach-nhiet, ppf, wrap): layout cũ + thêm section dải ảnh thương hiệu để lọc bảng giá.
- * Tab 4–8: dispatch sang component riêng trong custom/.
+ * Tab phim-cach-nhiet, ppf, wrap: layout cũ + thêm section dải ảnh thương hiệu để lọc bảng giá.
+ * Các tab còn lại: dispatch sang component riêng trong custom/.
  */
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'

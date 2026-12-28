@@ -10,14 +10,14 @@ const NAV_LINKS = [
 ]
 
 const SERVICES_QUICK = [
-  { label: 'Phim Cách Nhiệt', hash: '#phim-cach-nhiet' },
-  { label: 'Dán PPF',         hash: '#ppf' },
-  { label: 'Wrap Đổi Màu',   hash: '#wrap' },
-  { label: 'Âm Thanh Ô Tô',  hash: '#am-thanh' },
-  { label: 'Nội Thất & Cách Âm',        hash: '#noi-that' },
-  { label: 'Ngoại Thất & Khung Gầm',      hash: '#ngoai-that' },
-  { label: 'Phụ kiện & Thiết Bị',        hash: '#man-hinh' },
-  { label: 'Detailing',         hash: '#cach-am' },
+  { label: 'Âm Thanh Ô Tô',         hash: '#am-thanh' },
+  { label: 'Phim Cách Nhiệt',       hash: '#phim-cach-nhiet' },
+  { label: 'Dán PPF',               hash: '#ppf' },
+  { label: 'Wrap Đổi Màu',          hash: '#wrap' },
+  { label: 'Phụ Kiện & Thiết Bị',   hash: '#man-hinh' },
+  { label: 'Detailing',             hash: '#cach-am' },
+  { label: 'Nội Thất & Cách Âm',    hash: '#noi-that' },
+  { label: 'Ngoại Thất & Khung Gầm', hash: '#ngoai-that' },
 ]
 
 export default function Footer() {
