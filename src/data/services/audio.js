@@ -1,10 +1,22 @@
 /**
  * Dữ liệu cho Tab 4 – Âm thanh ô tô (id: am-thanh)
- * Giá có sẵn từ chủ dự án được giữ nguyên; giá bổ sung là giá tham khảo thị trường đã làm tròn.
+ * Chỉ gồm 4 thương hiệu: Rainbow, Rockpower, Mosconi, Quartorigo.
+ * Giá có sẵn từ chủ dự án được giữ nguyên; giá bổ sung là giá tham khảo thị trường.
  */
 import { FOLDER_IMAGES } from './galleryImages'
+import rainbowLogo from '../../assets/images/logoslide/raibow.png'
+import rockpowerLogo from '../../assets/images/logoslide/rockpower.png'
+import mosconiLogo from '../../assets/images/logoslide/mosconi.png'
+import quartorigoLogo from '../../assets/images/logoslide/quatarigor.jpg'
 
 const AUDIO_IMAGES = FOLDER_IMAGES.audio
+
+export const AUDIO_BRANDS = [
+  { name: 'Rainbow', logo: rainbowLogo },
+  { name: 'Rockpower', logo: rockpowerLogo },
+  { name: 'Mosconi', logo: mosconiLogo },
+  { name: 'Quartorigo', logo: quartorigoLogo },
+]
 
 export const AUDIO_BANNER = {
   image: AUDIO_IMAGES['loa1'],
@@ -55,31 +67,40 @@ export const AUDIO_CATEGORIES = [
 ]
 
 export const AUDIO_PRICE_NOTE =
-  'Giá phụ thuộc vào cấu hình loa – amply – DSP, dòng xe và tình trạng thực tế. Âm thanh hay còn phụ thuộc vào khâu lắp đặt, đấu dây và căn chỉnh DSP; liên hệ để được khảo sát và báo giá chính xác.'
+  'Giá tham khảo theo cấu hình loa – amply – DSP của Rainbow, Rockpower, Mosconi, Quartorigo, dòng xe và tình trạng thực tế. Âm thanh hay còn phụ thuộc vào khâu lắp đặt, đấu dây và căn chỉnh DSP; liên hệ để được khảo sát và báo giá chính xác.'
 
 export const AUDIO_PRICE_TABS = [
   {
     id: 'loa',
     name: 'Loa',
     rows: [
-      { product: 'Loa phân tần Focal 165AS', unit: 'Bộ', price: '8.500.000 đ', note: '' },
-      { product: 'Loa đồng trục Focal 165AC', unit: 'Bộ', price: '6.500.000 đ', note: '' },
-      { product: 'Loa 2way Focal PS 165 FXE', unit: 'Bộ', price: '17.500.000 đ', note: '' },
-      { product: 'Loa 2way Focal SlateFiber 165 SF', unit: 'Bộ', price: '12.000.000 đ', note: '' },
-      { product: 'Loa trung tâm Focal SlateFiber 65 SF', unit: 'Cái', price: '4.500.000 đ', note: '' },
-      { product: 'Loa Focal 130 AS', unit: 'Bộ', price: '7.500.000 đ', note: '' },
-      { product: 'Loa phân tần Focal ASE165', unit: 'Bộ', price: '5.000.000 đ', note: '' },
-      { product: 'Loa Focal ACX100', unit: 'Bộ', price: '3.500.000 đ', note: '' },
-      { product: 'Loa Auditor ASE 130', unit: 'Bộ', price: '4.500.000 đ', note: '' },
-      { product: 'Loa phân tần Harman Kardon Flow 600 CF', unit: 'Bộ', price: '16.500.000 đ', note: '' },
-      { product: 'Loa mid Harman Kardon Flow 300S', unit: 'Bộ', price: '8.500.000 đ', note: '' },
-      { product: 'Loa sau đồng trục Harman Fit 6F', unit: 'Bộ', price: '6.850.000 đ', note: '' },
+      { product: 'Loa Rainbow EL-X165A – 2 way 6.5"', unit: 'Bộ', price: '2.500.000 đ', note: '' },
+      { product: 'Loa Rainbow EL-C260A – 2 way 6.5"', unit: 'Bộ', price: '3.500.000 đ', note: '' },
+      { product: 'Loa Rainbow EL-C260S – 2 way 6.5"', unit: 'Bộ', price: '2.500.000 đ', note: '' },
+      {
+        product: 'Loa Rainbow SL-C6.2 – 2 way 6.5"',
+        unit: 'Bộ',
+        price: '6.600.000 đ',
+        note: 'Giá tham khảo thị trường',
+      },
       { product: 'Loa Rainbow đồng trục X165A', unit: 'Bộ', price: '3.000.000 đ', note: '' },
       {
-        product: 'Loa đồng trục Rainbow 165S',
+        product: 'Loa Rainbow đồng trục 165S',
         unit: 'Bộ',
         price: '1.500.000 đ',
         note: 'Hàng tặng kèm theo combo âm thanh',
+      },
+      {
+        product: 'Loa Quartorigo Overture 6.5" màng giấy',
+        unit: 'Bộ',
+        price: '10.500.000 đ',
+        note: 'Made in Italy',
+      },
+      {
+        product: 'Loa Quartorigo Overture Midrange 3.5"',
+        unit: 'Cái',
+        price: '3.500.000 đ',
+        note: 'Lắp center / midrange 3.5 inch',
       },
     ],
   },
@@ -87,14 +108,17 @@ export const AUDIO_PRICE_TABS = [
     id: 'loa-sub',
     name: 'Loa sub',
     rows: [
-      { product: 'Loa sub Focal ISUB ACTIVE', unit: 'Bộ', price: '12.500.000 đ', note: '' },
-      { product: 'Sub Harman FeeL', unit: 'Cái', price: '9.500.000 đ', note: '' },
-      { product: 'Sub Awave V13 Pro', unit: 'Cái', price: '6.900.000 đ', note: '' },
       {
-        product: 'Combo loa sub Isotec + midtreb + dây nguồn, cầu chì, jack DSP',
+        product: 'Sub điện gầm ghế Rainbow MK2 (6x8", 120W RMS)',
         unit: 'Bộ',
-        price: '12.500.000 đ',
-        note: '',
+        price: '5.800.000 đ',
+        note: 'Cắm giắc zin theo xe',
+      },
+      {
+        product: 'Sub điện gầm ghế Rockpower R7 (120W RMS – 360W max)',
+        unit: 'Bộ',
+        price: '4.400.000 đ',
+        note: 'Giá tham khảo thị trường',
       },
     ],
   },
@@ -102,18 +126,6 @@ export const AUDIO_PRICE_TABS = [
     id: 'amply',
     name: 'Amply',
     rows: [
-      {
-        product: 'Amply 4 kênh Zapco ST-A1',
-        unit: 'Cái',
-        price: '4.000.000 đ',
-        note: 'Giá tham khảo thị trường',
-      },
-      {
-        product: 'Amply 4 kênh Helix M FOUR',
-        unit: 'Cái',
-        price: '14.000.000 đ',
-        note: 'Giá tham khảo thị trường',
-      },
       {
         product: 'Amply 4 kênh Mosconi One 80.4',
         unit: 'Cái',
@@ -126,18 +138,6 @@ export const AUDIO_PRICE_TABS = [
         price: '21.000.000 đ',
         note: 'Giá tham khảo thị trường',
       },
-      {
-        product: 'Amply 4 kênh Focal FPX 4.800',
-        unit: 'Cái',
-        price: 'Liên hệ',
-        note: 'Giá thị trường chưa ổn định',
-      },
-      {
-        product: 'Amply 4 kênh Audison SR 4.500',
-        unit: 'Cái',
-        price: 'Liên hệ',
-        note: 'Giá thị trường chưa ổn định',
-      },
     ],
   },
   {
@@ -146,9 +146,39 @@ export const AUDIO_PRICE_TABS = [
     rows: [
       { product: 'DSP Mosconi PICO 8/10 V2', unit: 'Cái', price: '35.900.000 đ', note: '' },
       { product: 'Điều khiển DSP Mosconi GLADIATOR', unit: 'Cái', price: '7.500.000 đ', note: '' },
-      { product: 'DSP Awave 10 Dmax', unit: 'Xe', price: '19.800.000 đ', note: '' },
-      { product: 'Điều khiển DSP Awave', unit: 'Cái', price: '2.650.000 đ', note: '' },
-      { product: 'DSP Zapco + khiển', unit: 'Bộ', price: '10.000.000 đ', note: '' },
+      {
+        product: 'Rainbow DSP tích hợp amplifier',
+        unit: 'Cái',
+        price: '6.900.000 đ',
+        note: 'DSP kiêm ampli',
+      },
+    ],
+  },
+  {
+    id: 'phu-kien',
+    name: 'Phụ kiện & lắp đặt',
+    rows: [
+      { product: 'Cầu chì, dây nguồn', unit: 'Bộ', price: '500.000 đ', note: '' },
+      { product: 'Dây DSP', unit: 'Bộ', price: '800.000 đ', note: '' },
+      { product: 'Dây tín hiệu', unit: 'Bộ', price: '500.000 đ', note: '' },
+      {
+        product: 'Công lắp đặt và căn chỉnh âm thanh',
+        unit: 'Gói',
+        price: '2.520.000 đ – 3.280.000 đ',
+        note: 'Tùy cấu hình thiết bị',
+      },
+      {
+        product: 'Rainbow DRC – bộ điều khiển từ xa kỹ thuật số',
+        unit: 'Cái',
+        price: '3.500.000 đ',
+        note: 'Phụ kiện điều khiển âm thanh Rainbow',
+      },
+      {
+        product: 'Kiểm tra loa bên phụ trước bị rè, LED nội thất taplo không sáng',
+        unit: 'Xe',
+        price: '0 đ',
+        note: 'Hỗ trợ kiểm tra kỹ thuật',
+      },
     ],
   },
 ]

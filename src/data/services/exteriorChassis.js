@@ -85,6 +85,13 @@ export const EXTERIOR_CATEGORIES = [
     image: EXTERIOR_IMAGES['ngth-hoanhualongve1'],
     imageAlt: 'Hóa nhựa lồng vè ô tô – SaiGon AutoArt',
   },
+  {
+    id: 'phu-gam',
+    name: 'Phủ gầm',
+    description: 'Phủ gầm cao su non & bảo vệ pô',
+    image: EXTERIOR_IMAGES['phugamoto'],
+    imageAlt: 'Phủ gầm cao su non bảo vệ gầm xe ô tô – SaiGon AutoArt',
+  },
 ]
 
 export const EXTERIOR_TABLE_COLUMNS = [
@@ -219,6 +226,14 @@ export const EXTERIOR_TABLE_ROWS = [
     price: '2.500.000 đ',
     note: 'Tùy mẫu',
   },
+  {
+    group: 'body-kit',
+    category: 'Body kit / Cản / Ốp',
+    product: 'Bộ ốp bậc trong ngoài titan 8 miếng',
+    unit: 'Bộ',
+    price: '700.000 đ',
+    note: 'Tùy dòng xe',
+  },
 
   // Ngoại thất – Mâm & Lốp
   {
@@ -330,9 +345,27 @@ export const EXTERIOR_TABLE_ROWS = [
   {
     group: 'hoa-nhua-long-ve',
     category: 'Hóa nhựa lồng vè',
-    product: 'Hóa nhựa lồng vè',
-    unit: 'Bộ',
+    product: 'Hóa nhựa lồng vè (1 cặp / 2 bánh)',
+    unit: 'Cặp',
     price: '1.500.000 đ',
     note: 'Thường làm 2 bộ; có thể tặng kèm',
+  },
+  {
+    group: 'hoa-nhua-long-ve',
+    category: 'Hóa nhựa lồng vè',
+    product: 'Hóa nhựa lồng vè 4 bánh',
+    unit: 'Xe',
+    price: '3.000.000 đ',
+    note: '',
+  },
+
+  // Ngoại thất – Phủ gầm
+  {
+    group: 'phu-gam',
+    category: 'Phủ gầm',
+    product: 'Phủ gầm Mountain + pô',
+    unit: '7C',
+    price: '4.480.000 đ',
+    note: 'Bao gồm phủ gầm và pô',
   },
 ]

@@ -1,7 +1,7 @@
 /**
  * Dữ liệu cho Tab 7 – Phụ kiện & Thiết bị (id: man-hinh)
  */
-import { FOLDER_IMAGES } from './galleryImages'
+import { FOLDER_IMAGES, pendingImage } from './galleryImages'
 
 const ACCESSORIES_IMAGES = FOLDER_IMAGES.accessories
 
@@ -19,16 +19,23 @@ export const ACCESSORIES_CATEGORIES = [
     imageAlt: 'Màn hình Android ô tô theo từng dòng xe – SaiGon AutoArt',
   },
   {
+    id: 'man-hinh-goi-dau',
+    name: 'Màn hình gối đầu',
+    description: 'Màn hình giải trí gắn sau tựa đầu',
+    image: ACCESSORIES_IMAGES['pk-manhinhgoidau'],
+    imageAlt: 'Màn hình gối đầu ô tô – SaiGon AutoArt',
+  },
+  {
     id: 'android-box',
     name: 'Android Box',
-    description: 'Vietmap, Carlinkit, Ottocast',
+    description: 'Kết nối Android/CarPlay không dây',
     image: ACCESSORIES_IMAGES['pk-androidbox1'],
     imageAlt: 'Android Box CarPlay ô tô – SaiGon AutoArt',
   },
   {
     id: 'camera-hanh-trinh',
     name: 'Camera hành trình',
-    description: 'Vietmap, 70mai, TS2K',
+    description: 'Ghi hình trước/sau, cảnh báo',
     image: ACCESSORIES_IMAGES['pk-cameraht1'],
     imageAlt: 'Camera hành trình ô tô – SaiGon AutoArt',
   },
@@ -42,14 +49,14 @@ export const ACCESSORIES_CATEGORIES = [
   {
     id: 'cam-bien-ap-suat-lop',
     name: 'Cảm biến áp suất lốp',
-    description: 'TPMS – Steelmate',
+    description: 'Cảnh báo áp suất lốp',
     image: ACCESSORIES_IMAGES['pk-cambienapsuat'],
     imageAlt: 'Cảm biến áp suất lốp TPMS ô tô – SaiGon AutoArt',
   },
   {
     id: 'camera-360',
     name: 'Camera 360',
-    description: 'Elliview, Zestech',
+    description: 'Quan sát 360 độ khi đỗ xe',
     image: ACCESSORIES_IMAGES['pk-cam360'],
     imageAlt: 'Camera 360 ô tô – SaiGon AutoArt',
   },
@@ -73,6 +80,41 @@ export const ACCESSORIES_CATEGORIES = [
     description: 'Decal, tem trang trí theo yêu cầu',
     image: ACCESSORIES_IMAGES['pk-temxe1'],
     imageAlt: 'Tem xe ô tô – SaiGon AutoArt',
+  },
+  {
+    id: 'kich-binh-bom-lop',
+    name: 'Kích bình bơm lốp',
+    description: 'Kích bình, bơm lốp, vá lốp đa năng',
+    image: ACCESSORIES_IMAGES['kichbinhbomlop'],
+    imageAlt: 'Kích bình bơm lốp đa năng VIETMAP – SaiGon AutoArt',
+  },
+  {
+    id: 'ung-dung-giao-thong',
+    name: 'Ứng dụng hỗ trợ giao thông',
+    description: 'Dẫn đường & cảnh báo giao thông',
+    image: ACCESSORIES_IMAGES['ungdunghotrogiaothong'],
+    imageAlt: 'Ứng dụng hỗ trợ giao thông VIETMAP LIVE – SaiGon AutoArt',
+  },
+  {
+    id: 'man-hinh-hud',
+    name: 'Màn hình cảnh báo giao thông',
+    description: 'Hiển thị tốc độ, biển báo trên kính lái',
+    image: ACCESSORIES_IMAGES['manhinhthongbaogiaothong'],
+    imageAlt: 'Màn hình cảnh báo giao thông HUD VIETMAP – SaiGon AutoArt',
+  },
+  {
+    id: 'ghe-goi-dau',
+    name: 'Ghế gối đầu',
+    description: 'Gối tựa đầu, gối cổ theo xe',
+    image: pendingImage('Chờ bổ sung ảnh\nghế gối đầu'),
+    imageAlt: 'Ghế gối đầu ô tô – SaiGon AutoArt',
+  },
+  {
+    id: 'ban-lam-viec',
+    name: 'Bàn làm việc',
+    description: 'Bàn gấp gắn sau ghế, có ngăn ly',
+    image: ACCESSORIES_IMAGES['banlamviecoto'],
+    imageAlt: 'Bàn làm việc gấp gắn sau ghế ô tô – SaiGon AutoArt',
   },
 ]
 
@@ -101,10 +143,10 @@ export const ACCESSORIES_TABLE_ROWS = [
   {
     group: 'android-box',
     category: 'Android Box',
-    product: 'Android Box BS10',
+    product: 'Android Box BS10 4x64GB',
     unit: 'Bộ',
     price: '6.990.000 đ',
-    note: 'Ảnh nguồn không ghi cấu hình',
+    note: 'Tặng Vietmap Live 3 năm, SIM 1 tháng',
   },
 
   // Camera hành trình
@@ -149,6 +191,16 @@ export const ACCESSORIES_TABLE_ROWS = [
     unit: 'Bộ',
     price: '8.500.000 đ',
     note: 'Tùy dòng xe',
+  },
+
+  // Màn hình gối đầu
+  {
+    group: 'man-hinh-goi-dau',
+    category: 'Màn hình gối đầu',
+    product: 'Màn hình gối đầu ô tô',
+    unit: 'Bộ / Cặp',
+    price: 'Liên hệ',
+    note: 'Màn hình giải trí Android/cảm ứng gắn sau tựa đầu ghế trước; báo giá theo dòng xe',
   },
 
   // Thảm sàn
@@ -241,5 +293,87 @@ export const ACCESSORIES_TABLE_ROWS = [
     unit: 'Bộ',
     price: 'Liên hệ',
     note: 'Tùy mẫu, kích thước',
+  },
+
+  // Kích bình bơm lốp – VIETMAP
+  {
+    group: 'kich-binh-bom-lop',
+    category: 'Kích bình bơm lốp',
+    product: 'Kích bình bơm lốp VIETMAP DK-MF139 (8000mAh)',
+    unit: 'Cái',
+    price: '1.990.000 đ',
+    note: '5 trong 1: kích bình, bơm lốp tự ngắt, vá lốp, đèn SOS, sạc dự phòng',
+  },
+  {
+    group: 'kich-binh-bom-lop',
+    category: 'Kích bình bơm lốp',
+    product: 'Kích bình bơm lốp VIETMAP DK-MF139 (13000mAh)',
+    unit: 'Cái',
+    price: '2.590.000 đ',
+    note: 'Bản pin dung lượng cao',
+  },
+
+  // Ứng dụng hỗ trợ giao thông – VIETMAP LIVE
+  {
+    group: 'ung-dung-giao-thong',
+    category: 'Ứng dụng hỗ trợ giao thông',
+    product: 'VIETMAP LIVE – bản quyền 1 năm',
+    unit: 'Gói',
+    price: '590.000 đ',
+    note: 'Dẫn đường & cảnh báo giao thông trên điện thoại, màn hình xe',
+  },
+
+  // Màn hình cảnh báo giao thông – VIETMAP HUD
+  {
+    group: 'man-hinh-hud',
+    category: 'Màn hình cảnh báo giao thông',
+    product: 'VIETMAP HUD H50',
+    unit: 'Cái',
+    price: '3.290.000 đ',
+    note: 'Hiển thị tốc độ, biển báo, chỉ dẫn; tặng VIETMAP LIVE 24 tháng',
+  },
+  {
+    group: 'man-hinh-hud',
+    category: 'Màn hình cảnh báo giao thông',
+    product: 'VIETMAP HUD H50 + OBD II',
+    unit: 'Bộ',
+    price: '4.280.000 đ',
+    note: 'Đọc thông số xe qua cổng OBD II',
+  },
+  {
+    group: 'man-hinh-hud',
+    category: 'Màn hình cảnh báo giao thông',
+    product: 'VIETMAP HUD H50 EV',
+    unit: 'Cái',
+    price: '4.280.000 đ',
+    note: 'Cho xe điện VinFast VF3, VF5, VF e34, Limo Green, MPV 7',
+  },
+  {
+    group: 'man-hinh-hud',
+    category: 'Màn hình cảnh báo giao thông',
+    product: 'VIETMAP HUD H1X / H1N / H1AS / H2AS',
+    unit: 'Cái',
+    price: 'Liên hệ',
+    note: 'Tùy dòng xe',
+  },
+
+  // Ghế gối đầu
+  {
+    group: 'ghe-goi-dau',
+    category: 'Ghế gối đầu',
+    product: 'Ghế gối đầu ô tô',
+    unit: 'Cái',
+    price: 'Liên hệ',
+    note: 'Tùy mẫu, chất liệu',
+  },
+
+  // Bàn làm việc
+  {
+    group: 'ban-lam-viec',
+    category: 'Bàn làm việc',
+    product: 'Bàn làm việc gấp gắn sau ghế ô tô',
+    unit: 'Bộ',
+    price: 'Liên hệ',
+    note: 'Có ngăn để ly; tùy dòng xe',
   },
 ]

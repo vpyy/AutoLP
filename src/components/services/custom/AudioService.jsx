@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { Phone } from 'lucide-react'
 import CategoryImageStrip from './CategoryImageStrip'
 import AudioPriceTable from './AudioPriceTable'
+import AudioBrandMarquee from './AudioBrandMarquee'
 import ServiceCTA from './ServiceCTA'
 import ServiceVideos from '../ServiceVideos'
 import SectionTitle from '../../common/SectionTitle'
@@ -90,6 +91,8 @@ export default function AudioService({ service }) {
           </div>
         </div>
       </div>
+
+      <AudioBrandMarquee />
 
       <div className="container-custom space-y-16 py-14">
         {/* C. Dải ảnh hạng mục */}

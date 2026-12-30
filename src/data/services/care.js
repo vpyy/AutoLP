@@ -184,4 +184,19 @@ export const CARE_PRICE_ROWS = [
     description: item.detail,
     price: item.price || 'Liên hệ',
   })),
+  {
+    item: 'Thay nhớt Mobil Super Friction Fighter (3.5 lít)',
+    description: 'Xe Honda City (3.5L) – 240.000 đ/lít',
+    price: '840.000 đ/xe',
+  },
+  {
+    item: 'Xịt chuột tấm chắn gầm máy',
+    description: 'Hỗ trợ đi kèm',
+    price: '0 đ',
+  },
+  {
+    item: 'Rửa xe',
+    description: 'Tặng kèm (0 đ) khi sử dụng gói dịch vụ lớn',
+    price: '160.000 đ',
+  },
 ]

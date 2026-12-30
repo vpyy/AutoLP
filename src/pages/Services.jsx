@@ -49,7 +49,7 @@ export default function Services() {
         onChange={handleTabChange}
       />
 
-      <BrandMarquee />
+      {activeTab !== 'am-thanh' && <BrandMarquee />}
 
       {/* Panel */}
       <div

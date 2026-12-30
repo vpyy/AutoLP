@@ -45,6 +45,22 @@ export const FOLDER_IMAGES = Object.fromEntries(
 const pic = (folderKey, ...names) =>
   names.map((name) => FOLDER_IMAGES[folderKey]?.[name]).filter(Boolean)
 
+// Ảnh chờ bổ sung: SVG placeholder (data URI) thay cho ảnh thật khi chưa có ảnh.
+const escapeXml = (text) =>
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+export function pendingImage(label) {
+  const lines = label.split('\n')
+  const labelSvg = lines
+    .map(
+      (line, i) =>
+        `<text x="200" y="${272 + i * 26}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" fill="#6B6B6B">${escapeXml(line)}</text>`
+    )
+    .join('')
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><rect width="400" height="400" fill="#EDEDED"/><rect x="14" y="14" width="372" height="372" fill="none" stroke="#C4C4C4" stroke-width="2" stroke-dasharray="10 8"/><g fill="none" stroke="#A6A6A6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="136" y="110" width="128" height="96" rx="8"/><circle cx="168" cy="140" r="10"/><path d="M148 194 l32 -30 22 20 16 -14 36 24"/></g><text x="200" y="242" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="800" letter-spacing="1.5" fill="#8A8A8A">CHỜ BỔ SUNG ẢNH</text>${labelSvg}</svg>`
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+}
+
 // Tên file chỉ gồm chữ cái đầu dịch vụ (nếu có) + chữ số => ảnh chung.
 const GENERAL_NAME = /^(?:[a-z]{2,}-)?\d+$/
 
@@ -75,6 +91,9 @@ const TAB_BRAND_CONFIG = {
       vkool: 'vkool',
       '3m': '3m',
       protec: 'protec',
+      'ntech-ceramax': 'ntech',
+      rayno: 'rayno',
+      global: 'global',
     },
   },
   ppf: {
@@ -85,6 +104,7 @@ const TAB_BRAND_CONFIG = {
       'protec-ppf': 'vinil',
       'teckwrap-ppf': 'techwrap',
       'gswf-ppf': 'gswf',
+      'zappa-ppf': 'zappa',
     },
   },
   wrap: {
@@ -119,6 +139,10 @@ const BRAND_TOKENS = [
   ['vinil', 'Vinyl Frog'],
   ['vnill', 'Vinyl Frog'],
   ['color', 'Color PPF'],
+  ['ntech', 'Ntech & CeraMax'],
+  ['rayno', 'Rayno'],
+  ['global', 'Global Window Film'],
+  ['zappa', 'Zappa'],
 ]
 
 const brandLabel = (name) => {
@@ -198,9 +222,11 @@ export const CATEGORY_CARD_IMAGES = {
   'be-buoc-dien': pic('exterior', 'ngth-bebuoc1', 'ngth-bebuoc2', 'ngth-bebuoc3'),
   'cua-hit': pic('exterior', 'ngth-cuahit1'),
   'hoa-nhua-long-ve': pic('exterior', 'ngth-hoanhualongve1'),
+  'phu-gam': pic('exterior', 'phugamoto'),
 
   // Tab 7 – Phụ kiện & Thiết bị
   'man-hinh': pic('accessories', 'pk-manhinh1', 'pk-manhinh2', 'pk-manhinh3'),
+  'man-hinh-goi-dau': pic('accessories', 'pk-manhinhgoidau'),
   'android-box': pic('accessories', 'pk-androidbox1', 'pk-androidbox2', 'pk-androidbox3'),
   'camera-hanh-trinh': pic('accessories', 'pk-cameraht1', 'pk-cameraht2', 'pk-cameraht3'),
   'tham-san': pic('accessories', 'pk-thamsan1', 'pk-thamsan2', 'pk-thamsan3'),
@@ -209,4 +235,9 @@ export const CATEGORY_CARD_IMAGES = {
   'ep-bien-so': pic('accessories', 'pk-bienso'),
   'gia-noc': pic('accessories', 'pk-gianoc1', 'pk-gianoc2'),
   'tem-xe': pic('accessories', 'pk-temxe1', 'pk-temxe2'),
+  'kich-binh-bom-lop': pic('accessories', 'kichbinhbomlop'),
+  'ung-dung-giao-thong': pic('accessories', 'ungdunghotrogiaothong'),
+  'man-hinh-hud': pic('accessories', 'manhinhthongbaogiaothong'),
+  'ghe-goi-dau': [pendingImage('Chờ bổ sung ảnh\nghế gối đầu')],
+  'ban-lam-viec': pic('accessories', 'banlamviecoto'),
 }

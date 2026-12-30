@@ -42,7 +42,7 @@ Chúng tôi sử dụng thiết bị đo âm thanh thực tế để kiểm tra 
         image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75',
         imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
         imageAfter: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75',
-        description: 'Loa component và coaxial từ JL Audio, Focal, Alpine, Hertz, Morel — đa dạng mức giá, tư vấn chọn theo không gian xe và phong cách âm nhạc thực tế của khách.',
+        description: 'Loa component và coaxial Rainbow, Quartorigo — đa dạng mức giá, tư vấn chọn theo không gian xe và phong cách âm nhạc thực tế của khách.',
         highlight: 'Đa dạng thương hiệu',
       },
       {
@@ -52,7 +52,7 @@ Chúng tôi sử dụng thiết bị đo âm thanh thực tế để kiểm tra 
         image: 'https://images.unsplash.com/photo-1565689157206-0fddef7589a2?w=600&q=75',
         imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
         imageAfter: 'https://images.unsplash.com/photo-1565689157206-0fddef7589a2?w=600&q=75',
-        description: 'Subwoofer và ampli JL Audio, Rockford Fosgate, Helix — bass mạnh mẽ, không ù. DSP (bộ xử lý tín hiệu số) giúp căn chỉnh âm thanh chính xác trong không gian cabin.',
+        description: 'Subwoofer, ampli và DSP Rainbow, Rockpower, Mosconi, Quartorigo — bass mạnh mẽ, không ù. DSP (bộ xử lý tín hiệu số) giúp căn chỉnh âm thanh chính xác trong không gian cabin.',
         highlight: 'Bass chất, căn chỉnh chuẩn',
       },
     ],
@@ -115,6 +115,30 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
         description: 'Phim Protec Nano Ceramic nhập khẩu Mỹ — khả năng cản nhiệt và tia UV hiệu quả, duy trì độ trong sáng, bảo hành trọn đời.',
         highlight: 'Nano Ceramic nhập khẩu Mỹ',
       },
+      {
+        id: 'ntech-ceramax-film',
+        brand: 'Ntech & CeraMax',
+        name: 'Ntech & CeraMax Window Film',
+        images: PCN_IMAGES['ntech-ceramax'],
+        description: 'Ntech phún xạ & tráng phủ kim loại sản xuất bởi NDFOS (Hàn Quốc), bảo hành 10 năm; CeraMax công nghệ gốm & phản xạ nhiệt chân không, cản hồng ngoại đến 99%, bảo hành 15 năm.',
+        highlight: 'Hàn Quốc · Bảo hành đến 15 năm',
+      },
+      {
+        id: 'rayno-film',
+        brand: 'Rayno',
+        name: 'Rayno Nano Carbon Ceramic',
+        images: PCN_IMAGES.rayno,
+        description: 'Phim Rayno công nghệ Nano Carbon Ceramic (Mỹ) — cản nhiệt ổn định, độ bền màu cao, phân phối bởi Vietmap, bảo hành 20 năm.',
+        highlight: 'Bảo hành 20 năm',
+      },
+      {
+        id: 'global-film',
+        brand: 'Global Window Film',
+        name: 'Global Window Film Series',
+        images: PCN_IMAGES.global,
+        description: 'Phim Global Window Film nhập khẩu Mỹ với công nghệ nano ceramic siêu co – liên kết chéo, cản hồng ngoại 96%, chặn 99% tia UV, bảo hành trọn đời.',
+        highlight: 'Bảo hành trọn đời',
+      },
     ],
     priceNote: PRICE_NOTE,
     brands: [
@@ -138,6 +162,27 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
         description: 'Nano Ceramic nhập khẩu Mỹ, bảo hành trọn đời',
         image: PCN_IMAGES.protec[0],
         imageAlt: 'Protec phim cách nhiệt – SaiGon AutoArt',
+      },
+      {
+        id: 'ntech-ceramax',
+        name: 'Ntech & CeraMax',
+        description: 'Ntech (Hàn Quốc) · CeraMax gốm phản xạ nhiệt',
+        image: PCN_IMAGES['ntech-ceramax'][0],
+        imageAlt: 'Ntech & CeraMax phim cách nhiệt – SaiGon AutoArt',
+      },
+      {
+        id: 'rayno',
+        name: 'Rayno',
+        description: 'Nano Carbon Ceramic · Bảo hành 20 năm',
+        image: PCN_IMAGES.rayno[0],
+        imageAlt: 'Rayno phim cách nhiệt – SaiGon AutoArt',
+      },
+      {
+        id: 'global',
+        name: 'Global Window Film',
+        description: 'Nano Ceramic nhập khẩu Mỹ · Bảo hành trọn đời',
+        image: PCN_IMAGES.global[0],
+        imageAlt: 'Global Window Film phim cách nhiệt – SaiGon AutoArt',
       },
     ],
     priceTables: [
@@ -376,10 +421,218 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
               { price: '8.900.000 đ' },
             ],
           },
+          {
+            position: 'Full xe + cửa sổ trời (CRV / SUV)',
+            cells: [
+              { price: 'Liên hệ' },
+              { price: '14.900.000 đ' },
+            ],
+          },
         ],
       },
+      {
+        id: 'ntech-ceramax',
+        brands: ['Ntech & CeraMax'],
+        title: 'Phim cách nhiệt Ntech & CeraMax',
+        subtitle: 'Ntech (NDFOS – Hàn Quốc, bảo hành 10 năm) · CeraMax (gốm phản xạ nhiệt chân không, bảo hành 15 năm)',
+        rowHeader: 'Vị trí kính',
+        columns: [
+          { title: 'Ntech', subtitle: 'Tiêu chuẩn' },
+          { title: 'Ntech', subtitle: 'Cao cấp' },
+          { title: 'Ntech', subtitle: 'Siêu cấp' },
+          { title: 'CeraMax', subtitle: 'SPUTTER' },
+          { title: 'CeraMax', subtitle: 'DIAMOND' },
+        ],
+        rows: [
+          {
+            position: 'Kính lái',
+            cells: [
+              { code: 'Premium IR6070', price: '1.900.000 đ' },
+              { code: 'Blu 50', price: '2.300.000 đ' },
+              { code: 'SIR 60', price: '2.700.000 đ' },
+              { code: 'Sputter 50', price: '5.800.000 đ' },
+              { code: 'CeraMAX 50', price: '3.300.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính sườn trước',
+            cells: [
+              { code: 'HP 25/15BK', price: '700.000 đ' },
+              { code: 'SCH 25/15BK', price: '1.000.000 đ' },
+              { code: 'SIR 15', price: '1.300.000 đ' },
+              { code: 'Sputter 15', price: '2.900.000 đ' },
+              { code: 'CeraMAX 15', price: '2.000.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính sườn sau',
+            cells: [
+              { price: '700.000 đ' },
+              { price: '1.000.000 đ' },
+              { price: '1.300.000 đ' },
+              { price: '2.900.000 đ' },
+              { price: '2.000.000 đ' },
+            ],
+          },
+          {
+            position: 'Khoang sau (xe 7 chỗ)',
+            cells: [
+              { price: '500.000 đ' },
+              { price: '900.000 đ' },
+              { price: '1.000.000 đ' },
+              { price: '2.400.000 đ' },
+              { price: '1.800.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính hậu',
+            cells: [
+              { price: '900.000 đ' },
+              { price: '1.200.000 đ' },
+              { price: '1.700.000 đ' },
+              { price: '3.900.000 đ' },
+              { price: '2.200.000 đ' },
+            ],
+          },
+          {
+            position: 'Trọn gói xe 4–5 chỗ',
+            total: true,
+            cells: [
+              { price: '4.200.000 đ' },
+              { price: '5.500.000 đ' },
+              { price: '7.000.000 đ' },
+              { price: '15.500.000 đ' },
+              { price: '9.500.000 đ' },
+            ],
+          },
+          {
+            position: 'Trọn gói xe 7 chỗ',
+            total: true,
+            cells: [
+              { price: '4.700.000 đ' },
+              { price: '6.400.000 đ' },
+              { price: '8.000.000 đ' },
+              { price: '17.900.000 đ' },
+              { price: '11.300.000 đ' },
+            ],
+          },
+        ],
+        notes: [
+          'Kính nóc tính tương đương 1 tấm kính sườn; giá đã gồm vật liệu, thi công và VAT.',
+        ],
+      },
+      {
+        id: 'rayno',
+        brands: ['Rayno'],
+        title: 'Phim cách nhiệt Rayno',
+        subtitle: 'Công nghệ Nano Carbon Ceramic (Mỹ) · Bảo hành 20 năm · Giá trọn gói theo số chỗ',
+        rowHeader: 'Dòng xe',
+        columns: [
+          { title: 'Tiết kiệm' },
+          { title: 'Tiêu chuẩn' },
+          { title: 'Nâng cao' },
+          { title: 'Siêu cấp' },
+        ],
+        rows: [
+          {
+            position: 'Trọn gói xe 5 chỗ',
+            total: true,
+            cells: [
+              { price: '4.390.000 đ' },
+              { price: '6.990.000 đ' },
+              { price: '8.990.000 đ' },
+              { price: '14.990.000 đ' },
+            ],
+          },
+          {
+            position: 'Trọn gói xe 7 chỗ',
+            total: true,
+            cells: [
+              { price: '4.890.000 đ' },
+              { price: '8.290.000 đ' },
+              { price: '10.390.000 đ' },
+              { price: '16.990.000 đ' },
+            ],
+          },
+        ],
+        notes: [
+          'Giá trọn gói tham khảo theo từng gói phim (chưa gồm VAT); sản phẩm bảo hành 20 năm.',
+        ],
+      },
+      {
+        id: 'global',
+        brands: ['Global Window Film'],
+        title: 'Phim cách nhiệt Global Window Film',
+        subtitle: 'Nano Ceramic siêu co – liên kết chéo · Cản IR 96% · UV 99% · Bảo hành trọn đời',
+        rowHeader: 'Vị trí kính',
+        columns: [
+          { title: 'Supreme Series', subtitle: 'Gói siêu cấp' },
+          { title: 'QDP Ceramic', subtitle: 'Gói tiêu chuẩn' },
+        ],
+        rows: [
+          {
+            position: 'Kính lái',
+            cells: [
+              { code: 'Supreme 50/40', price: '4.900.000 đ' },
+              { code: 'QDP Ceramic 50', price: '2.800.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính sườn trước',
+            cells: [
+              { code: 'Supreme 15', price: '2.700.000 đ' },
+              { code: 'NF Grey 20', price: '1.100.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính sườn sau',
+            cells: [
+              { code: 'Supreme 15/05', price: '2.700.000 đ' },
+              { code: 'NF Grey 20', price: '1.100.000 đ' },
+            ],
+          },
+          {
+            position: 'Kính hậu',
+            cells: [
+              { code: 'Supreme 15/05', price: '2.900.000 đ' },
+              { code: 'NF Charcoal 20', price: '1.300.000 đ' },
+            ],
+          },
+          {
+            position: 'Khoang sau (xe 7 chỗ)',
+            cells: [
+              { code: 'Supreme 05', price: '2.300.000 đ' },
+              { code: 'NF Charcoal', price: '900.000 đ' },
+            ],
+          },
+          {
+            position: 'Trọn gói xe 4 chỗ',
+            total: true,
+            cells: [
+              { price: '13.200.000 đ' },
+              { price: '6.300.000 đ' },
+            ],
+          },
+          {
+            position: 'Trọn gói xe 7 chỗ',
+            total: true,
+            cells: [
+              { price: '15.500.000 đ' },
+              { price: '7.200.000 đ' },
+            ],
+          },
+        ],
+        notes: ['Kính nóc tính theo diện tích kính sườn tương ứng; giá đã gồm vật liệu, thi công và VAT.'],
+      },
     ],
-    galleryImages: [...PCN_IMAGES.vkool, ...PCN_IMAGES['3m'], ...PCN_IMAGES.protec],
+    galleryImages: [
+      ...PCN_IMAGES.vkool,
+      ...PCN_IMAGES['3m'],
+      ...PCN_IMAGES.protec,
+      ...PCN_IMAGES['ntech-ceramax'],
+      ...PCN_IMAGES.rayno,
+      ...PCN_IMAGES.global,
+    ],
   },
 
   {
@@ -436,6 +689,14 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
         description: 'PPF GSWF xuất xứ USA với hai dòng ULTRA (7.5 mils, bóng >140%) và PLATINUM (8 mils, bóng >150%) — bảo vệ bề mặt tối ưu, độ bóng cao, bảo hành 7 năm.',
         highlight: 'Bảo hành 7 năm',
       },
+      {
+        id: 'zappa-ppf',
+        brand: 'Zappa',
+        name: 'Zappa TPU PPF Series',
+        images: PPF_IMAGES['zappa-ppf'],
+        description: 'PPF Zappa xuất xứ USA với các dòng TPU Luxury, Premium (8 mil) và Eternity (12 mil) — lớp phủ tự phục hồi vết xước, độ bóng cao, bảo vệ sơn toàn diện ngoại thất và nội thất.',
+        highlight: 'Xuất xứ USA · TPU self-healing',
+      },
     ],
     priceNote: PRICE_NOTE,
     brands: [
@@ -466,6 +727,13 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
         description: 'Xuất xứ USA · Bảo hành 7 năm',
         image: PPF_IMAGES['gswf-ppf'][0],
         imageAlt: 'GSWF PPF – SaiGon AutoArt',
+      },
+      {
+        id: 'zappa-ppf',
+        name: 'Zappa',
+        description: 'Xuất xứ USA · TPU self-healing · Bảo hành 5–10 năm',
+        image: PPF_IMAGES['zappa-ppf'][0],
+        imageAlt: 'Zappa PPF – SaiGon AutoArt',
       },
     ],
     priceTables: [
@@ -545,7 +813,7 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
         id: 'teckwrap-ppf',
         brands: ['TeckWrap'],
         title: 'Dán PPF TeckWrap',
-        subtitle: 'Xuất xứ USA · Bảo hành 5 năm · Quà tặng: 20 phiếu rửa xe & chăm sóc PPF (3.600.000 đ) + PPF nội thất (3.600.000 đ) · G75 tặng kèm PPF đèn pha/hậu',
+        subtitle: 'Xuất xứ USA · Bảo hành 5 năm · Quà tặng: 20 phiếu rửa xe & chăm sóc PPF (3.600.000 đ) + PPF nội thất (3.600.000 đ) · G75 tặng kèm PPF đèn pha/hậu · Tặng kèm 1 máy thổi công suất lớn',
         rowHeader: 'Dòng xe',
         columns: [
           {
@@ -613,12 +881,84 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
           },
         ],
       },
+      {
+        id: 'zappa-ppf',
+        brands: ['Zappa'],
+        title: 'Dán PPF Zappa',
+        subtitle: 'Xuất xứ USA · TPU tự phục hồi vết xước · Bảo hành 5–10 năm theo dòng phim',
+        rowHeader: 'Gói dán',
+        columns: [
+          { title: 'Medium' },
+          { title: 'Large' },
+          { title: 'X-Large' },
+        ],
+        rows: [
+          { group: '1368 TPU Luxury' },
+          {
+            position: 'Full ngoại thất',
+            total: true,
+            cells: [
+              { price: '20.000.000 đ' },
+              { price: '22.000.000 đ' },
+              { price: '24.000.000 đ' },
+            ],
+          },
+          {
+            position: 'Full nội thất',
+            cells: [
+              { price: '4.000.000 đ' },
+              { price: '4.500.000 đ' },
+              { price: '5.000.000 đ' },
+            ],
+          },
+          { group: '1388 TPU Premium (8 mil)' },
+          {
+            position: 'Full ngoại thất',
+            total: true,
+            cells: [
+              { price: '30.000.000 đ' },
+              { price: '32.000.000 đ' },
+              { price: '34.000.000 đ' },
+            ],
+          },
+          {
+            position: 'Full nội thất',
+            cells: [
+              { price: '5.000.000 đ' },
+              { price: '5.500.000 đ' },
+              { price: '6.000.000 đ' },
+            ],
+          },
+          { group: '1398 TPU Eternity (12 mil)' },
+          {
+            position: 'Full ngoại thất',
+            total: true,
+            cells: [
+              { price: '60.000.000 đ' },
+              { price: '65.000.000 đ' },
+              { price: '70.000.000 đ' },
+            ],
+          },
+          {
+            position: 'Full nội thất',
+            cells: [
+              { price: '6.000.000 đ' },
+              { price: '7.000.000 đ' },
+              { price: '8.000.000 đ' },
+            ],
+          },
+        ],
+        notes: [
+          'Giá tham khảo theo phân khúc xe Medium / Large / X-Large; liên hệ để được khảo sát và báo giá chính xác theo dòng xe.',
+        ],
+      },
     ],
     galleryImages: [
       ...PPF_IMAGES['vkool-ppf'],
       ...PPF_IMAGES['protec-ppf'],
       ...PPF_IMAGES['teckwrap-ppf'],
       ...PPF_IMAGES['gswf-ppf'],
+      ...PPF_IMAGES['zappa-ppf'],
     ],
   },
 
