@@ -10,14 +10,14 @@ const NAV_LINKS = [
 ]
 
 const SERVICES_QUICK = [
-  { label: 'Âm Thanh Ô Tô',         hash: '#am-thanh' },
-  { label: 'Phim Cách Nhiệt',       hash: '#phim-cach-nhiet' },
-  { label: 'Dán PPF',               hash: '#ppf' },
-  { label: 'Wrap Đổi Màu',          hash: '#wrap' },
-  { label: 'Phụ Kiện & Thiết Bị',   hash: '#man-hinh' },
-  { label: 'Detailing',             hash: '#cach-am' },
-  { label: 'Nội Thất & Cách Âm',    hash: '#noi-that' },
-  { label: 'Ngoại Thất & Khung Gầm', hash: '#ngoai-that' },
+  { label: 'Âm Thanh Ô Tô',          slug: 'am-thanh' },
+  { label: 'Phim Cách Nhiệt',        slug: 'phim-cach-nhiet' },
+  { label: 'Dán PPF',                slug: 'ppf' },
+  { label: 'Wrap Đổi Màu',           slug: 'wrap' },
+  { label: 'Phụ Kiện & Thiết Bị',    slug: 'man-hinh' },
+  { label: 'Detailing',              slug: 'cach-am' },
+  { label: 'Nội Thất & Cách Âm',     slug: 'noi-that' },
+  { label: 'Ngoại Thất & Khung Gầm', slug: 'ngoai-that' },
 ]
 
 export default function Footer() {
@@ -66,9 +66,9 @@ export default function Footer() {
             </p>
             <ul className="space-y-2.5">
               {SERVICES_QUICK.map((s) => (
-                <li key={s.hash}>
+                <li key={s.slug}>
                   <Link
-                    to={`/dich-vu${s.hash}`}
+                    to={`/dich-vu/${s.slug}`}
                     className="inline-block font-sans text-base font-medium text-white hover:text-[#D71920] hover:translate-x-1 transition-all duration-200"
                   >
                     {s.label}

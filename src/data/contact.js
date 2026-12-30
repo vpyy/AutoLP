@@ -19,12 +19,12 @@ export const CONTACT_INFO = {
   hours: "Thứ 2 – Chủ nhật: 08:00 – 18:00",
   hoursNote: "Chủ nhật: 7h45 - 18h",
   googleMapsEmbed:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3834.66140166644!2d108.20801667482495!3d16.031132284642858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421901393ace4b%3A0x1fc7e9d3fe7e6386!2zU2FpZ29uIEF1dG8gQXJ0ICYgS2luZyBXcmFwIMSQw6AgTuG6tW5n!5e0!3m2!1svi!2s!4v1797741192687!5m2!1svi!2s",
+    "https://www.google.com/maps?q=16.03133851674741,108.21061305292234&hl=vi&z=17&output=embed",
   googleMapsLink:
-    "https://maps.google.com/?q=Saigon+Auto+Art+King+Wrap+Da+Nang",
+    "https://www.google.com/maps/search/?api=1&query=16.03133851674741,108.21061305292234",
   businessPhone: "+84935790790",
-  latitude: 16.031132,
-  longitude: 108.208017,
+  latitude: 16.03133851674741,
+  longitude: 108.21061305292234,
 };
 
 export const SERVICE_INTERESTS = [

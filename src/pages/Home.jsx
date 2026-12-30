@@ -23,7 +23,7 @@ import { SHOWCASE_SECTIONS } from "../data/showcase";
 import { SEO_CONFIG } from "../utils/seoConfig";
 import sgaaLogo from "../data/sgaa_logo.png";
 import mainhomeImg from "../assets/images/demo/home/mainhome.jpg";
-import home1Img from "../assets/images/demo/home/home1.png";
+import home1Img from "../assets/images/demo/home/home1.jpg";
 import home2Img from "../assets/images/demo/home/home2.jpg";
 import home3Img from "../assets/images/demo/home/home3.jpg";
 import { FOLDER_IMAGES } from "../data/services/galleryImages";
@@ -139,7 +139,7 @@ function HeroBanner() {
       src: decalWrapImg,
       alt: "Âm Thanh Ô Tô",
       label: "Âm Thanh Ô Tô",
-      to: "/dich-vu#am-thanh",
+      to: "/dich-vu/am-thanh",
     },
     {
       src: decalRoofImg,
@@ -411,7 +411,7 @@ function ShowcaseBlock({ section, index }) {
 
   const activeFilterObj = section.filters.find((f) => f.id === activeFilter);
   const targetSlug = activeFilterObj ? activeFilterObj.slug : section.defaultSlug;
-  const serviceLink = `/dich-vu#${targetSlug}`;
+  const serviceLink = `/dich-vu/${targetSlug}`;
 
   return (
     <div
@@ -477,7 +477,7 @@ function ShowcaseBlock({ section, index }) {
                 transition={{ duration: 0.4, delay: (i % 6) * 0.05 }}
               >
                 <Link
-                  to={`/dich-vu#${itemSlug}`}
+                  to={`/dich-vu/${itemSlug}`}
                   className="group relative block overflow-hidden aspect-[4/3]"
                   style={{ border: "1px solid #E5E5E5" }}
                 >

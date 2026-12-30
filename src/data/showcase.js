@@ -1,5 +1,5 @@
 // Ảnh thật showcase trang Home lấy từ các folder dịch vụ trong src/assets/images.
-// `slug` là tab tương ứng trên trang Dịch vụ (/dich-vu#slug).
+// `slug` là tab tương ứng trên trang Dịch vụ (/dich-vu/<slug>).
 import home2Img from '../assets/images/demo/home/home2.jpg'
 import { FOLDER_IMAGE_LISTS } from './services/galleryImages'
 

@@ -1,0 +1,37 @@
+import { renderToString } from 'react-dom/server'
+import { StaticRouter } from 'react-router-dom/server'
+import { HelmetProvider } from 'react-helmet-async'
+import { AppRoutes } from './App.jsx'
+import { SERVICE_TABS } from './data/services'
+
+// Các URL được prerender ra HTML tĩnh (dùng cho cả sitemap).
+export const PRERENDER_ROUTES = [
+  '/',
+  '/dich-vu',
+  '/thu-vien',
+  '/lien-he',
+  ...SERVICE_TABS.map((tab) => `/dich-vu/${tab.slug}`),
+]
+
+export function render(url) {
+  const helmetContext = {}
+  const html = renderToString(
+    <HelmetProvider context={helmetContext}>
+      <StaticRouter location={url}>
+        <AppRoutes />
+      </StaticRouter>
+    </HelmetProvider>
+  )
+  const { helmet } = helmetContext
+  const head = helmet
+    ? [
+        helmet.title.toString(),
+        helmet.meta.toString(),
+        helmet.link.toString(),
+        helmet.script.toString(),
+      ]
+        .filter(Boolean)
+        .join('\n    ')
+    : ''
+  return { html, head }
+}

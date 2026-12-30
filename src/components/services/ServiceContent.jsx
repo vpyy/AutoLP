@@ -98,7 +98,7 @@ export default function ServiceContent({ service }) {
               className="font-display font-black text-white leading-[1.0] mb-3"
               style={{ fontSize: 'clamp(1.8rem, 4vw, 3.2rem)' }}
             >
-              {service.label}
+              {service.seo?.h1 || service.label}
             </h1>
             <p className="max-w-xl leading-relaxed" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1rem' }}>
               {service.description}

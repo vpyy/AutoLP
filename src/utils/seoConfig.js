@@ -13,9 +13,9 @@ export const SEO_CONFIG = {
     image: DEFAULT_OG_IMAGE,
   },
   services: {
-    title: 'Dịch Vụ – SaiGon Auto Art | Phim Cách Nhiệt, PPF, Wrap, Âm Thanh, Nội Thất',
-    description: 'Khám phá các dịch vụ nâng cấp ô tô cao cấp: phim cách nhiệt, PPF bảo vệ, wrap đổi màu, hệ thống âm thanh, nội thất sang trọng.',
-    path: '/dich-vu',
+    title: 'Dịch Vụ Nâng Cấp & Độ Xe Ô Tô Đà Nẵng – SaiGon AutoArt',
+    description: 'Các dịch vụ nâng cấp ô tô tại Đà Nẵng: dán phim cách nhiệt, dán PPF, wrap đổi màu, nâng cấp âm thanh, nội thất & cách âm, ngoại thất & khung gầm, phụ kiện và detailing.',
+    path: '/dich-vu/am-thanh',
     image: DEFAULT_OG_IMAGE,
   },
   gallery: {
