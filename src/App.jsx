@@ -38,6 +38,7 @@ function Layout() {
           <Route path="/"            element={<Home />} />
           <Route path="/dich-vu"     element={<LegacyServicesRedirect />} />
           <Route path="/dich-vu/:slug" element={<Services />} />
+          <Route path="/dich-vu/:slug/:brand" element={<Services />} />
           <Route path="/thu-vien"    element={<Gallery />} />
           <Route path="/lien-he"     element={<Contact />} />
           {/* Fallback */}

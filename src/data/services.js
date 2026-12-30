@@ -85,6 +85,39 @@ Chúng tôi sử dụng thiết bị đo âm thanh thực tế để kiểm tra 
       description: 'Dán phim cách nhiệt ô tô tại Đà Nẵng với phim V-KOOL, 3M, Protec, Ntech & CeraMax, Rayno, Global Window Film. Cản nhiệt tốt, bảo hành chính hãng, thi công chuyên nghiệp. Hotline 0935790790.',
       h1: 'Dán Phim Cách Nhiệt Ô Tô Tại Đà Nẵng',
     },
+    // Landing SEO riêng cho từng thương hiệu phim: /dich-vu/phim-cach-nhiet/<brand>
+    brandLanding: {
+      vkool: {
+        title: 'Dán Phim Cách Nhiệt VKool Ô Tô Đà Nẵng – Phim V-KOOL Chính Hãng | SaiGon AutoArt',
+        h1: 'Dán Phim Cách Nhiệt VKool Tại Đà Nẵng',
+        description: 'Dán phim cách nhiệt VKool (V-KOOL) ô tô tại Đà Nẵng – phim nhập khẩu Mỹ, cản nhiệt vượt trội, độ trong cao, bảo hành chính hãng. Xem bảng giá và liên hệ 0935790790.',
+      },
+      '3m': {
+        title: 'Dán Phim Cách Nhiệt 3M Ô Tô Đà Nẵng – Phim 3M Chính Hãng | SaiGon AutoArt',
+        h1: 'Dán Phim Cách Nhiệt 3M Tại Đà Nẵng',
+        description: 'Dán phim cách nhiệt 3M ô tô tại Đà Nẵng – phim 3M chính hãng công nghệ nano ceramic, bảo hành toàn quốc, tra cứu serial online. Xem bảng giá và liên hệ 0935790790.',
+      },
+      protec: {
+        title: 'Dán Phim Cách Nhiệt Protec Ô Tô Đà Nẵng – Nano Ceramic Mỹ | SaiGon AutoArt',
+        h1: 'Dán Phim Cách Nhiệt Protec Tại Đà Nẵng',
+        description: 'Dán phim cách nhiệt Protec ô tô tại Đà Nẵng – phim Nano Ceramic nhập khẩu Mỹ, cản nhiệt và tia UV hiệu quả, bảo hành trọn đời. Xem bảng giá và liên hệ 0935790790.',
+      },
+      'ntech-ceramax': {
+        title: 'Dán Phim Cách Nhiệt Ntech & CeraMax Ô Tô Đà Nẵng | SaiGon AutoArt',
+        h1: 'Dán Phim Cách Nhiệt Ntech & CeraMax Tại Đà Nẵng',
+        description: 'Dán phim cách nhiệt Ntech & CeraMax ô tô tại Đà Nẵng – Ntech Hàn Quốc bảo hành 10 năm, CeraMax gốm phản xạ nhiệt bảo hành 15 năm. Xem bảng giá và liên hệ 0935790790.',
+      },
+      rayno: {
+        title: 'Dán Phim Cách Nhiệt Rayno Ô Tô Đà Nẵng – Nano Carbon Ceramic | SaiGon AutoArt',
+        h1: 'Dán Phim Cách Nhiệt Rayno Tại Đà Nẵng',
+        description: 'Dán phim cách nhiệt Rayno ô tô tại Đà Nẵng – công nghệ Nano Carbon Ceramic, cản nhiệt ổn định, bảo hành 20 năm. Xem bảng giá và liên hệ 0935790790.',
+      },
+      global: {
+        title: 'Dán Phim Cách Nhiệt Global Window Film Ô Tô Đà Nẵng | SaiGon AutoArt',
+        h1: 'Dán Phim Cách Nhiệt Global Window Film Tại Đà Nẵng',
+        description: 'Dán phim cách nhiệt Global Window Film ô tô tại Đà Nẵng – nano ceramic nhập khẩu Mỹ, cản hồng ngoại 96%, chặn 99% tia UV, bảo hành trọn đời. Xem bảng giá và liên hệ 0935790790.',
+      },
+    },
     bannerImage: PCN_IMAGES.vkool[0],
     intro: `Phim cách nhiệt là một trong những hạng mục được khách hàng tin tưởng đầu tư sớm nhất khi nhận xe mới — và lý do hoàn toàn hợp lý. Với điều kiện thời tiết nắng nóng tại Việt Nam, nhiệt độ trong xe có thể lên đến 60–70°C nếu không có phim bảo vệ, gây hại trực tiếp cho da ghế, taplo và hệ thống điện tử nội thất.
 
@@ -982,11 +1015,11 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
     slug: 'wrap',
     label: 'Wrap Đổi Màu',
     labelEn: 'Color Change Wrap',
-    description: 'Wrap đổi màu ô tô tại Đà Nẵng với decal đổi màu cao cấp — thay đổi diện mạo xe hoàn toàn, đa dạng bề mặt, giữ nguyên sơn gốc, có thể hoàn nguyên.',
+    description: 'Dán decal đổi màu ô tô tại Đà Nẵng — wrap đổi màu cao cấp: thay đổi diện mạo xe hoàn toàn, đa dạng bề mặt, giữ nguyên sơn gốc, có thể hoàn nguyên.',
     seo: {
-      title: 'Wrap Đổi Màu Ô Tô Đà Nẵng – Decal Đổi Màu Cao Cấp | SaiGon AutoArt',
-      description: 'Wrap đổi màu ô tô tại Đà Nẵng: decal Vinyl Frog, TeckWrap, Color PPF — thay đổi diện mạo xe, giữ nguyên sơn gốc, có thể hoàn nguyên. Thi công chuyên nghiệp, bảo hành rõ ràng.',
-      h1: 'Wrap Đổi Màu Ô Tô Tại Đà Nẵng',
+      title: 'Dán Decal Đổi Màu Ô Tô Đà Nẵng – Wrap Đổi Màu Cao Cấp | SaiGon AutoArt',
+      description: 'Dán decal đổi màu ô tô tại Đà Nẵng – wrap đổi màu Vinyl Frog, TeckWrap, Color PPF: thay đổi diện mạo xe, giữ nguyên sơn gốc, có thể hoàn nguyên. Thi công chuyên nghiệp, bảo hành rõ ràng. Hotline 0935790790.',
+      h1: 'Dán Decal Đổi Màu Ô Tô Tại Đà Nẵng',
     },
     bannerImage: WRAP_IMAGES['vinyl-frog'][0],
     intro: `Wrap đổi màu cho phép thay đổi hoàn toàn diện mạo xe mà không cần sơn lại — sơn gốc được giữ nguyên 100% bên dưới. Đây là giải pháp được nhiều chủ xe lựa chọn khi muốn cá nhân hóa xe, thay đổi phong cách hoặc đơn giản là chán màu cũ mà không muốn mất đi màu sơn gốc.
@@ -1257,9 +1290,9 @@ Với camera hành trình, chúng tôi đi dây ẩn hoàn toàn trong trần xe
     labelEn: 'Detailing & Ceramic Coating',
     description: 'Chăm sóc và detailing ô tô tại Đà Nẵng — làm mới và bảo vệ xe toàn diện với gói Detailing chi tiết 8 bước hoặc các hạng mục vệ sinh, phục hồi làm riêng theo nhu cầu.',
     seo: {
-      title: 'Chăm Sóc & Detailing Ô Tô Đà Nẵng – Gói 8 Bước Chuyên Nghiệp | SaiGon AutoArt',
+      title: 'Chăm Sóc Và Detailing Ô Tô Đà Nẵng – Gói 8 Bước Chuyên Nghiệp | SaiGon AutoArt',
       description: 'Chăm sóc và detailing ô tô tại Đà Nẵng với gói Detailing 8 bước: dọn nội thất, vệ sinh khoang máy, tẩy ố kính, đánh bóng hiệu chỉnh sơn, vệ sinh điều hòa. Hotline 0935790790.',
-      h1: 'Chăm Sóc & Detailing Ô Tô Tại Đà Nẵng',
+      h1: 'Chăm Sóc Và Detailing Ô Tô Tại Đà Nẵng',
     },
     bannerImage: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1400&q=80',
     intro: `Detailing không đơn thuần là rửa xe — đó là quy trình làm sạch, phục hồi và bảo vệ xe toàn diện từ cabin, khoang máy, kính xe, điều hòa cho đến bề mặt sơn và gầm xe.
@@ -1328,11 +1361,11 @@ Bên cạnh gói tổng thể, khách hàng có thể chọn từng hạng mục
     slug: 'noi-that',
     label: 'Nội Thất & Cách Âm',
     labelEn: 'Interior',
-    description: 'Nội thất & cách âm chống ồn ô tô tại Đà Nẵng: sàn Limousine, ghế da cao cấp, đổi màu toàn bộ nội thất và cách âm sàn, cửa, trần, hốc bánh — thi công thủ công tỉ mỉ theo từng xe.',
+    description: 'Cách âm chống ồn & nội thất ô tô tại Đà Nẵng: sàn Limousine, ghế da cao cấp, đổi màu toàn bộ nội thất và cách âm sàn, cửa, trần, hốc bánh — thi công thủ công tỉ mỉ theo từng xe.',
     seo: {
-      title: 'Nội Thất & Cách Âm Chống Ồn Ô Tô Đà Nẵng – Ghế Da, Sàn Limousine | SaiGon AutoArt',
-      description: 'Bọc ghế da, đổi màu nội thất, trải sàn Limousine và cách âm chống ồn ô tô tại Đà Nẵng: sàn, cửa, trần, capo, hốc bánh. Thi công thủ công tỉ mỉ theo từng xe. Hotline 0935790790.',
-      h1: 'Nội Thất & Cách Âm Chống Ồn Ô Tô Tại Đà Nẵng',
+      title: 'Cách Âm Chống Ồn & Nội Thất Ô Tô Đà Nẵng – Ghế Da, Sàn Limousine | SaiGon AutoArt',
+      description: 'Cách âm chống ồn và nội thất ô tô tại Đà Nẵng: cách âm sàn, cửa, trần, hốc bánh; bọc ghế da, đổi màu nội thất, trải sàn Limousine. Thi công thủ công tỉ mỉ theo từng xe. Hotline 0935790790.',
+      h1: 'Cách Âm Chống Ồn & Nội Thất Ô Tô Tại Đà Nẵng',
     },
     bannerImage: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80',
     intro: `Nội thất là không gian bạn tiếp xúc trực tiếp mỗi ngày — và chất lượng thi công nội thất thể hiện rõ nhất qua những chi tiết nhỏ: đường chỉ may thẳng hay lệch, da bọc có căng đều hay nhăn tại góc, thảm sàn có khớp chuẩn hay bị nhô lên ở mép.

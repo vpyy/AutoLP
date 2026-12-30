@@ -43,14 +43,18 @@ const fadeUp = {
   transition: { duration: 0.6 },
 }
 
-export default function ServiceContent({ service }) {
+export default function ServiceContent({
+  service,
+  brandFromUrl = null,
+  onBrandChange = null,
+}) {
   const hasPriceTables = (service?.priceTables?.length || 0) > 0
   const defaultBrandId = hasPriceTables ? service?.brands?.[0]?.id ?? null : null
-  const [activeBrand, setActiveBrand] = useState(defaultBrandId)
+  const [activeBrand, setActiveBrand] = useState(brandFromUrl || defaultBrandId)
 
   useEffect(() => {
-    setActiveBrand(defaultBrandId)
-  }, [service?.id, defaultBrandId])
+    setActiveBrand(brandFromUrl || defaultBrandId)
+  }, [service?.id, defaultBrandId, brandFromUrl])
 
   if (!service) return null
 
@@ -143,7 +147,13 @@ export default function ServiceContent({ service }) {
                 <BrandFilter
                   brands={service.brands}
                   activeId={effectiveBrandId}
-                  onSelect={setActiveBrand}
+                  onSelect={(id) => {
+                    if (onBrandChange && service.brandLanding) {
+                      if (id) onBrandChange(id)
+                    } else {
+                      setActiveBrand(id)
+                    }
+                  }}
                   showAll={!hasPriceTables}
                 />
               </div>

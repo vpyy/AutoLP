@@ -813,6 +813,72 @@ function LocationMap() {
   );
 }
 
+// ── Keyword service links (SEO nội bộ) ───────────────────────────────────────
+const KEYWORD_LINKS = [
+  { label: "Dán PPF ô tô Đà Nẵng", to: "/dich-vu/ppf" },
+  { label: "Dán phim cách nhiệt ô tô Đà Nẵng", to: "/dich-vu/phim-cach-nhiet" },
+  { label: "Dán phim cách nhiệt VKool Đà Nẵng", to: "/dich-vu/phim-cach-nhiet/vkool" },
+  { label: "Nâng cấp âm thanh ô tô Đà Nẵng", to: "/dich-vu/am-thanh" },
+  { label: "Cách âm chống ồn ô tô Đà Nẵng", to: "/dich-vu/noi-that" },
+  { label: "Nội thất ô tô Đà Nẵng", to: "/dich-vu/noi-that" },
+  { label: "Dán decal đổi màu ô tô Đà Nẵng", to: "/dich-vu/wrap" },
+  { label: "Độ ngoại thất, khung gầm ô tô Đà Nẵng", to: "/dich-vu/ngoai-that" },
+  { label: "Nâng cấp phụ kiện, màn hình ô tô Đà Nẵng", to: "/dich-vu/man-hinh" },
+  { label: "Chăm sóc và detailing ô tô Đà Nẵng", to: "/dich-vu/cach-am" },
+];
+
+function SeoKeywordSection() {
+  return (
+    <section
+      className="section-padding"
+      style={{ background: "#FFFFFF", borderTop: "1px solid #E5E5E5" }}
+      aria-label="Dịch vụ nâng cấp ô tô và độ xe ô tô tại Đà Nẵng"
+    >
+      <div className="container-custom">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <SectionTitle
+            label="Dịch Vụ Nổi Bật"
+            title="Nâng Cấp Ô Tô Đà Nẵng &"
+            titleAccent="Độ Xe Ô Tô Đà Nẵng"
+          />
+        </motion.div>
+        <p className="mt-6 max-w-3xl leading-relaxed" style={{ color: "#4A4A4A" }}>
+          SaiGon AutoArt là xưởng nâng cấp ô tô và độ xe ô tô tại Đà Nẵng:
+          dán PPF, dán phim cách nhiệt VKool, dán decal đổi màu, nâng cấp
+          âm thanh, cách âm chống ồn, nội thất, ngoại thất – khung gầm, phụ
+          kiện và chăm sóc detailing. Chọn hạng mục bạn cần để xem bảng giá và
+          hình ảnh thực tế.
+        </p>
+        <ul className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {KEYWORD_LINKS.map((item) => (
+            <li key={item.label}>
+              <Link
+                to={item.to}
+                className="group flex items-center justify-between gap-3 px-4 py-3.5 transition-colors duration-200 hover:border-[#D71920]"
+                style={{ border: "1px solid #E5E5E5", background: "#FFFFFF" }}
+              >
+                <span className="font-display font-semibold text-sm text-[#1A1A1A] group-hover:text-[#D71920] transition-colors duration-200">
+                  {item.label}
+                </span>
+                <ArrowRight
+                  size={15}
+                  className="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                  style={{ color: "#D71920" }}
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 // ── Page ──────────────────────────────────────────────────────────────────────
 export default function Home() {
   return (
@@ -823,6 +889,7 @@ export default function Home() {
       <ServicesShowcase />
       <WhyUs />
       <Process />
+      <SeoKeywordSection />
       <LocationMap />
     </>
   );

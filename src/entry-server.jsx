@@ -10,7 +10,12 @@ export const PRERENDER_ROUTES = [
   '/dich-vu',
   '/thu-vien',
   '/lien-he',
-  ...SERVICE_TABS.map((tab) => `/dich-vu/${tab.slug}`),
+  ...SERVICE_TABS.flatMap((tab) => [
+    `/dich-vu/${tab.slug}`,
+    ...Object.keys(tab.brandLanding || {}).map(
+      (brandId) => `/dich-vu/${tab.slug}/${brandId}`
+    ),
+  ]),
 ]
 
 export function render(url) {

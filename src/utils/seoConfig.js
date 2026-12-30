@@ -7,26 +7,26 @@ export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`
 
 export const SEO_CONFIG = {
   home: {
-    title: 'SaiGon Auto Art – Nâng Cấp & Độ Xe Chuyên Nghiệp Tại Đà Nẵng',
-    description: 'Chuyên phim cách nhiệt, dán PPF, wrap đổi màu, âm thanh, nội thất và nâng cấp ô tô cao cấp tại TP. Đà Nẵng. Elevate Your Drive.',
+    title: 'Nâng Cấp Ô Tô & Độ Xe Ô Tô Đà Nẵng – SaiGon AutoArt',
+    description: 'Nâng cấp ô tô Đà Nẵng và độ xe ô tô Đà Nẵng chuyên nghiệp: dán PPF, phim cách nhiệt VKool, decal đổi màu, âm thanh, cách âm chống ồn, detailing. Hotline 0935790790.',
     path: '/',
     image: DEFAULT_OG_IMAGE,
   },
   services: {
-    title: 'Dịch Vụ Nâng Cấp & Độ Xe Ô Tô Đà Nẵng – SaiGon AutoArt',
-    description: 'Các dịch vụ nâng cấp ô tô tại Đà Nẵng: dán phim cách nhiệt, dán PPF, wrap đổi màu, nâng cấp âm thanh, nội thất & cách âm, ngoại thất & khung gầm, phụ kiện và detailing.',
+    title: 'Dịch Vụ Nâng Cấp Ô Tô & Độ Xe Ô Tô Đà Nẵng – SaiGon AutoArt',
+    description: 'Các dịch vụ nâng cấp ô tô tại Đà Nẵng: dán PPF, dán phim cách nhiệt VKool, dán decal đổi màu, nâng cấp âm thanh, cách âm chống ồn, nội thất, ngoại thất, phụ kiện và detailing.',
     path: '/dich-vu/am-thanh',
     image: DEFAULT_OG_IMAGE,
   },
   gallery: {
-    title: 'Thư Viện Hình Ảnh – SaiGon Auto Art | Công Trình Độ Xe Thực Tế',
-    description: 'Xem các công trình nâng cấp ô tô thực tế của SaiGon Auto Art: phim cách nhiệt, PPF, wrap xe, âm thanh, nội thất cao cấp.',
+    title: 'Thư Viện Hình Ảnh Nâng Cấp, Độ Xe Ô Tô Đà Nẵng – SaiGon AutoArt',
+    description: 'Xem các công trình nâng cấp ô tô và độ xe thực tế tại Đà Nẵng của SaiGon AutoArt: phim cách nhiệt, PPF, wrap xe, âm thanh, nội thất cao cấp.',
     path: '/thu-vien',
     image: DEFAULT_OG_IMAGE,
   },
   contact: {
-    title: 'Liên Hệ – SaiGon Auto Art | Đặt Lịch Tư Vấn & Dịch Vụ',
-    description: 'Liên hệ SaiGon Auto Art tại Đà Nẵng. Hotline 0935790790, Zalo 0794356789. Mở cửa Thứ 2 – Thứ 7, 08:00 – 18:00.',
+    title: 'Liên Hệ – SaiGon AutoArt | Nâng Cấp Ô Tô & Độ Xe Ô Tô Đà Nẵng',
+    description: 'Liên hệ SaiGon AutoArt tại Đà Nẵng để được tư vấn nâng cấp ô tô, độ xe ô tô. Hotline 0935790790, Zalo 0794356789. Mở cửa Thứ 2 – Chủ nhật, 08:00 – 18:00.',
     path: '/lien-he',
     image: DEFAULT_OG_IMAGE,
   },

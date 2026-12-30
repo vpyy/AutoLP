@@ -181,8 +181,8 @@ export const SERVICE_TAB_GALLERY = {
 // Tối đa 3 ảnh cho mỗi card hạng mục ở tab 4–7.
 export const CATEGORY_CARD_IMAGES = {
   // Tab 4 – Âm thanh
-  'loa-canh-cua': pic('audio', 'loa6', 'loa5', 'loa7'),
-  'loa-tweeter': pic('audio', 'loa4', 'loa3', 'loa1'),
+  'loa-canh-cua': pic('audio', 'loamoi1', 'loamoi3', 'loamoi4'),
+  'loa-tweeter': pic('audio', 'loamoi2', 'loamoi5', 'loa4'),
   subwoofer: pic('audio', 'loasub2', 'loasub3', 'loasub4'),
   ampli: pic('audio', 'loasub1', 'web-ampli-focal', 'web-ampli-audison'),
   dsp: pic('audio', 'loa8', 'loadsp1', 'loadsp2'),

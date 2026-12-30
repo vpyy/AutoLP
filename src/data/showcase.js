@@ -24,7 +24,7 @@ const wrapItems = toItems(
 )
 
 const speakerItems = toItems(
-  named('audio', (name) => /^loa[1-7]$/.test(name)),
+  named('audio', (name) => /^(loa[1-7]|loamoi[1-5])$/.test(name)),
   'spk',
   'Loa & Tweeter',
   'Loa và tweeter nâng cấp âm thanh ô tô – SaiGon AutoArt'

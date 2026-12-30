@@ -13,22 +13,44 @@ const DEFAULT_TAB = SERVICE_TABS[0].slug
 const findService = (slug) => SERVICE_TABS.find((t) => t.slug === slug)
 
 export default function Services() {
-  const { slug } = useParams()
+  const { slug, brand } = useParams()
   const location = useLocation()
   const navigate = useNavigate()
   const service = findService(slug)
+  const brandLanding = service && brand ? service.brandLanding?.[brand] : null
+  const brandInfo = brandLanding
+    ? service.brands?.find((item) => item.id === brand)
+    : null
+  const validBrand = brandInfo ? brand : null
   const activeTab = service ? service.slug : DEFAULT_TAB
-  const activeService = service || SERVICE_TABS[0]
+  const baseService = service || SERVICE_TABS[0]
+  const activeService = brandInfo
+    ? {
+        ...baseService,
+        description: brandLanding.description,
+        seo: {
+          ...baseService.seo,
+          title: brandLanding.title,
+          description: brandLanding.description,
+          h1: brandLanding.h1,
+        },
+      }
+    : baseService
 
   // Slug không hợp lệ -> về tab mặc định (kể cả link cũ /dich-vu#slug)
+  // Brand không hợp lệ -> về trang dịch vụ gốc
   useEffect(() => {
     if (!service) {
       const legacySlug = location.hash ? location.hash.replace('#', '') : null
       const target = findService(legacySlug) ? legacySlug : DEFAULT_TAB
       navigate(`/dich-vu/${target}`, { replace: true })
+      return
+    }
+    if (brand && !validBrand) {
+      navigate(`/dich-vu/${service.slug}`, { replace: true })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slug])
+  }, [slug, brand])
 
   const handleTabChange = (nextSlug) => {
     if (nextSlug === activeTab) return
@@ -36,8 +58,14 @@ export default function Services() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const handleBrandChange = (nextBrandId) => {
+    if (!nextBrandId || !service?.brandLanding?.[nextBrandId]) return
+    if (nextBrandId === validBrand) return
+    navigate(`/dich-vu/${service.slug}/${nextBrandId}`)
+  }
+
   const seo = activeService.seo || {}
-  const path = `/dich-vu/${activeService.slug}`
+  const path = `/dich-vu/${activeService.slug}${validBrand ? `/${validBrand}` : ''}`
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -97,7 +125,11 @@ export default function Services() {
         aria-labelledby={`tab-${activeTab}`}
         style={{ background: '#FFFFFF' }}
       >
-        <ServiceContent service={activeService} />
+        <ServiceContent
+          service={activeService}
+          brandFromUrl={validBrand}
+          onBrandChange={handleBrandChange}
+        />
       </div>
     </>
   )
