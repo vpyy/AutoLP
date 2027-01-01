@@ -57,10 +57,21 @@ const audioSystemItems = [
 ]
 
 const screenItems = toItems(
-  named('accessories', (name) => name.startsWith('pk-manhinh') || name.startsWith('pk-androidbox')),
+  named(
+    'accessories',
+    (name) =>
+      (name.startsWith('pk-manhinh') && !name.includes('goidau')) ||
+      name.startsWith('pk-androidbox')
+  ),
   'scr',
   'Màn Hình Android',
   'Màn hình Android và Android Box ô tô – SaiGon AutoArt'
+)
+const headrestItems = toItems(
+  named('accessories', (name) => name === 'pk-manhinhgoidau'),
+  'hr',
+  'Màn Hình Gối Đầu',
+  'Màn hình gối đầu giải trí gắn sau tựa đầu ô tô – SaiGon AutoArt'
 )
 const cameraItems = toItems(
   named(
@@ -117,14 +128,15 @@ export const SHOWCASE_SECTIONS = [
     title: 'Phụ Kiện',
     titleAccent: 'Ô Tô',
     description:
-      'Màn hình Android, camera hành trình và các thiết bị đèn chiếu sáng giúp việc lái xe tiện nghi và an toàn hơn.',
+      'Màn hình Android, màn hình gối đầu, camera hành trình và các thiết bị đèn chiếu sáng giúp việc lái xe tiện nghi và an toàn hơn.',
     defaultSlug: 'man-hinh',
     filters: [
       { id: 'all', label: 'Tất Cả', slug: 'man-hinh' },
       { id: 'scr', label: 'Màn Hình Android', slug: 'man-hinh' },
+      { id: 'hr', label: 'Màn Hình Gối Đầu', slug: 'man-hinh' },
       { id: 'cam', label: 'Camera Hành Trình', slug: 'man-hinh' },
       { id: 'led', label: 'Đèn Chiếu Sáng', slug: 'ngoai-that' },
     ],
-    items: [...screenItems, ...cameraItems, ...lightItems],
+    items: [...screenItems, ...headrestItems, ...cameraItems, ...lightItems],
   },
 ]

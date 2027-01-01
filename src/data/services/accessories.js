@@ -1,7 +1,7 @@
 /**
  * Dữ liệu cho Tab 7 – Phụ kiện & Thiết bị (id: man-hinh)
  */
-import { FOLDER_IMAGES, pendingImage } from './galleryImages'
+import { FOLDER_IMAGES } from './galleryImages'
 
 const ACCESSORIES_IMAGES = FOLDER_IMAGES.accessories
 
@@ -101,13 +101,6 @@ export const ACCESSORIES_CATEGORIES = [
     description: 'Hiển thị tốc độ, biển báo trên kính lái',
     image: ACCESSORIES_IMAGES['manhinhthongbaogiaothong'],
     imageAlt: 'Màn hình cảnh báo giao thông HUD VIETMAP – SaiGon AutoArt',
-  },
-  {
-    id: 'ghe-goi-dau',
-    name: 'Ghế gối đầu',
-    description: 'Gối tựa đầu, gối cổ theo xe',
-    image: pendingImage('Chờ bổ sung ảnh\nghế gối đầu'),
-    imageAlt: 'Ghế gối đầu ô tô – SaiGon AutoArt',
   },
   {
     id: 'ban-lam-viec',
@@ -355,16 +348,6 @@ export const ACCESSORIES_TABLE_ROWS = [
     unit: 'Cái',
     price: 'Liên hệ',
     note: 'Tùy dòng xe',
-  },
-
-  // Ghế gối đầu
-  {
-    group: 'ghe-goi-dau',
-    category: 'Ghế gối đầu',
-    product: 'Ghế gối đầu ô tô',
-    unit: 'Cái',
-    price: 'Liên hệ',
-    note: 'Tùy mẫu, chất liệu',
   },
 
   // Bàn làm việc

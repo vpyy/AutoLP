@@ -238,6 +238,5 @@ export const CATEGORY_CARD_IMAGES = {
   'kich-binh-bom-lop': pic('accessories', 'kichbinhbomlop'),
   'ung-dung-giao-thong': pic('accessories', 'ungdunghotrogiaothong'),
   'man-hinh-hud': pic('accessories', 'manhinhthongbaogiaothong'),
-  'ghe-goi-dau': [pendingImage('Chờ bổ sung ảnh\nghế gối đầu')],
   'ban-lam-viec': pic('accessories', 'banlamviecoto'),
 }

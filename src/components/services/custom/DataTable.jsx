@@ -61,9 +61,10 @@ export default function DataTable({
         </div>
       )}
 
-      {/* Bảng cuộn ngang trên mobile */}
+      {/* Bảng cuộn ngang trên mobile. `relative` giữ span sr-only (absolute) bên trong khung cuộn,
+          tránh nó thoát ra theo toạ độ bảng rộng và làm lệch layout viewport trên mobile. */}
       <motion.div
-        className="overflow-x-auto w-full"
+        className="relative overflow-x-auto w-full"
         style={{ WebkitOverflowScrolling: 'touch' }}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
