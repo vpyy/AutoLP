@@ -9,6 +9,7 @@ import DataTable from './DataTable'
 import ServiceCTA from './ServiceCTA'
 import ServiceVideos from '../ServiceVideos'
 import SectionTitle from '../../common/SectionTitle'
+import ResponsiveImage from '../../common/ResponsiveImage'
 import {
   ACCESSORIES_BANNER,
   ACCESSORIES_CATEGORIES,
@@ -48,7 +49,7 @@ export default function AccessoriesService({ service }) {
     <div>
       {/* A. Banner */}
       <div className="relative overflow-hidden" style={{ minHeight: '260px' }}>
-        <img
+        <ResponsiveImage sizes="100vw" fetchpriority="high"
           src={ACCESSORIES_BANNER.image}
           alt={ACCESSORIES_BANNER.imageAlt}
           className="w-full h-full object-cover absolute inset-0"

@@ -8,7 +8,7 @@ export const organizationSchema = {
   '@type': 'Organization',
   name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/sgaa_logo.png`,
+  logo: `${SITE_URL}/sgaa_logo.webp`,
   description: 'Chuyên nâng cấp, bảo vệ và hoàn thiện trải nghiệm ô tô tại TP. Đà Nẵng. Phim cách nhiệt, PPF, wrap đổi màu, âm thanh, nội thất cao cấp.',
   sameAs: [
     CONTACT_INFO.facebookLink,
@@ -38,7 +38,7 @@ export const organizationSchema = {
   },
   telephone: CONTACT_INFO.businessPhone,
   email: CONTACT_INFO.email,
-  image: `${SITE_URL}/sgaa_logo.png`,
+  image: `${SITE_URL}/sgaa_logo.webp`,
 }
 
 /**
@@ -48,7 +48,7 @@ export const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'AutomotiveRepair',
   name: SITE_NAME,
-  image: `${SITE_URL}/sgaa_logo.png`,
+  image: `${SITE_URL}/sgaa_logo.webp`,
   description: 'Dịch vụ nâng cấp ô tô cao cấp: phim cách nhiệt, PPF, wrap, âm thanh, nội thất, ngoại thất tại TP. Đà Nẵng.',
   address: {
     '@type': 'PostalAddress',

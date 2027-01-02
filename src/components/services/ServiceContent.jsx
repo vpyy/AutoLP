@@ -14,6 +14,7 @@ import PriceTable from './PriceTable'
 import PriceMatrix from './PriceMatrix'
 import ServiceVideos from './ServiceVideos'
 import SectionTitle from '../common/SectionTitle'
+import ResponsiveImage from '../common/ResponsiveImage'
 import BrandFilter from './custom/BrandFilter'
 import ServiceImageMarquee from './ServiceImageMarquee'
 import { SERVICE_TAB_GALLERY } from '../../data/services/galleryImages'
@@ -97,8 +98,10 @@ export default function ServiceContent({
     <div>
       {/* A. Service Banner */}
       <div className="relative overflow-hidden" style={{ minHeight: '260px' }}>
-        <img
+        <ResponsiveImage
           src={service.bannerImage}
+          sizes="100vw"
+          fetchpriority="high"
           alt={`${service.label} – SaiGon Auto Art`}
           className="w-full h-full object-cover absolute inset-0"
           loading="eager"
@@ -263,7 +266,7 @@ export default function ServiceContent({
                       style={{ border: '1px solid #141414', background: '#F5F5F5' }}
                     >
                       <div className="relative overflow-hidden aspect-[4/3] lg:aspect-[3/4]">
-                        <img
+                        <ResponsiveImage
                           src={activeBrandInfo.image}
                           alt={activeBrandInfo.imageAlt || activeBrandInfo.name}
                           loading="lazy"

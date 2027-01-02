@@ -1,3 +1,5 @@
+import ResponsiveImage from '../common/ResponsiveImage'
+
 /**
  * ServiceImageMarquee – dải 6 ảnh trượt ngang lặp vô hạn cho tab 1–3.
  * Hiển thị 4 ảnh trên 1 hàng ở desktop (2 ở tablet, ~1.5 ở mobile).
@@ -45,6 +47,11 @@ export default function ServiceImageMarquee({ images = [], label = 'Hình ảnh 
           border: 1px solid #E5E5E5;
           background: #F5F5F5;
           display: block;
+          transition: border-color 300ms ease, box-shadow 300ms ease;
+        }
+        .svc-strip-item:hover {
+          border-color: #D71920;
+          box-shadow: 0 8px 20px rgba(215, 25, 32, 0.22);
         }
         @media (min-width: 640px) {
           .svc-strip-item { width: calc(50cqw - 8px); }
@@ -60,6 +67,7 @@ export default function ServiceImageMarquee({ images = [], label = 'Hình ảnh 
         }
         @media (prefers-reduced-motion: reduce) {
           .svc-strip-track { animation: none; flex-wrap: nowrap; }
+          .svc-strip-item { transition: none; }
           .svc-strip-item img { transition: none; }
         }
       `}</style>
@@ -79,7 +87,7 @@ export default function ServiceImageMarquee({ images = [], label = 'Hình ảnh 
           <div key={copy} className="svc-strip-group" aria-hidden={copy === 1}>
             {images.map((item, i) => (
               <div key={`${item.src}-${i}`} className="svc-strip-item group">
-                <img
+                <ResponsiveImage defer sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 68vw"
                   src={item.src}
                   alt={item.alt || item.label}
                   loading="lazy"

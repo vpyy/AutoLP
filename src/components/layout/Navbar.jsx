@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Phone, MapPin } from 'lucide-react'
 import { CONTACT_INFO } from '../../data/contact'
 import sgaaLogo from '../../data/sgaa_logo.png'
+import ResponsiveImage from '../common/ResponsiveImage'
 
 const NAV_LINKS = [
   { label: 'Giới thiệu',  to: '/' },
@@ -50,7 +51,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo - Left */}
             <Link to="/" className="flex items-center shrink-0 group">
-              <img
+              <ResponsiveImage loading="eager"
                 src={sgaaLogo}
                 alt="SaiGon Auto Art"
                 className="h-14 md:h-16 w-auto rounded-full object-contain transition-transform duration-300 group-hover:scale-105"
@@ -154,7 +155,7 @@ export default function Navbar() {
             >
               <div className="flex items-center justify-between p-6" style={{ borderBottom: '1px solid #E5E5E5' }}>
                 <div className="flex items-center gap-3">
-                  <img src={sgaaLogo} alt="SaiGon Auto Art" className="h-12 w-12 rounded-full object-contain" />
+                  <ResponsiveImage loading="eager" src={sgaaLogo} alt="SaiGon Auto Art" className="h-12 w-12 rounded-full object-contain" />
                   <span className="font-display font-bold text-base text-[#D71920] tracking-wide">Sài Gòn Auto Art</span>
                 </div>
                 <button

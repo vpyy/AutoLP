@@ -2,6 +2,7 @@ import { useState, useMemo, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react'
 import SeoHead from '../components/common/SeoHead'
+import ResponsiveImage from '../components/common/ResponsiveImage'
 import PageBanner from '../components/common/PageBanner'
 import BrandMarquee from '../components/common/BrandMarquee'
 import Lightbox from '../components/ui/Lightbox'
@@ -25,8 +26,9 @@ function GalleryItem({ item, index, onClick }) {
       }}
       onClick={() => onClick(item)}
     >
-      <img
+      <ResponsiveImage
         src={item.thumb}
+        sizes={item.size === 'wide' ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'}
         alt={item.alt}
         loading="lazy"
         className="w-full h-full object-cover absolute inset-0 transition-transform duration-700 group-hover:scale-105"
@@ -97,7 +99,7 @@ export default function Gallery() {
       <PageBanner
         label="Our Gallery"
         title="THƯ VIỆN ẢNH THI CÔNG"
-        titleAccent="Ô TÔ ĐÀ NẴNG"
+        titleAccent="SAIGON AUTO ART"
         subtitle="Thư viện hình ảnh đội ngũ nhân viên thi công thực tế và sản phẩm sau khi hoàn thiện của SaiGon Auto Art: phim cách nhiệt, PPF, wrap, nội thất, ngoại thất và nhiều hơn nữa"
         image={galleryBanner}
       />

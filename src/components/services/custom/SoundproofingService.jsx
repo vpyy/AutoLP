@@ -11,6 +11,7 @@ import ServicePriceTable from './ServicePriceTable'
 import ServiceCTA from './ServiceCTA'
 import ServiceVideos from '../ServiceVideos'
 import SectionTitle from '../../common/SectionTitle'
+import ResponsiveImage from '../../common/ResponsiveImage'
 import {
   SOUNDDEADENING_BANNER,
   SOUNDDEADENING_CATEGORIES,
@@ -47,7 +48,7 @@ export default function SoundproofingService({ service }) {
     <div>
       {/* A. Banner */}
       <div className="relative overflow-hidden" style={{ minHeight: '260px' }}>
-        <img
+        <ResponsiveImage sizes="100vw" fetchpriority="high"
           src={SOUNDDEADENING_BANNER.image}
           alt={SOUNDDEADENING_BANNER.imageAlt}
           className="w-full h-full object-cover absolute inset-0"

@@ -1,10 +1,12 @@
 /**
  * PriceMatrix – bảng giá dạng ma trận (vị trí kính × gói phim), không phân trang.
  */
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 
 export default function PriceMatrix({ table }) {
   const { title, subtitle, columns = [], rows = [], notes = [], rowHeader = 'Vị trí kính' } = table
+  const [hoveredRow, setHoveredRow] = useState(null)
 
   if (!columns.length || !rows.length) return null
 
@@ -85,15 +87,20 @@ export default function PriceMatrix({ table }) {
 
             const isTotal = row.total
             const rowBg = ri % 2 === 1 ? '#FFEB99' : '#FFF6D6'
+            const isHovered = hoveredRow === ri
+            const cellBg = isHovered ? '#FFF0B8' : rowBg
 
             return (
               <div
                 key={ri}
+                onMouseEnter={() => setHoveredRow(ri)}
+                onMouseLeave={() => setHoveredRow(null)}
                 className="grid"
                 style={{
                   gridTemplateColumns: `minmax(150px, 1.15fr) repeat(${columns.length}, minmax(120px, 1fr))`,
-                  background: rowBg,
+                  background: cellBg,
                   borderTop: '1px solid #E8C84A',
+                  transition: 'background 150ms ease',
                 }}
               >
                 <div
@@ -103,8 +110,9 @@ export default function PriceMatrix({ table }) {
                     position: 'sticky',
                     left: 0,
                     zIndex: 1,
-                    background: rowBg,
+                    background: cellBg,
                     boxShadow: '1px 0 0 #E8C84A',
+                    transition: 'background 150ms ease',
                   }}
                 >
                   {row.position}

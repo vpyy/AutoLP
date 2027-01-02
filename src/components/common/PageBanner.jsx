@@ -1,7 +1,7 @@
-import logoSGAA from '../../data/sgaa_logo.png'
+import ResponsiveImage from './ResponsiveImage'
 
 /**
- * Full-width page banner used at the top of Services, Gallery, Contact pages.
+ * Full-width page banner used at the top of Gallery, Contact pages.
  * Props: title, titleAccent, subtitle, image (URL), label (eyebrow)
  */
 export default function PageBanner({ title, titleAccent, subtitle, label, image }) {
@@ -14,7 +14,7 @@ export default function PageBanner({ title, titleAccent, subtitle, label, image 
     <div className="relative overflow-hidden" style={{ minHeight: '270px' }}>
       {/* Background image */}
       <div className="absolute inset-0">
-        <img
+        <ResponsiveImage sizes="100vw" fetchpriority="high"
           src={image}
           alt={altText}
           className="w-full h-full object-cover"
@@ -27,7 +27,7 @@ export default function PageBanner({ title, titleAccent, subtitle, label, image 
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container-custom flex items-center justify-between" style={{ minHeight: '270px' }}>
+      <div className="relative z-10 container-custom flex items-center" style={{ minHeight: '270px' }}>
         <div className="max-w-2xl pt-28 pb-12">
           {label && (
             <p
@@ -49,16 +49,6 @@ export default function PageBanner({ title, titleAccent, subtitle, label, image 
           {subtitle && (
             <p className="text-white/80 text-sm md:text-base leading-relaxed max-w-lg">{subtitle}</p>
           )}
-        </div>
-
-        {/* Logo on the right */}
-        <div className="hidden lg:flex items-center justify-center pr-4 pt-20">
-          <img
-            src={logoSGAA}
-            alt="Logo SaiGon Auto Art - King Wrap Đà Nẵng"
-            className="h-16 w-auto object-contain"
-            loading="eager"
-          />
         </div>
       </div>
     </div>

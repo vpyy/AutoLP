@@ -8,6 +8,7 @@ import DataTable from './DataTable'
 import ServiceCTA from './ServiceCTA'
 import ServiceVideos from '../ServiceVideos'
 import SectionTitle from '../../common/SectionTitle'
+import ResponsiveImage from '../../common/ResponsiveImage'
 import {
   CHASSIS_BANNER,
   CHASSIS_CATEGORIES,
@@ -50,7 +51,7 @@ export default function ChassisService({ service }) {
     <div>
       {/* A. Banner */}
       <div className="relative overflow-hidden" style={{ minHeight: '260px' }}>
-        <img
+        <ResponsiveImage sizes="100vw" fetchpriority="high"
           src={CHASSIS_BANNER.image}
           alt={CHASSIS_BANNER.imageAlt}
           className="w-full h-full object-cover absolute inset-0"

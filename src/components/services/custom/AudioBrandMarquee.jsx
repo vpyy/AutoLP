@@ -1,4 +1,5 @@
 import { AUDIO_BRANDS } from '../../../data/services/audio'
+import ResponsiveImage from '../../common/ResponsiveImage'
 
 // Lặp mỗi bộ logo 4 lần cho mỗi bản sao để bản sao luôn rộng hơn khung nhìn (marquee liền mạch).
 const TRACK_BRANDS = [0, 1, 2, 3].flatMap(() => AUDIO_BRANDS)
@@ -49,11 +50,11 @@ export default function AudioBrandMarquee() {
                 className="flex h-9 w-24 shrink-0 items-center justify-center rounded bg-white px-2.5 py-1 md:h-11 md:w-28"
                 style={{ border: '1px solid #E5E5E5' }}
               >
-                <img
+                <ResponsiveImage defer
                   src={brand.logo}
                   alt={brand.name}
                   loading="lazy"
-                  className="max-h-full max-w-full object-contain"
+                  className="h-auto w-auto max-h-full max-w-full object-contain"
                 />
               </div>
             ))}

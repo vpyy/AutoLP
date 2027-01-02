@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Star } from 'lucide-react'
 import SectionTitle from '../common/SectionTitle'
+import ResponsiveImage from '../common/ResponsiveImage'
 import { TESTIMONIALS } from '../../data/testimonials'
 import avatarPlaceholder from '../../assets/images/avatar-placeholder.png'
 
@@ -14,7 +15,7 @@ const TestimonialCard = ({ testimonial }) => (
   >
     {/* Avatar */}
     <div className="flex justify-center mb-4">
-      <img
+      <ResponsiveImage width={48} height={48} defer
         src={avatarPlaceholder}
         alt=""
         className="w-12 h-12 rounded-full border-2 object-cover"

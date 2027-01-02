@@ -14,6 +14,7 @@ import PriceTable from '../PriceTable'
 import ServiceCTA from './ServiceCTA'
 import ServiceVideos from '../ServiceVideos'
 import SectionTitle from '../../common/SectionTitle'
+import ResponsiveImage from '../../common/ResponsiveImage'
 import {
   CARE_BANNER,
   CARE_STEPS,
@@ -56,8 +57,10 @@ export default function CareService({ service }) {
     <div>
       {/* A. Banner */}
       <div className="relative overflow-hidden" style={{ minHeight: '260px' }}>
-        <img
+        <ResponsiveImage
           src={CARE_BANNER.image}
+          sizes="100vw"
+          fetchpriority="high"
           alt={CARE_BANNER.imageAlt}
           className="w-full h-full object-cover absolute inset-0"
           loading="eager"
@@ -133,9 +136,11 @@ export default function CareService({ service }) {
               <div className="overflow-hidden" style={{ border: '1px solid #141414', background: '#FFFFFF' }}>
                 <div className="relative overflow-hidden aspect-[4/3]" style={{ background: '#141414' }}>
                   {CARE_STEPS.map((step, i) => (
-                    <img
+                    <ResponsiveImage
                       key={step.id}
                       src={step.image}
+                      defer
+                      sizes="(min-width: 1024px) 42vw, 100vw"
                       alt={step.imageAlt}
                       loading={i === 0 ? 'eager' : 'lazy'}
                       className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out"
@@ -215,7 +220,7 @@ export default function CareService({ service }) {
                     }
                   }}
                   aria-label={`Xem giá hạng mục ${item.category}`}
-                  className="group flex flex-col overflow-hidden cursor-pointer transition-all duration-200"
+                  className="group flex flex-col overflow-hidden cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_0_0_1px_#D71920,0_10px_24px_rgba(215,25,32,0.22)]"
                   style={{
                     background: '#F5F5F5',
                     border: isSelected ? '2px solid #D71920' : '1px solid #141414',
@@ -223,11 +228,13 @@ export default function CareService({ service }) {
                 >
                   <div className="relative overflow-hidden aspect-[4/3]">
                     {item.image ? (
-                      <img
+                      <ResponsiveImage
                         src={item.image}
+                        defer
+                        sizes="(min-width: 1024px) 25vw, 50vw"
                         alt={item.imageAlt}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                       />
                     ) : (
                       <div
@@ -244,10 +251,10 @@ export default function CareService({ service }) {
                     )}
                   </div>
                   <div className="flex flex-col flex-1 p-3.5 md:p-4">
-                    <h3 className="font-display font-bold text-[#141414] text-sm md:text-base leading-snug mb-1.5">
+                    <h3 className="font-display font-bold text-[#141414] text-base md:text-lg leading-snug mb-1.5 transition-colors duration-300 group-hover:text-[#D71920]">
                       {item.category}
                     </h3>
-                    <p className="text-xs leading-relaxed" style={{ color: '#4A4A4A' }}>
+                    <p className="text-sm leading-relaxed" style={{ color: '#4A4A4A' }}>
                       {item.detail}
                     </p>
                   </div>

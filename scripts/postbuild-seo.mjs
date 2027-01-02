@@ -15,7 +15,7 @@ const ssrEntry = path.join(rootDir, 'dist-ssr', 'entry-server.js')
 
 const { render, PRERENDER_ROUTES } = await import(pathToFileURL(ssrEntry).href)
 
-const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')
+const template = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8').replace(/\r\n/g, '\n')
 const ROOT_PLACEHOLDER = '<div id="root"></div>'
 const HEAD_SEO_RE =
   /<!-- Default SEO \(overridden per-page via react-helmet\) -->[\s\S]*?<!-- JSON-LD Schema -->/

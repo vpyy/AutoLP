@@ -10,6 +10,7 @@ import ServicePriceTable from './ServicePriceTable'
 import ServiceCTA from './ServiceCTA'
 import ServiceVideos from '../ServiceVideos'
 import SectionTitle from '../../common/SectionTitle'
+import ResponsiveImage from '../../common/ResponsiveImage'
 import {
   INTERIOR_BANNER,
   INTERIOR_CATEGORIES,
@@ -55,7 +56,7 @@ export default function InteriorService({ service }) {
     <div>
       {/* A. Banner */}
       <div className="relative overflow-hidden" style={{ minHeight: '260px' }}>
-        <img
+        <ResponsiveImage sizes="100vw" fetchpriority="high"
           src={INTERIOR_BANNER.image}
           alt={INTERIOR_BANNER.imageAlt}
           className="w-full h-full object-cover absolute inset-0"

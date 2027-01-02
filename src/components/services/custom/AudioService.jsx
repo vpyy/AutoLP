@@ -11,6 +11,7 @@ import AudioBrandMarquee from './AudioBrandMarquee'
 import ServiceCTA from './ServiceCTA'
 import ServiceVideos from '../ServiceVideos'
 import SectionTitle from '../../common/SectionTitle'
+import ResponsiveImage from '../../common/ResponsiveImage'
 import {
   AUDIO_BANNER,
   AUDIO_CATEGORIES,
@@ -56,7 +57,7 @@ export default function AudioService({ service }) {
     <div>
       {/* A. Banner */}
       <div className="relative overflow-hidden" style={{ minHeight: '260px' }}>
-        <img
+        <ResponsiveImage sizes="100vw" fetchpriority="high"
           src={AUDIO_BANNER.image}
           alt={AUDIO_BANNER.imageAlt}
           className="w-full h-full object-cover absolute inset-0"

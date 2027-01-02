@@ -17,6 +17,7 @@ import {
   Info,
 } from "lucide-react";
 import SeoHead from "../components/common/SeoHead";
+import ResponsiveImage from "../components/common/ResponsiveImage";
 import SectionTitle from "../components/common/SectionTitle";
 import { CONTACT_INFO } from "../data/contact";
 import { SHOWCASE_SECTIONS } from "../data/showcase";
@@ -164,8 +165,10 @@ function HeroBanner() {
                 className="absolute inset-0"
                 style={{ scale: imgScale }}
               >
-                <img
+                <ResponsiveImage
                   src={decalMainImg}
+                  sizes="(min-width: 1024px) 66vw, 100vw"
+                  loading="eager"
                   alt="SaiGon Auto Art – nâng cấp xe chuyên nghiệp tại TP. Đà Nẵng"
                   className="w-full h-full object-cover object-center"
                   fetchpriority="high"
@@ -198,8 +201,12 @@ function HeroBanner() {
                   animate="visible"
                   className="max-w-2xl"
                 >
-                  <motion.p variants={line} className="section-label mb-4" style={{ color: "#F0C612" }}>
-                    Sài Gòn Auto Art - King Wrap Đà Nẵng
+                  <motion.p
+                    variants={line}
+                    className="section-label mb-4 text-base md:text-lg tracking-[0.14em] md:tracking-[0.12em] xl:whitespace-nowrap"
+                    style={{ color: "#F0C612" }}
+                  >
+                    Sài Gòn Auto Art - Âm Thanh Ô Tô - King Wrap Đà Nẵng
                   </motion.p>
                   <motion.h1
                     variants={line}
@@ -252,7 +259,7 @@ function HeroBanner() {
                     to={card.to}
                     className="group relative block w-full h-full overflow-hidden aspect-[16/9] lg:aspect-auto lg:min-h-[200px]"
                   >
-                    <img
+                    <ResponsiveImage
                       src={card.src}
                       alt={card.alt}
                       loading="lazy"
@@ -295,7 +302,7 @@ function About() {
             transition={{ duration: 0.75 }}
           >
             <div className="relative overflow-hidden aspect-[4/3]">
-              <img
+              <ResponsiveImage
                 src={ABOUT_MAIN}
                 alt="Không gian xưởng SaiGon Auto Art – chuyên nghiệp, sạch sẽ"
                 className="w-full h-full object-cover"
@@ -313,7 +320,7 @@ function About() {
               className="absolute -bottom-6 -right-4 md:-right-6 w-2/5 overflow-hidden aspect-square rounded-full"
               style={{ border: "4px solid #FFFFFF" }}
             >
-              <img
+              <ResponsiveImage
                 src={ABOUT_INSET}
                 alt="Logo SaiGon Auto Art"
                 className="w-full h-full object-contain bg-white"
@@ -383,7 +390,7 @@ function About() {
               className="overflow-hidden aspect-[4/3]"
               style={{ border: "1px solid #E5E5E5" }}
             >
-              <img
+              <ResponsiveImage
                 src={img.src}
                 alt={img.alt}
                 loading="lazy"
@@ -481,7 +488,7 @@ function ShowcaseBlock({ section, index }) {
                   className="group relative block overflow-hidden aspect-[4/3]"
                   style={{ border: "1px solid #E5E5E5" }}
                 >
-                  <img
+                  <ResponsiveImage
                     src={item.src}
                     alt={item.alt}
                     loading="lazy"
@@ -515,8 +522,8 @@ function ShowcaseBlock({ section, index }) {
         <p className="flex items-start sm:items-center gap-2 leading-relaxed">
           <Info size={16} className="shrink-0 mt-0.5 sm:mt-0 text-[#D71920]" />
           <span>
-            Đây là hình ảnh giới thiệu cơ bản. Để xem chi tiết hạng mục, vật liệu và
-            bảng giá đầy đủ, vui lòng vào trang Dịch vụ.
+            Để tham khảo đầy đủ các gói và chi tiết dịch vụ, vui lòng truy cập
+            trang Dịch vụ.
           </span>
         </p>
         <Link
@@ -595,7 +602,7 @@ function WhyUs() {
             className="relative overflow-hidden rounded-lg aspect-[4/3] shadow-lg"
             style={{ border: "1px solid #E5E5E5" }}
           >
-            <img
+            <ResponsiveImage
               src={home1Img}
               alt="Kỹ thuật viên SaiGon Auto Art đang thi công chăm sóc xe"
               loading="lazy"

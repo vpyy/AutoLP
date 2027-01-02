@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { MapPin, Phone, Clock, Facebook, MessageCircle, ExternalLink, Info, ArrowRight } from 'lucide-react'
 import SeoHead from '../components/common/SeoHead'
+import ResponsiveImage from '../components/common/ResponsiveImage'
 import PageBanner from '../components/common/PageBanner'
 import SectionTitle from '../components/common/SectionTitle'
 import { CONTACT_INFO } from '../data/contact'
@@ -79,7 +80,7 @@ export default function Contact() {
       <PageBanner
   label="Contact Us"
   title="LIÊN HỆ SAIGON AUTO ART"
-  titleAccent="TƯ VẤN Ô TÔ ĐÀ NẴNG"
+  titleAccent="TƯ VẤN NGAY"
   subtitle="Kết nối trực tiếp qua Zalo, Hotline hoặc Fanpage để được tư vấn và báo giá nhanh nhất."
   image={contactBanner}
 />
@@ -238,7 +239,7 @@ export default function Contact() {
 
                 {/* Logo Overlay */}
                 <div className="absolute bottom-3 right-3 w-16 h-16 bg-white rounded-lg shadow-lg p-2 flex items-center justify-center">
-                  <img
+                  <ResponsiveImage
                     src={logoSGAA}
                     alt="SaiGon Auto Art Logo"
                     className="w-full h-full object-contain"

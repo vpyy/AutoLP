@@ -12,10 +12,11 @@
  * Tên hạng mục và mô tả LUÔN hiển thị đầy đủ.
  * Hỗ trợ bàn phím (Tab, Enter, Space) và aria đầy đủ.
  */
-import { useState, useEffect, useId } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useEffect, useId, useRef } from 'react'
+import { motion, AnimatePresence, useInView } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { CATEGORY_CARD_IMAGES } from '../../../data/services/galleryImages'
+import ResponsiveImage from '../../common/ResponsiveImage'
 
 const slideVariants = {
   enter: { x: '100%' },
@@ -27,16 +28,18 @@ function CategoryCard({ cat, isActive, onToggle }) {
   const images = CATEGORY_CARD_IMAGES[cat.id]?.length
     ? CATEGORY_CARD_IMAGES[cat.id]
     : [cat.image]
+  const cardRef = useRef(null)
+  const inView = useInView(cardRef, { margin: '300px' })
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
 
   useEffect(() => {
-    if (paused || images.length <= 1) return
+    if (!inView || paused || images.length <= 1) return
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % images.length)
     }, 3800)
     return () => clearInterval(timer)
-  }, [images.length, paused])
+  }, [images.length, paused, inView])
 
   const goPrev = () => {
     if (images.length <= 1) return
@@ -50,6 +53,7 @@ function CategoryCard({ cat, isActive, onToggle }) {
 
   return (
     <div
+      ref={cardRef}
       className="cat-card group"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -70,23 +74,25 @@ function CategoryCard({ cat, isActive, onToggle }) {
           aria-pressed={isActive}
           className="absolute inset-0 w-full h-full cursor-pointer outline-none"
         >
-          <AnimatePresence initial={false} mode="sync">
-            <motion.img
-              key={`${cat.id}-${index}`}
-              src={images[index]}
-              alt={`${cat.imageAlt || cat.name} (${index + 1}/${images.length})`}
-              loading="lazy"
-              width={300}
-              height={375}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ x: { type: 'tween', duration: 0.6, ease: [0.4, 0, 0.2, 1] } }}
-              className="w-full h-full object-cover absolute inset-0"
-              style={{ display: 'block' }}
-            />
-          </AnimatePresence>
+          <div className="cat-media absolute inset-0">
+            <AnimatePresence initial={false} mode="sync">
+              <ResponsiveImage as={motion.img} defer sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                key={`${cat.id}-${index}`}
+                src={images[index]}
+                alt={`${cat.imageAlt || cat.name} (${index + 1}/${images.length})`}
+                loading="lazy"
+                width={300}
+                height={375}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ x: { type: 'tween', duration: 0.6, ease: [0.4, 0, 0.2, 1] } }}
+                className="w-full h-full object-cover absolute inset-0"
+                style={{ display: 'block' }}
+              />
+            </AnimatePresence>
+          </div>
           <span
             className="cat-overlay absolute inset-0 pointer-events-none"
             style={{
@@ -104,7 +110,7 @@ function CategoryCard({ cat, isActive, onToggle }) {
               type="button"
               onClick={goPrev}
               aria-label={`Ảnh trước của ${cat.name}`}
-              className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 flex items-center justify-center rounded-full transition-colors duration-200 cursor-pointer"
+              className="cat-arrow absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 flex items-center justify-center rounded-full cursor-pointer"
               style={{
                 background: 'rgba(0,0,0,0.55)',
                 color: '#fff',
@@ -117,7 +123,7 @@ function CategoryCard({ cat, isActive, onToggle }) {
               type="button"
               onClick={goNext}
               aria-label={`Ảnh tiếp theo của ${cat.name}`}
-              className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 flex items-center justify-center rounded-full transition-colors duration-200 cursor-pointer"
+              className="cat-arrow absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 flex items-center justify-center rounded-full cursor-pointer"
               style={{
                 background: 'rgba(0,0,0,0.55)',
                 color: '#fff',
@@ -138,14 +144,14 @@ function CategoryCard({ cat, isActive, onToggle }) {
         className="block w-full text-left pt-2 pb-1 outline-none cursor-pointer"
       >
         <span
-          className="cat-name block font-display font-semibold text-sm leading-tight"
+          className="cat-name block font-display font-semibold text-base leading-tight"
           style={{ color: isActive ? '#D71920' : '#141414' }}
         >
           {cat.name}
         </span>
         {cat.description && (
           <span
-            className="block text-[11px] mt-0.5 leading-snug"
+            className="block text-xs mt-0.5 leading-snug"
             style={{ color: '#4A4A4A' }}
           >
             {cat.description}
@@ -187,7 +193,21 @@ export default function CategoryImageStrip({
             transition: box-shadow 350ms ease, border-color 200ms ease;
           }
           .cat-card:hover .cat-frame {
-            box-shadow: 0 10px 24px rgba(215, 25, 32, 0.22);
+            box-shadow: 0 0 0 1px #D71920, 0 10px 24px rgba(215, 25, 32, 0.22);
+          }
+          .cat-media {
+            transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+          }
+          .cat-card:hover .cat-media {
+            transform: scale(1.05);
+          }
+          .cat-arrow {
+            transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+          }
+          .cat-arrow:hover {
+            background-color: #D71920 !important;
+            border-color: #D71920 !important;
+            transform: translateY(-50%) scale(1.08);
           }
           .cat-name {
             transition: color 250ms ease;

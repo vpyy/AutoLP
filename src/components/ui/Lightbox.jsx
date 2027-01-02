@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
+import ResponsiveImage from '../common/ResponsiveImage'
 
 export default function Lightbox({ items, activeIndex, onClose, onPrev, onNext }) {
   const item = items[activeIndex]
@@ -66,7 +67,7 @@ export default function Lightbox({ items, activeIndex, onClose, onPrev, onNext }
           className="relative max-w-5xl w-full px-14 md:px-20 max-h-[85vh]"
           onClick={(e) => e.stopPropagation()}
         >
-          <img
+          <ResponsiveImage loading="eager" sizes="(min-width: 1024px) 1024px, 100vw"
             src={item.src}
             alt={item.alt}
             className="w-full max-h-[80vh] object-contain"

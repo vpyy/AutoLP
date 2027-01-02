@@ -1,6 +1,7 @@
 import { Phone, Facebook } from 'lucide-react'
 import { CONTACT_INFO } from '../../data/contact'
 import zaloIcon from '../../data/zalo_icon_image.png'
+import ResponsiveImage from '../common/ResponsiveImage'
 
 const CONTACT_BUTTONS = [
   {
@@ -69,7 +70,7 @@ export default function FloatingContactButtons() {
               }}
             >
               {btn.isImage ? (
-                <img src={btn.image} alt={btn.label} className="w-6 h-6 object-contain transition-transform duration-300 group-hover:rotate-12" />
+                <ResponsiveImage width={24} height={24} src={btn.image} alt={btn.label} className="w-6 h-6 object-contain transition-transform duration-300 group-hover:rotate-12" />
               ) : (
                 <Icon size={24} style={{ color: btn.color }} className="transition-transform duration-300 group-hover:rotate-12" />
               )}

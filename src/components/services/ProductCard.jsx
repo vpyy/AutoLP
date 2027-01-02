@@ -2,11 +2,14 @@
  * ProductCard – displays a single product/brand within a service tab.
  * Supports multiple images with prev/next arrows and auto-advance.
  */
-import { motion, AnimatePresence } from 'framer-motion'
-import { useState, useEffect } from 'react'
+import { motion, AnimatePresence, useInView } from 'framer-motion'
+import { useState, useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import ResponsiveImage from '../common/ResponsiveImage'
 
 export default function ProductCard({ product, index = 0 }) {
+  const cardRef = useRef(null)
+  const inView = useInView(cardRef, { margin: '300px' })
   const [imageIndex, setImageIndex] = useState(0)
   const [direction, setDirection] = useState(1)
 
@@ -22,7 +25,7 @@ export default function ProductCard({ product, index = 0 }) {
 
   // Automatically switch image every 10 seconds
   useEffect(() => {
-    if (images.length <= 1) return
+    if (!inView || images.length <= 1) return
 
     const interval = setInterval(() => {
       setDirection(1)
@@ -30,7 +33,7 @@ export default function ProductCard({ product, index = 0 }) {
     }, 10000)
 
     return () => clearInterval(interval)
-  }, [images.length, product.id])
+  }, [images.length, product.id, inView])
 
   const handleImageChange = (newIndex) => {
     if (newIndex === imageIndex) return
@@ -67,36 +70,76 @@ export default function ProductCard({ product, index = 0 }) {
 
   return (
     <motion.div
+      ref={cardRef}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.55, delay: index * 0.08 }}
-      className="group overflow-hidden"
+      className="product-card group overflow-hidden"
       style={{ background: '#FFFFFF', border: '1px solid #141414' }}
     >
+      <style>{`
+        .product-card {
+          transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 350ms ease;
+        }
+        .product-card:hover {
+          transform: translateY(-4px) !important;
+          box-shadow: 0 0 0 1px #D71920, 0 10px 24px rgba(215, 25, 32, 0.22);
+        }
+        .product-card-media {
+          transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .product-card:hover .product-card-media {
+          transform: scale(1.05);
+        }
+        .product-arrow {
+          transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+        }
+        .product-arrow:hover {
+          background-color: #D71920 !important;
+          border-color: #D71920 !important;
+          transform: translateY(-50%) scale(1.08);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .product-card,
+          .product-card-media,
+          .product-arrow {
+            transition: none;
+          }
+          .product-card:hover {
+            transform: none !important;
+          }
+          .product-card:hover .product-card-media {
+            transform: none;
+          }
+        }
+      `}</style>
+
       {/* Image Gallery */}
       <div className="relative overflow-hidden aspect-[4/3]">
-        <AnimatePresence mode="sync" custom={direction}>
-          <motion.img
-            key={`${product.id}-${imageIndex}`}
-            src={currentImage}
-            alt={`${product.brand} – ${product.name}`}
-            loading="lazy"
-            custom={direction}
-            variants={slideVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{
-              x: {
-                type: 'tween',
-                duration: 0.8,
-                ease: 'linear',
-              },
-            }}
-            className="w-full h-full object-cover absolute inset-0"
-          />
-        </AnimatePresence>
+        <div className="product-card-media absolute inset-0">
+          <AnimatePresence mode="sync" custom={direction}>
+            <ResponsiveImage as={motion.img} defer
+              key={`${product.id}-${imageIndex}`}
+              src={currentImage}
+              alt={`${product.brand} – ${product.name}`}
+              loading="lazy"
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{
+                x: {
+                  type: 'tween',
+                  duration: 0.8,
+                  ease: 'linear',
+                },
+              }}
+              className="w-full h-full object-cover absolute inset-0"
+            />
+          </AnimatePresence>
+        </div>
 
         <div
           className="absolute inset-0 pointer-events-none"
@@ -122,7 +165,7 @@ export default function ProductCard({ product, index = 0 }) {
               type="button"
               onClick={goPrev}
               aria-label={`Ảnh trước – ${product.name}`}
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center rounded-full transition-colors duration-200"
+              className="product-arrow absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center rounded-full cursor-pointer"
               style={{
                 background: 'rgba(0,0,0,0.55)',
                 color: '#fff',
@@ -135,7 +178,7 @@ export default function ProductCard({ product, index = 0 }) {
               type="button"
               onClick={goNext}
               aria-label={`Ảnh tiếp theo – ${product.name}`}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center rounded-full transition-colors duration-200"
+              className="product-arrow absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center rounded-full cursor-pointer"
               style={{
                 background: 'rgba(0,0,0,0.55)',
                 color: '#fff',
