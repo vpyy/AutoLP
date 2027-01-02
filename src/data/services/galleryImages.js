@@ -12,8 +12,10 @@ const FOLDER_NAMES = {
   ppf: 'PPF',
   wrap: 'DecalDoiMau',
   audio: 'AmThanh',
-  interior: 'Noithat-Cacham',
-  exterior: 'Ngoaithat-Khunggam',
+  interior: 'NoiThat',
+  soundproofing: 'CachAm',
+  exterior: 'NgoaiThat',
+  chassis: 'KhungGam',
   accessories: 'Phukien-Thietbi',
   detailing: 'Detailing',
 }
@@ -184,7 +186,7 @@ export const CATEGORY_CARD_IMAGES = {
   'loa-canh-cua': pic('audio', 'loamoi1', 'loamoi3', 'loamoi4'),
   'loa-tweeter': pic('audio', 'loamoi2', 'loamoi5', 'loa4'),
   subwoofer: pic('audio', 'loasub2', 'loasub3', 'loasub4'),
-  ampli: pic('audio', 'loasub1', 'web-ampli-focal', 'web-ampli-audison'),
+  ampli: pic('audio', 'loa-amply1', 'web-ampli-focal', 'web-ampli-audison'),
   dsp: pic('audio', 'loa8', 'loadsp1', 'loadsp2'),
 
   // Tab 5 – Nội thất
@@ -199,30 +201,32 @@ export const CATEGORY_CARD_IMAGES = {
   'boc-da': pic('interior', 'nt-bocda1', 'nt-bocda2', 'nt-bocda3'),
   'tran-den': pic('interior', 'nt-lednoithat1', 'nt-lednoithat2', 'nt-lednoithat3'),
 
-  // Nhóm cách âm (hiển thị trong tab 5)
-  'san-cach-am': pic('interior', 'ca-san1', 'ca-san2', 'ca-san3'),
-  'cua-cach-am': pic('interior', 'ca-canh1', 'ca-canh2', 'ca-canh3'),
-  'tran-cach-am': pic('interior', 'ca-tran1', 'ca-tran2', 'ca-tran3'),
-  'capo-cach-am': pic('interior', 'ca-nocapo1', 'ca-nocapo2', 'ca-nocapo3'),
-  'hoc-banh-cach-am': pic('interior', 'ca-hoclop1', 'ca-hoclop2', 'ca-hoclop3'),
+  // Nhóm cách âm
+  'san-cach-am': pic('soundproofing', 'ca-san1', 'ca-san2', 'ca-san3'),
+  'cua-cach-am': pic('soundproofing', 'ca-canh1', 'ca-canh2', 'ca-canh3'),
+  'tran-cach-am': pic('soundproofing', 'ca-tran1', 'ca-tran2', 'ca-tran3'),
+  'capo-cach-am': pic('soundproofing', 'ca-nocapo1', 'ca-nocapo2', 'ca-nocapo3'),
+  'hoc-banh-cach-am': pic('soundproofing', 'ca-hoclop1', 'ca-hoclop2', 'ca-hoclop3'),
 
-  // Tab 6 – Ngoại thất & Khung gầm
+  // Nhóm khung gầm
   'thanh-giang': pic(
-    'exterior',
+    'chassis',
     'kg-thanhgiang1',
     'kg-thanhgiang2',
     'kg-thanhgiang3'
   ),
-  'phuoc-lo-xo': pic('exterior', 'kg-phuoc1', 'kg-phuoc2', 'kg-phuoc3'),
-  phanh: pic('exterior', 'kg-phanh1', 'kg-phanh2', 'kg-phanh3'),
+  'phuoc-lo-xo': pic('chassis', 'kg-phuoc1', 'kg-phuoc2', 'kg-phuoc3'),
+  phanh: pic('chassis', 'kg-phanh1', 'kg-phanh2', 'kg-phanh3'),
+  'hoa-nhua-long-ve': pic('chassis', 'ngth-hoanhualongve1'),
+  'phu-gam': pic('chassis', 'phugamoto'),
+
+  // Tab Ngoại thất
   'body-kit': pic('exterior', 'ngth-bodykit1', 'ngth-bodykit2', 'ngth-bodykit3'),
   'mam-lop': pic('exterior', 'ngth-mam1', 'ngth-mam2', 'ngth-mam3'),
   'den-do': pic('exterior', 'ngth-den1', 'ngth-den2', 'ngth-den3'),
   'ong-xa': pic('exterior', 'ngth-ongxa1', 'ngth-ongxa2', 'ngth-ongxa3'),
   'be-buoc-dien': pic('exterior', 'ngth-bebuoc1', 'ngth-bebuoc2', 'ngth-bebuoc3'),
   'cua-hit': pic('exterior', 'ngth-cuahit1'),
-  'hoa-nhua-long-ve': pic('exterior', 'ngth-hoanhualongve1'),
-  'phu-gam': pic('exterior', 'phugamoto'),
 
   // Tab 7 – Phụ kiện & Thiết bị
   'man-hinh': pic('accessories', 'pk-manhinh1', 'pk-manhinh2', 'pk-manhinh3'),

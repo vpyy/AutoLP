@@ -99,10 +99,13 @@ export default function AudioService({ service }) {
         <motion.section {...fadeUp} aria-labelledby="audio-cats-heading">
           <h2
             id="audio-cats-heading"
-            className="font-display font-bold text-[#141414] text-2xl md:text-3xl mb-6 leading-tight tracking-normal"
+            className="font-display font-bold text-[#141414] text-2xl md:text-3xl mb-3 leading-tight tracking-normal"
           >
             Hạng Mục <span style={{ color: '#D71920' }}>Âm Thanh</span>
           </h2>
+          <p className="mb-6 text-sm" style={{ color: '#4A4A4A' }}>
+            Nâng cấp và tinh chỉnh hệ thống âm thanh trên xe cho trải nghiệm nghe tốt hơn.
+          </p>
           <CategoryImageStrip
             categories={AUDIO_CATEGORIES}
             activeId={activeCategory}

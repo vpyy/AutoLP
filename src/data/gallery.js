@@ -18,7 +18,6 @@ export const GALLERY_CATEGORIES = [
 ]
 
 const files = (folder) => FOLDER_IMAGE_LISTS[folder] || []
-const named = (folder, test) => files(folder).filter((item) => test(item.name))
 
 const toEntries = (list, altText) =>
   list.map((item) => ({ src: item.src, thumb: item.src, alt: altText }))
@@ -43,18 +42,23 @@ const RAW_GROUPS = [
   {
     category: 'noi-that',
     entries: toEntries(
-      named('interior', (name) => name.startsWith('nt-')),
+      files('interior'),
       'Nội thất ô tô cao cấp – SaiGon AutoArt'
     ),
   },
   {
     category: 'ngoai-that',
-    entries: toEntries(files('exterior'), 'Ngoại thất và khung gầm ô tô – SaiGon AutoArt'),
+    entries: toEntries(
+      [...files('chassis'), ...files('exterior')].sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { numeric: true })
+      ),
+      'Ngoại thất và khung gầm ô tô – SaiGon AutoArt'
+    ),
   },
   {
     category: 'cach-am',
     entries: toEntries(
-      named('interior', (name) => name.startsWith('ca-')),
+      files('soundproofing'),
       'Cách âm ô tô – SaiGon AutoArt'
     ),
   },

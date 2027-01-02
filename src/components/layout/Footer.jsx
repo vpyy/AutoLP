@@ -16,8 +16,10 @@ const SERVICES_QUICK = [
   { label: 'Wrap Đổi Màu',           slug: 'wrap' },
   { label: 'Phụ Kiện & Thiết Bị',    slug: 'man-hinh' },
   { label: 'Detailing',              slug: 'cach-am' },
-  { label: 'Nội Thất & Cách Âm',     slug: 'noi-that' },
-  { label: 'Ngoại Thất & Khung Gầm', slug: 'ngoai-that' },
+  { label: 'Cách Âm',                slug: 'cach-am-chong-on' },
+  { label: 'Nội Thất',               slug: 'noi-that' },
+  { label: 'Ngoại Thất',             slug: 'ngoai-that' },
+  { label: 'Khung Gầm',              slug: 'khung-gam' },
 ]
 
 export default function Footer() {

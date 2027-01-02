@@ -1,5 +1,5 @@
 /**
- * Data file for all 8 service tabs.
+ * Data file for all 10 service tabs.
  * Edit descriptions, products, prices and images here.
  * Do NOT hard-code this content in components.
  */
@@ -22,7 +22,7 @@ export const SERVICE_TABS = [
     seo: {
       title: 'Nâng Cấp Âm Thanh Ô Tô Đà Nẵng – Rainbow, Mosconi, Rockpower | SaiGon AutoArt',
       description: 'Nâng cấp âm thanh ô tô tại Đà Nẵng: loa Rainbow, Quartorigo, sub điện gầm ghế Rockpower, amply & DSP Mosconi. Thi công chuẩn, không ảnh hưởng điện gốc. Hotline 0935790790.',
-      h1: 'Nâng Cấp Âm Thanh Ô Tô Tại Đà Nẵng',
+      h1: 'Nâng Cấp Âm Thanh Ô Tô',
     },
     bannerImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1400&q=80',
     intro: `Âm thanh ô tô là hạng mục đòi hỏi kỹ thuật cao và kinh nghiệm thực tế — một bộ loa tốt lắp đặt sai cách sẽ cho ra âm thanh tệ hơn loa gốc. Tại SaiGon AutoArt, chúng tôi không chỉ bán và lắp sản phẩm — chúng tôi tư vấn hệ thống phù hợp với không gian nội thất thực tế của từng xe, sở thích âm nhạc và ngân sách của từng khách hàng.
@@ -83,38 +83,38 @@ Chúng tôi sử dụng thiết bị đo âm thanh thực tế để kiểm tra 
     seo: {
       title: 'Dán Phim Cách Nhiệt Ô Tô Đà Nẵng – V-KOOL, 3M, Protec, Rayno | SaiGon AutoArt',
       description: 'Dán phim cách nhiệt ô tô tại Đà Nẵng với phim V-KOOL, 3M, Protec, Ntech & CeraMax, Rayno, Global Window Film. Cản nhiệt tốt, bảo hành chính hãng, thi công chuyên nghiệp. Hotline 0935790790.',
-      h1: 'Dán Phim Cách Nhiệt Ô Tô Tại Đà Nẵng',
+      h1: 'Dán Phim Cách Nhiệt Ô Tô',
     },
     // Landing SEO riêng cho từng thương hiệu phim: /dich-vu/phim-cach-nhiet/<brand>
     brandLanding: {
       vkool: {
         title: 'Dán Phim Cách Nhiệt VKool Ô Tô Đà Nẵng – Phim V-KOOL Chính Hãng | SaiGon AutoArt',
-        h1: 'Dán Phim Cách Nhiệt VKool Tại Đà Nẵng',
+        h1: 'Dán Phim Cách Nhiệt VKool',
         description: 'Dán phim cách nhiệt VKool (V-KOOL) ô tô tại Đà Nẵng – phim nhập khẩu Mỹ, cản nhiệt vượt trội, độ trong cao, bảo hành chính hãng. Xem bảng giá và liên hệ 0935790790.',
       },
       '3m': {
         title: 'Dán Phim Cách Nhiệt 3M Ô Tô Đà Nẵng – Phim 3M Chính Hãng | SaiGon AutoArt',
-        h1: 'Dán Phim Cách Nhiệt 3M Tại Đà Nẵng',
+        h1: 'Dán Phim Cách Nhiệt 3M',
         description: 'Dán phim cách nhiệt 3M ô tô tại Đà Nẵng – phim 3M chính hãng công nghệ nano ceramic, bảo hành toàn quốc, tra cứu serial online. Xem bảng giá và liên hệ 0935790790.',
       },
       protec: {
         title: 'Dán Phim Cách Nhiệt Protec Ô Tô Đà Nẵng – Nano Ceramic Mỹ | SaiGon AutoArt',
-        h1: 'Dán Phim Cách Nhiệt Protec Tại Đà Nẵng',
+        h1: 'Dán Phim Cách Nhiệt Protec',
         description: 'Dán phim cách nhiệt Protec ô tô tại Đà Nẵng – phim Nano Ceramic nhập khẩu Mỹ, cản nhiệt và tia UV hiệu quả, bảo hành trọn đời. Xem bảng giá và liên hệ 0935790790.',
       },
       'ntech-ceramax': {
         title: 'Dán Phim Cách Nhiệt Ntech & CeraMax Ô Tô Đà Nẵng | SaiGon AutoArt',
-        h1: 'Dán Phim Cách Nhiệt Ntech & CeraMax Tại Đà Nẵng',
+        h1: 'Dán Phim Cách Nhiệt Ntech & CeraMax',
         description: 'Dán phim cách nhiệt Ntech & CeraMax ô tô tại Đà Nẵng – Ntech Hàn Quốc bảo hành 10 năm, CeraMax gốm phản xạ nhiệt bảo hành 15 năm. Xem bảng giá và liên hệ 0935790790.',
       },
       rayno: {
         title: 'Dán Phim Cách Nhiệt Rayno Ô Tô Đà Nẵng – Nano Carbon Ceramic | SaiGon AutoArt',
-        h1: 'Dán Phim Cách Nhiệt Rayno Tại Đà Nẵng',
+        h1: 'Dán Phim Cách Nhiệt Rayno',
         description: 'Dán phim cách nhiệt Rayno ô tô tại Đà Nẵng – công nghệ Nano Carbon Ceramic, cản nhiệt ổn định, bảo hành 20 năm. Xem bảng giá và liên hệ 0935790790.',
       },
       global: {
         title: 'Dán Phim Cách Nhiệt Global Window Film Ô Tô Đà Nẵng | SaiGon AutoArt',
-        h1: 'Dán Phim Cách Nhiệt Global Window Film Tại Đà Nẵng',
+        h1: 'Dán Phim Cách Nhiệt Global Window Film',
         description: 'Dán phim cách nhiệt Global Window Film ô tô tại Đà Nẵng – nano ceramic nhập khẩu Mỹ, cản hồng ngoại 96%, chặn 99% tia UV, bảo hành trọn đời. Xem bảng giá và liên hệ 0935790790.',
       },
     },
@@ -687,7 +687,7 @@ Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế của từng kh�
     seo: {
       title: 'Dán PPF Ô Tô Đà Nẵng – Bảo Vệ Sơn Xe Chuyên Nghiệp | SaiGon AutoArt',
       description: 'Dán PPF ô tô tại Đà Nẵng với phim V-KOOL, Protec, TeckWrap, GSWF, Zappa — chống xước, chống đá bắn, tự phục hồi vết xước, giữ màu sơn gốc. Báo giá theo dòng xe. Hotline 0935790790.',
-      h1: 'Dán PPF Ô Tô Tại Đà Nẵng',
+      h1: 'Dán PPF Ô Tô',
     },
     bannerImage: PPF_IMAGES['vkool-ppf'][0],
     intro: `PPF (Paint Protection Film) là lớp màng bảo vệ trong suốt dán lên bề mặt sơn xe, bảo vệ khỏi xước xát, đá bắn, nhựa cây, phân chim và tia UV. Với công nghệ self-healing (tự phục hồi), các vết xước mờ tự biến mất khi gặp nhiệt — sơn xe luôn trong tình trạng như mới.
@@ -1019,7 +1019,7 @@ Tại SaiGon AutoArt, PPF được thi công bằng phần mềm cắt CNC theo 
     seo: {
       title: 'Dán Decal Đổi Màu Ô Tô Đà Nẵng – Wrap Đổi Màu Cao Cấp | SaiGon AutoArt',
       description: 'Dán decal đổi màu ô tô tại Đà Nẵng – wrap đổi màu Vinyl Frog, TeckWrap, Color PPF: thay đổi diện mạo xe, giữ nguyên sơn gốc, có thể hoàn nguyên. Thi công chuyên nghiệp, bảo hành rõ ràng. Hotline 0935790790.',
-      h1: 'Dán Decal Đổi Màu Ô Tô Tại Đà Nẵng',
+      h1: 'Dán Decal Đổi Màu Ô Tô',
     },
     bannerImage: WRAP_IMAGES['vinyl-frog'][0],
     intro: `Wrap đổi màu cho phép thay đổi hoàn toàn diện mạo xe mà không cần sơn lại — sơn gốc được giữ nguyên 100% bên dưới. Đây là giải pháp được nhiều chủ xe lựa chọn khi muốn cá nhân hóa xe, thay đổi phong cách hoặc đơn giản là chán màu cũ mà không muốn mất đi màu sơn gốc.
@@ -1221,7 +1221,7 @@ Trước khi thi công, chúng tôi làm sạch toàn bộ bề mặt xe, kiểm
     seo: {
       title: 'Lắp Màn Hình Android, Camera Hành Trình Ô Tô Đà Nẵng | SaiGon AutoArt',
       description: 'Lắp màn hình Android, màn hình gối đầu, camera hành trình, camera 360, Android Box, cảm biến áp suất lốp và phụ kiện ô tô tại Đà Nẵng. Đấu dây an toàn, bảo hành rõ ràng. Hotline 0935790790.',
-      h1: 'Phụ Kiện & Thiết Bị Ô Tô Tại Đà Nẵng',
+      h1: 'Phụ Kiện & Thiết Bị Ô Tô',
     },
     bannerImage: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1400&q=80',
     intro: `Màn hình và thiết bị công nghệ trên xe là hạng mục có nhiều lựa chọn trên thị trường — từ hàng Trung Quốc giá rẻ đến các thương hiệu chính hãng với bảo hành đầy đủ. Khác biệt lớn nhất không chỉ nằm ở chất lượng sản phẩm mà còn ở chất lượng lắp đặt: đấu dây sai có thể làm cháy cầu chì, mất tính năng an toàn xe hoặc gây lỗi hệ thống CAN bus trên xe hiện đại.
@@ -1292,7 +1292,7 @@ Với camera hành trình, chúng tôi đi dây ẩn hoàn toàn trong trần xe
     seo: {
       title: 'Chăm Sóc Và Detailing Ô Tô Đà Nẵng – Gói 8 Bước Chuyên Nghiệp | SaiGon AutoArt',
       description: 'Chăm sóc và detailing ô tô tại Đà Nẵng với gói Detailing 8 bước: dọn nội thất, vệ sinh khoang máy, tẩy ố kính, đánh bóng hiệu chỉnh sơn, vệ sinh điều hòa. Hotline 0935790790.',
-      h1: 'Chăm Sóc Và Detailing Ô Tô Tại Đà Nẵng',
+      h1: 'Chăm Sóc Và Detailing Ô Tô',
     },
     bannerImage: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1400&q=80',
     intro: `Detailing không đơn thuần là rửa xe — đó là quy trình làm sạch, phục hồi và bảo vệ xe toàn diện từ cabin, khoang máy, kính xe, điều hòa cho đến bề mặt sơn và gầm xe.
@@ -1357,15 +1357,77 @@ Bên cạnh gói tổng thể, khách hàng có thể chọn từng hạng mục
   },
 
   {
+    id: 'cach-am-chong-on',
+    slug: 'cach-am-chong-on',
+    label: 'Cách Âm',
+    labelEn: 'Soundproofing',
+    description: 'Cách âm chống ồn ô tô tại Đà Nẵng: dán cách âm sàn, cửa, trần, hốc bánh, capo bằng vật liệu DrARTEX và Vibrofiltr — giảm ồn rung, chống nóng cabin hiệu quả.',
+    seo: {
+      title: 'Cách Âm Chống Ồn Ô Tô Đà Nẵng – DrARTEX, Vibrofiltr | SaiGon AutoArt',
+      description: 'Cách âm chống ồn ô tô tại Đà Nẵng: dán cách âm 4 cánh cửa, sàn xe, trần, hốc bánh, nắp capo bằng vật liệu DrARTEX (Nga) & Vibrofiltr (châu Âu). Bảng giá theo phân khúc xe. Hotline 0935790790.',
+      h1: 'Cách Âm Chống Ồn Ô Tô',
+    },
+    bannerImage: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1400&q=80',
+    intro: `Cách âm chống ồn là hạng mục quyết định trực tiếp đến cảm giác êm ái khi lái xe — đặc biệt với xe chạy nhiều trên quốc lộ, xe gia đình có trẻ nhỏ hoặc xe cần nâng cấp hệ thống âm thanh. Tiếng ồn từ mặt đường, động cơ, gió và rung động cánh cửa đi vào cabin qua nhiều đường khác nhau, nên cách âm hiệu quả cần xử lý đúng vị trí chủ lực thay vì dán tràn lan.
+
+Tại SaiGon AutoArt, chúng tôi sử dụng vật liệu chính hãng DrARTEX (Nga) và Vibrofiltr (châu Âu) — có nguồn gốc rõ ràng, không mùi, không độc hại và bền theo thời gian. Với mỗi vị trí như sàn, cửa, trần, hốc bánh hay nắp capo, kỹ thuật viên tư vấn cấu hình lớp vật liệu phù hợp với loại ồn cần xử lý.
+
+Trước khi dán, toàn bộ bề mặt được vệ sinh và xử lý kỹ để vật liệu bám chắc, không bong tróc sau thời gian sử dụng. Chúng tôi tư vấn thẳng thắn theo nhu cầu thực tế — nhiều xe chỉ cần xử lý cánh cửa hoặc sàn xe là đã cải thiện rõ rệt, không nhất thiết phải làm full xe.`,
+    benefits: [
+      'Giảm ồn rung từ mặt đường, động cơ và tiếng gió vào cabin',
+      'Vật liệu DrARTEX (Nga) & Vibrofiltr (châu Âu) chính hãng, không mùi',
+      'Tư vấn đúng vị trí chủ lực theo loại ồn thực tế của từng xe',
+      'Hỗ trợ giảm nóng cabin, cải thiện hiệu quả hệ thống điều hòa',
+      'Vệ sinh và xử lý bề mặt kỹ trước khi dán — không bong tróc',
+      'Báo giá rõ ràng theo phân khúc xe và hạng mục lựa chọn',
+    ],
+    target: 'Phù hợp cho xe chạy nhiều trên đường lớn, xe gia đình muốn cabin êm ái hơn, hoặc xe nâng cấp âm thanh cần nền tĩnh để hệ thống phát huy tối đa.',
+    products: [
+      {
+        id: 'drartex',
+        brand: 'DrARTEX',
+        name: 'Cách âm DrARTEX (Made in Russia)',
+        image: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=600&q=75',
+        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
+        imageAfter: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=600&q=75',
+        description: 'Vật liệu DrARTEX Gold HD, Baffle Plus và Integra — kết hợp các lớp giảm rung, tiêu âm và cách nhiệt cho sàn, cửa, trần, hốc bánh và capo. Bảo hành trọn đời.',
+        highlight: 'Bảo hành trọn đời',
+      },
+      {
+        id: 'vibrofiltr',
+        brand: 'Vibrofiltr',
+        name: 'Cách âm Vibrofiltr (châu Âu)',
+        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=75',
+        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
+        imageAfter: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=75',
+        description: 'Vật liệu châu Âu giảm rung và cách âm, không mùi, không độc hại, chịu nhiệt tới 140°C, chống nước, chống ẩm, bền đến 20 năm.',
+        highlight: 'Bền đến 20 năm',
+      },
+    ],
+    priceNote: PRICE_NOTE,
+    prices: [
+      { item: 'Cách âm 4 cánh cửa (DrARTEX)', price: 'Liên hệ' },
+      { item: 'Cách âm sàn xe', price: 'Liên hệ' },
+      { item: 'Cách âm trần xe', price: 'Liên hệ' },
+      { item: 'Cách âm hốc bánh, lồng vè', price: 'Liên hệ' },
+      { item: 'Cách âm full xe (cửa + sàn + trần + hốc bánh)', price: 'Liên hệ' },
+    ],
+    galleryImages: [
+      'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=800&q=80',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80',
+    ],
+  },
+
+  {
     id: 'noi-that',
     slug: 'noi-that',
-    label: 'Nội Thất & Cách Âm',
+    label: 'Nội Thất',
     labelEn: 'Interior',
-    description: 'Cách âm chống ồn & nội thất ô tô tại Đà Nẵng: sàn Limousine, ghế da cao cấp, đổi màu toàn bộ nội thất và cách âm sàn, cửa, trần, hốc bánh — thi công thủ công tỉ mỉ theo từng xe.',
+    description: 'Nội thất ô tô tại Đà Nẵng: bọc ghế da Nappa, sàn Limousine cắt CNC, ghế thương gia, trần sao LED và đèn viền — thi công thủ công tỉ mỉ theo từng xe.',
     seo: {
-      title: 'Cách Âm Chống Ồn & Nội Thất Ô Tô Đà Nẵng – Ghế Da, Sàn Limousine | SaiGon AutoArt',
-      description: 'Cách âm chống ồn và nội thất ô tô tại Đà Nẵng: cách âm sàn, cửa, trần, hốc bánh; bọc ghế da, đổi màu nội thất, trải sàn Limousine. Thi công thủ công tỉ mỉ theo từng xe. Hotline 0935790790.',
-      h1: 'Cách Âm Chống Ồn & Nội Thất Ô Tô Tại Đà Nẵng',
+      title: 'Nội Thất Ô Tô Đà Nẵng – Bọc Ghế Da, Sàn Limousine, Ghế Thương Gia | SaiGon AutoArt',
+      description: 'Nội thất ô tô tại Đà Nẵng: bọc ghế da Nappa, sàn Limousine cắt CNC, ghế thương gia, trần sao LED, đèn viền nội thất. Thi công thủ công tỉ mỉ theo từng xe. Hotline 0935790790.',
+      h1: 'Nội Thất Ô Tô',
     },
     bannerImage: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80',
     intro: `Nội thất là không gian bạn tiếp xúc trực tiếp mỗi ngày — và chất lượng thi công nội thất thể hiện rõ nhất qua những chi tiết nhỏ: đường chỉ may thẳng hay lệch, da bọc có căng đều hay nhăn tại góc, thảm sàn có khớp chuẩn hay bị nhô lên ở mép.
@@ -1431,29 +1493,102 @@ Bạn được chọn mẫu da, màu chỉ và kiểu dáng đường may trực
   {
     id: 'ngoai-that',
     slug: 'ngoai-that',
-    label: 'Ngoại Thất & Khung Gầm',
-    labelEn: 'Exterior & Chassis',
-    description: 'Độ ngoại thất & khung gầm ô tô tại Đà Nẵng: thanh giằng, phuộc nâng cấp, body kit, mâm lốp, độ đèn, ống xả — tư vấn kỹ thuật chuyên sâu, thi công đúng tiêu chuẩn.',
+    label: 'Ngoại Thất',
+    labelEn: 'Exterior',
+    description: 'Độ ngoại thất ô tô tại Đà Nẵng: body kit, cản thể thao, mâm lốp, độ đèn LED, ống xả, bệ bước điện, cửa hít — kiểm tra fit thực tế trước khi thi công.',
     seo: {
-      title: 'Độ Ngoại Thất & Khung Gầm Ô Tô Đà Nẵng – Body Kit, Phuộc, Mâm | SaiGon AutoArt',
-      description: 'Nâng cấp ngoại thất và khung gầm ô tô tại Đà Nẵng: body kit, mâm lốp, độ đèn LED, ống xả, phuộc coilover, thanh giằng, phủ gầm. Tư vấn kỹ thuật, thi công chuẩn. Hotline 0935790790.',
-      h1: 'Độ Ngoại Thất & Khung Gầm Ô Tô Tại Đà Nẵng',
+      title: 'Độ Ngoại Thất Ô Tô Đà Nẵng – Body Kit, Mâm Lốp, Đèn LED, Ống Xả | SaiGon AutoArt',
+      description: 'Nâng cấp ngoại thất ô tô tại Đà Nẵng: body kit, cản thể thao, mâm forged, lốp hiệu suất, độ đèn Bi-LED, ống xả, bệ bước điện, cửa hít. Kiểm tra fit thực tế trước khi chốt. Hotline 0935790790.',
+      h1: 'Độ Ngoại Thất Ô Tô',
     },
     bannerImage: 'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=1400&q=80',
-    intro: `Nâng cấp ngoại thất và khung gầm không chỉ là thay đổi thẩm mỹ — một số hạng mục ảnh hưởng trực tiếp đến an toàn và khả năng vận hành của xe. Chính vì vậy, chúng tôi không thi công theo kiểu "khách yêu cầu gì làm nấy" mà luôn tư vấn kỹ về tính phù hợp với từng dòng xe và mục đích sử dụng thực tế.
+    intro: `Nâng cấp ngoại thất là cách thay đổi diện mạo chiếc xe rõ rệt nhất mà không ảnh hưởng đến sơn gốc hay kết cấu thân xe. Từ body kit, cản thể thao, mâm lốp đến hệ thống đèn, ống xả và các tiện ích như bệ bước điện, cửa hít — mỗi hạng mục đều tác động trực tiếp đến vẻ ngoài và trải nghiệm sử dụng xe.
+
+Tại SaiGon AutoArt, với body kit và mâm xe, chúng tôi kiểm tra khả năng lắp vừa của từng bộ phận trên xe thực tế trước khi khách chốt đơn — tránh tình trạng mua về không lắp được hoặc phải chỉnh sửa thêm phát sinh chi phí. Mẫu mã, màu sắc và bề mặt được tư vấn theo phong cách riêng của từng chủ xe.
+
+Với đèn và ống xả, kỹ thuật viên đấu nối đúng chuẩn, đảm bảo ánh sáng đạt yêu cầu và âm thanh thể thao mà vẫn giữ được độ bền của hệ thống. Toàn bộ chi phí được thống nhất trước khi thi công, không phát sinh.`,
+    benefits: [
+      'Kiểm tra khả năng fit của body kit trên xe thực tế trước khi chốt',
+      'Tư vấn mẫu mã, màu sắc phù hợp phong cách từng dòng xe',
+      'Sản phẩm chính hãng từ thương hiệu uy tín, có xuất xứ rõ ràng',
+      'Thi công đúng chuẩn, căn chỉnh gọn gàng từng chi tiết',
+      'Thợ có kinh nghiệm thực tế với nhiều dòng xe khác nhau',
+      'Bảo hành công lắp đặt, hỗ trợ điều chỉnh sau bàn giao',
+    ],
+    target: 'Phù hợp cho chủ xe muốn thay đổi diện mạo, cá nhân hóa phong cách hoặc nâng cấp trang thiết bị ngoại thất cho xe.',
+    products: [
+      {
+        id: 'body-kit',
+        brand: 'Body Kit & Mâm Xe',
+        name: 'Body Kit, Spoiler, Mâm',
+        image: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=600&q=75',
+        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
+        imageAfter: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=600&q=75',
+        description: 'Body kit thể thao, cánh gió spoiler và mâm xe forged/cast từ BBS, Rays, Work, Enkei. Kiểm tra fit thực tế trên xe trước khi chốt đơn — không để khách mua hàng rồi phát sinh chi phí chỉnh sửa.',
+        highlight: 'Kiểm tra fit trước khi chốt',
+      },
+      {
+        id: 'den-do',
+        brand: 'Độ Đèn',
+        name: 'Đèn LED, Bi-LED, Angel Eyes',
+        image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=75',
+        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
+        imageAfter: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=75',
+        description: 'Nâng cấp đèn Bi-LED, đèn trợ sáng, bóng LED Bulbtek và Angel Eyes — ánh sáng trắng chuẩn, đấu dây an toàn, không ảnh hưởng hệ thống điện gốc.',
+        highlight: 'Ánh sáng chuẩn, đấu dây an toàn',
+      },
+      {
+        id: 'ong-xa',
+        brand: 'Ống Xả',
+        name: 'Ống xả thể thao',
+        image: 'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=600&q=75',
+        imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
+        imageAfter: 'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=600&q=75',
+        description: 'Pô on/off thể thao, ống xả catback và đuôi xả 2/4 nòng — âm thanh trầm ấm đúng chất, lắp đúng fit theo từng dòng xe.',
+        highlight: 'Âm trầm, đúng fit',
+      },
+    ],
+    priceNote: PRICE_NOTE,
+    prices: [
+      { item: 'Lắp body kit (công lắp)', price: 'Liên hệ' },
+      { item: 'Thay mâm xe (4 cái, không tính mâm)', price: 'Liên hệ' },
+      { item: 'Độ đèn Bi-LED (1 cặp)', price: 'Liên hệ' },
+      { item: 'Ống xả thể thao / catback', price: 'Liên hệ' },
+      { item: 'Bệ bước điện', price: 'Liên hệ' },
+      { item: 'Cửa hít', price: 'Liên hệ' },
+    ],
+    galleryImages: [
+      'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=800&q=80',
+      'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=800&q=80',
+    ],
+  },
+
+  {
+    id: 'khung-gam',
+    slug: 'khung-gam',
+    label: 'Khung Gầm',
+    labelEn: 'Chassis',
+    description: 'Nâng cấp khung gầm ô tô tại Đà Nẵng: thanh giằng, phuộc coilover, phanh hiệu suất, phủ gầm, hóa nhựa lồng vè — tư vấn kỹ thuật, cân bằng thước lái sau lắp đặt.',
+    seo: {
+      title: 'Nâng Cấp Khung Gầm Ô Tô Đà Nẵng – Phuộc Coilover, Thanh Giằng, Phanh | SaiGon AutoArt',
+      description: 'Nâng cấp khung gầm ô tô tại Đà Nẵng: thanh giằng tháp phuộc, phuộc nâng cấp & coilover, phanh hiệu suất Brembo, phủ gầm, hóa nhựa lồng vè. Cân bằng thước lái sau lắp đặt. Hotline 0935790790.',
+      h1: 'Nâng Cấp Khung Gầm Ô Tô',
+    },
+    bannerImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1400&q=80',
+    intro: `Nâng cấp khung gầm không chỉ là thay đổi cảm giác lái — một số hạng mục ảnh hưởng trực tiếp đến an toàn và khả năng vận hành của xe. Chính vì vậy, chúng tôi không thi công theo kiểu "khách yêu cầu gì làm nấy" mà luôn tư vấn kỹ về tính phù hợp với từng dòng xe và mục đích sử dụng thực tế.
 
 Với phuộc nâng cấp, chúng tôi kiểm tra độ mòn của phuộc gốc, tư vấn loại phuộc phù hợp (nâng cứng, coilover điều chỉnh, hay chỉ cần thay lò xo) và cân bằng thước lái (wheel alignment) sau khi lắp đặt — đây là bước thường bị bỏ qua nhưng bắt buộc để xe chạy thẳng và không ăn lốp lệch.
 
-Với body kit và mâm xe, chúng tôi kiểm tra khả năng lắp vừa của từng bộ phận trên xe thực tế trước khi khách chốt đơn — tránh tình trạng mua về không lắp được hoặc phải chỉnh sửa thêm phát sinh chi phí.`,
+Với thanh giằng, phanh hiệu suất, phủ gầm và hóa nhựa lồng vè, mỗi hạng mục đều được lựa chọn theo nhu cầu vận hành thực tế: tăng độ cứng thân xe khi vào cua, cải thiện khả năng dừng, bảo vệ gầm khỏi đá bắn và hóa chất. Sản phẩm chính hãng, thi công đúng tiêu chuẩn và bảo hành công lắp đặt rõ ràng.`,
     benefits: [
       'Tư vấn kỹ thuật trung thực — không lắp những gì không phù hợp với xe',
       'Cân bằng thước lái (wheel alignment) sau khi thay phuộc — bắt buộc, không bỏ qua',
-      'Kiểm tra khả năng fit của body kit trên xe thực tế trước khi chốt',
+      'Kiểm tra độ mòn phuộc gốc, tư vấn đúng loại phuộc phù hợp',
       'Sản phẩm chính hãng từ thương hiệu uy tín, có xuất xứ rõ ràng',
       'Thợ có kinh nghiệm thực tế với nhiều dòng xe khác nhau',
       'Bảo hành công lắp đặt, hỗ trợ điều chỉnh sau bàn giao',
     ],
-    target: 'Phù hợp cho người yêu thích lái xe thể thao, muốn nâng cao khả năng vận hành hoặc thay đổi diện mạo theo phong cách riêng.',
+    target: 'Phù hợp cho người yêu thích lái xe thể thao, muốn nâng cao khả năng vận hành, độ bền và an toàn của hệ thống gầm.',
     products: [
       {
         id: 'thanh-giong',
@@ -1476,14 +1611,14 @@ Với body kit và mâm xe, chúng tôi kiểm tra khả năng lắp vừa của
         highlight: 'Kèm wheel alignment',
       },
       {
-        id: 'ngoai-that-sp',
-        brand: 'Body Kit & Mâm Xe',
-        name: 'Body Kit, Spoiler, Mâm',
-        image: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=600&q=75',
+        id: 'phanh',
+        brand: 'Phanh',
+        name: 'Phanh hiệu suất / Big Brake Kit',
+        image: 'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=600&q=75',
         imageBefore: 'https://images.unsplash.com/photo-1569008396030-54efb8b0df1d?w=600&q=75',
-        imageAfter: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?w=600&q=75',
-        description: 'Body kit thể thao, cánh gió spoiler và mâm xe forged/cast từ BBS, Rays, Work, Enkei. Kiểm tra fit thực tế trên xe trước khi chốt đơn — không để khách mua hàng rồi phát sinh chi phí chỉnh sửa.',
-        highlight: 'Kiểm tra fit trước khi chốt',
+        imageAfter: 'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=600&q=75',
+        description: 'Má phanh hiệu suất, đĩa phanh khoan rãnh và big brake kit Brembo — lực dừng ổn định, kiểm soát tốt hơn khi chạy nhanh hoặc đường đèo.',
+        highlight: 'Dừng chắc, kiểm soát tốt',
       },
     ],
     priceNote: PRICE_NOTE,
@@ -1491,8 +1626,8 @@ Với body kit và mâm xe, chúng tôi kiểm tra khả năng lắp vừa của
       { item: 'Lắp thanh giằng tháp phuộc trước', price: 'Liên hệ' },
       { item: 'Lắp bộ phuộc nâng cấp (4 cái + alignment)', price: 'Liên hệ' },
       { item: 'Lắp bộ coilover + chỉnh thước lái', price: 'Liên hệ' },
-      { item: 'Lắp body kit (công lắp)', price: 'Liên hệ' },
-      { item: 'Thay mâm xe (4 cái, không tính mâm)', price: 'Liên hệ' },
+      { item: 'Phủ gầm cao su non + bảo vệ pô', price: 'Liên hệ' },
+      { item: 'Hóa nhựa lồng vè', price: 'Liên hệ' },
     ],
     galleryImages: [
       'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=800&q=80',

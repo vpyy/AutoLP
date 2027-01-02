@@ -43,7 +43,7 @@ const audioSystemItems = [
     'Hệ thống loa và DSP nâng cấp ô tô – SaiGon AutoArt'
   ),
   ...toItems(
-    named('audio', (name) => name === 'loasub1' || name.startsWith('web-')),
+    named('audio', (name) => name === 'loa-amply1' || name.startsWith('web-')),
     'audio-sys',
     'Hệ Thống Âm Thanh',
     'Amply nâng cấp âm thanh ô tô – SaiGon AutoArt'

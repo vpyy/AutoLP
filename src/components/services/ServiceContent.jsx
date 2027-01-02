@@ -18,20 +18,32 @@ import BrandFilter from './custom/BrandFilter'
 import ServiceImageMarquee from './ServiceImageMarquee'
 import { SERVICE_TAB_GALLERY } from '../../data/services/galleryImages'
 
-// --- Import các component tùy chỉnh cho tab 4–8 ---
+// --- Import các component tùy chỉnh cho tab 4–10 ---
 import AudioService from './custom/AudioService'
 import InteriorService from './custom/InteriorService'
-import ExteriorChassisService from './custom/ExteriorChassisService'
+import SoundproofingService from './custom/SoundproofingService'
+import ExteriorService from './custom/ExteriorService'
+import ChassisService from './custom/ChassisService'
 import AccessoriesService from './custom/AccessoriesService'
 import CareService from './custom/CareService'
 
-/** Tab 4–8 dùng layout riêng */
-const CUSTOM_TAB_IDS = ['am-thanh', 'noi-that', 'ngoai-that', 'man-hinh', 'cach-am']
+/** Các tab dùng layout riêng */
+const CUSTOM_TAB_IDS = [
+  'am-thanh',
+  'noi-that',
+  'cach-am-chong-on',
+  'ngoai-that',
+  'khung-gam',
+  'man-hinh',
+  'cach-am',
+]
 
 const CUSTOM_COMPONENTS = {
   'am-thanh': AudioService,
   'noi-that': InteriorService,
-  'ngoai-that': ExteriorChassisService,
+  'cach-am-chong-on': SoundproofingService,
+  'ngoai-that': ExteriorService,
+  'khung-gam': ChassisService,
   'man-hinh': AccessoriesService,
   'cach-am': CareService,
 }

@@ -1,13 +1,19 @@
 /**
- * Dữ liệu cho Tab 5 – Nội thất & Cách âm (id: noi-that)
+ * Dữ liệu cho các tab Nội thất (id: noi-that) và Cách âm (id: cach-am-chong-on)
  */
 import { FOLDER_IMAGES } from './galleryImages'
 
 const INTERIOR_IMAGES = FOLDER_IMAGES.interior
+const SOUNDDEADENING_IMAGES = FOLDER_IMAGES.soundproofing
 
 export const INTERIOR_BANNER = {
   image: INTERIOR_IMAGES['nt-bocda2'],
   imageAlt: 'Nội thất ô tô cao cấp – SaiGon AutoArt',
+}
+
+export const SOUNDDEADENING_BANNER = {
+  image: SOUNDDEADENING_IMAGES['ca-san1'],
+  imageAlt: 'Cách âm chống ồn ô tô – SaiGon AutoArt',
 }
 
 export const INTERIOR_CATEGORIES = [
@@ -306,7 +312,7 @@ export const SOUNDDEADENING_CATEGORIES = [
     id: 'san-cach-am',
     name: 'Sàn xe',
     description: 'Vị trí dán chủ lực',
-    image: INTERIOR_IMAGES['ca-san1'],
+    image: SOUNDDEADENING_IMAGES['ca-san1'],
     imageAlt: 'Cách âm sàn xe ô tô – SaiGon AutoArt',
     match: 'Sàn',
   },
@@ -314,7 +320,7 @@ export const SOUNDDEADENING_CATEGORIES = [
     id: 'cua-cach-am',
     name: 'Cánh cửa',
     description: 'Cửa trước và cửa sau',
-    image: INTERIOR_IMAGES['ca-canh1'],
+    image: SOUNDDEADENING_IMAGES['ca-canh1'],
     imageAlt: 'Cách âm cánh cửa ô tô – SaiGon AutoArt',
     match: '4 cửa',
   },
@@ -322,7 +328,7 @@ export const SOUNDDEADENING_CATEGORIES = [
     id: 'tran-cach-am',
     name: 'Trần xe',
     description: 'Giảm nhiệt & tiếng gió',
-    image: INTERIOR_IMAGES['ca-tran1'],
+    image: SOUNDDEADENING_IMAGES['ca-tran1'],
     imageAlt: 'Cách âm trần xe ô tô – SaiGon AutoArt',
     match: 'Trần',
   },
@@ -330,7 +336,7 @@ export const SOUNDDEADENING_CATEGORIES = [
     id: 'capo-cach-am',
     name: 'Capo / Vách động cơ',
     description: 'Giảm tiếng ồn động cơ',
-    image: INTERIOR_IMAGES['ca-nocapo1'],
+    image: SOUNDDEADENING_IMAGES['ca-nocapo1'],
     imageAlt: 'Cách âm capo vách động cơ ô tô – SaiGon AutoArt',
     match: 'Nắp capo, chân kính',
   },
@@ -338,7 +344,7 @@ export const SOUNDDEADENING_CATEGORIES = [
     id: 'hoc-banh-cach-am',
     name: 'Hốc bánh',
     description: 'Giảm tiếng đá bắn',
-    image: INTERIOR_IMAGES['ca-hoclop1'],
+    image: SOUNDDEADENING_IMAGES['ca-hoclop1'],
     imageAlt: 'Cách âm hốc bánh ô tô – SaiGon AutoArt',
     match: 'Hốc bánh, lồng vè',
   },

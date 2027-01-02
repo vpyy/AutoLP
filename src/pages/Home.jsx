@@ -819,10 +819,11 @@ const KEYWORD_LINKS = [
   { label: "Dán phim cách nhiệt ô tô Đà Nẵng", to: "/dich-vu/phim-cach-nhiet" },
   { label: "Dán phim cách nhiệt VKool Đà Nẵng", to: "/dich-vu/phim-cach-nhiet/vkool" },
   { label: "Nâng cấp âm thanh ô tô Đà Nẵng", to: "/dich-vu/am-thanh" },
-  { label: "Cách âm chống ồn ô tô Đà Nẵng", to: "/dich-vu/noi-that" },
+  { label: "Cách âm chống ồn ô tô Đà Nẵng", to: "/dich-vu/cach-am-chong-on" },
   { label: "Nội thất ô tô Đà Nẵng", to: "/dich-vu/noi-that" },
   { label: "Dán decal đổi màu ô tô Đà Nẵng", to: "/dich-vu/wrap" },
-  { label: "Độ ngoại thất, khung gầm ô tô Đà Nẵng", to: "/dich-vu/ngoai-that" },
+  { label: "Độ ngoại thất ô tô Đà Nẵng", to: "/dich-vu/ngoai-that" },
+  { label: "Nâng cấp khung gầm ô tô Đà Nẵng", to: "/dich-vu/khung-gam" },
   { label: "Nâng cấp phụ kiện, màn hình ô tô Đà Nẵng", to: "/dich-vu/man-hinh" },
   { label: "Chăm sóc và detailing ô tô Đà Nẵng", to: "/dich-vu/cach-am" },
 ];

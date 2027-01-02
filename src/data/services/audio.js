@@ -52,7 +52,7 @@ export const AUDIO_CATEGORIES = [
     id: 'ampli',
     name: 'Amply',
     description: 'Lắp dưới ghế hoặc cốp',
-    image: AUDIO_IMAGES['loasub1'],
+    image: AUDIO_IMAGES['loa-amply1'],
     imageAlt: 'Amply 4 kênh âm thanh ô tô – SaiGon AutoArt',
     priceTab: 'amply',
   },

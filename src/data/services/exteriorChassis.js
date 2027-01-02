@@ -1,14 +1,19 @@
 /**
- * Dữ liệu cho Tab 6 – Ngoại thất & Khung gầm (id: ngoai-that)
- * Có 2 nhóm: KHUNG GẦM và NGOẠI THẤT
+ * Dữ liệu cho các tab Ngoại thất (id: ngoai-that) và Khung gầm (id: khung-gam)
  */
 import { FOLDER_IMAGES } from './galleryImages'
 
 const EXTERIOR_IMAGES = FOLDER_IMAGES.exterior
+const CHASSIS_IMAGES = FOLDER_IMAGES.chassis
 
 export const EXTERIOR_BANNER = {
   image: EXTERIOR_IMAGES['ngth-bodykit2'],
-  imageAlt: 'Ngoại thất và khung gầm ô tô độ – SaiGon AutoArt',
+  imageAlt: 'Ngoại thất ô tô độ – SaiGon AutoArt',
+}
+
+export const CHASSIS_BANNER = {
+  image: CHASSIS_IMAGES['kg-phuoc1'],
+  imageAlt: 'Nâng cấp khung gầm ô tô – SaiGon AutoArt',
 }
 
 export const CHASSIS_CATEGORIES = [
@@ -16,35 +21,35 @@ export const CHASSIS_CATEGORIES = [
     id: 'thanh-giang',
     name: 'Thanh giằng',
     description: 'Giằng tháp phuộc trước/sau',
-    image: EXTERIOR_IMAGES['kg-thanhgiang1'],
+    image: CHASSIS_IMAGES['thanhgiang1'],
     imageAlt: 'Thanh giằng tháp phuộc độ xe – SaiGon AutoArt',
   },
   {
     id: 'phuoc-lo-xo',
     name: 'Phuộc / Lò xo',
     description: 'Coilover, phuộc nâng cấp',
-    image: EXTERIOR_IMAGES['kg-phuoc1'],
+    image: CHASSIS_IMAGES['phuoc1'],
     imageAlt: 'Phuộc lò xo coilover nâng cấp ô tô – SaiGon AutoArt',
   },
   {
     id: 'phanh',
     name: 'Phanh',
     description: 'Đĩa, heo, má phanh',
-    image: EXTERIOR_IMAGES['kg-phanh3'],
+    image: CHASSIS_IMAGES['phanh3'],
     imageAlt: 'Hệ thống phanh độ ô tô cao cấp – SaiGon AutoArt',
   },
   {
     id: 'phu-gam',
     name: 'Phủ gầm',
     description: 'Phủ gầm cao su non & bảo vệ pô',
-    image: EXTERIOR_IMAGES['phugamoto'],
+    image: CHASSIS_IMAGES['phugamoto'],
     imageAlt: 'Phủ gầm cao su non bảo vệ gầm xe ô tô – SaiGon AutoArt',
   },
   {
     id: 'hoa-nhua-long-ve',
     name: 'Hóa nhựa lồng vè',
     description: 'Gia cố lồng vè nguyên bản',
-    image: EXTERIOR_IMAGES['ngth-hoanhualongve1'],
+    image: CHASSIS_IMAGES['ngth-hoanhualongve1'],
     imageAlt: 'Hóa nhựa lồng vè ô tô – SaiGon AutoArt',
   },
 ]
