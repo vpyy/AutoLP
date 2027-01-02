@@ -8,6 +8,7 @@ import Lightbox from '../components/ui/Lightbox'
 import TestimonialsCarousel from '../components/sections/TestimonialsCarousel'
 import { GALLERY_ITEMS, GALLERY_CATEGORIES } from '../data/gallery'
 import { SEO_CONFIG } from '../utils/seoConfig'
+import galleryBanner from '../assets/images/Detailing/detailing-6.jpg'
 
 function GalleryItem({ item, index, onClick }) {
   return (
@@ -95,9 +96,10 @@ export default function Gallery() {
 
       <PageBanner
         label="Our Gallery"
-        title="THƯ VIỆN"
-        subtitle="Thư viện hình ảnh đội ngũ nhân viên thi công thực tế và sản phẩm sau khi hoàn thiện của SaiGon AutoArt: phim cách nhiệt, PPF, wrap, nội thất, ngoại thất và nhiều hơn nữa"
-        image="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1400&q=80"
+        title="THƯ VIỆN ẢNH THI CÔNG"
+        titleAccent="Ô TÔ ĐÀ NẴNG"
+        subtitle="Thư viện hình ảnh đội ngũ nhân viên thi công thực tế và sản phẩm sau khi hoàn thiện của SaiGon Auto Art: phim cách nhiệt, PPF, wrap, nội thất, ngoại thất và nhiều hơn nữa"
+        image={galleryBanner}
       />
 
       <section style={{ background: '#FFFFFF', paddingTop: '1.5rem', paddingBottom: '1.5rem' }}>
@@ -232,7 +234,7 @@ export default function Gallery() {
 
           <div style={{ paddingTop: '1.5rem' }}>
             <p className="mt-8 text-xs text-center italic" style={{ color: '#4A4A4A' }}>
-              * Hình ảnh thi công thực tế của SaiGon AutoArt.
+              * Hình ảnh thi công thực tế của SaiGon Auto Art.
             </p>
           </div>
         </div>

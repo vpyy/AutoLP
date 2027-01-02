@@ -12,11 +12,16 @@ import { SERVICE_TABS } from './data/services'
 
 export const DEFAULT_SERVICE_SLUG = SERVICE_TABS[0].slug
 
+const LEGACY_SLUG_MAP = {
+  'cach-am': 'cham-soc-detailing',
+}
+
 // Link cũ dạng /dich-vu#slug -> /dich-vu/<slug>
 function LegacyServicesRedirect() {
   const { hash } = useLocation()
   const legacySlug = hash ? hash.replace('#', '') : null
-  const target = SERVICE_TABS.some((t) => t.slug === legacySlug) ? legacySlug : DEFAULT_SERVICE_SLUG
+  const resolvedSlug = LEGACY_SLUG_MAP[legacySlug] || legacySlug
+  const target = SERVICE_TABS.some((t) => t.slug === resolvedSlug) ? resolvedSlug : DEFAULT_SERVICE_SLUG
   return <Navigate to={`/dich-vu/${target}`} replace />
 }
 

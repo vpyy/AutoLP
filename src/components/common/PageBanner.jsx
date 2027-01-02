@@ -7,8 +7,8 @@ import logoSGAA from '../../data/sgaa_logo.png'
 export default function PageBanner({ title, titleAccent, subtitle, label, image }) {
   // Generate descriptive alt text based on page context
   const altText = titleAccent 
-    ? `${title} ${titleAccent} - SaiGon AutoArt banner`
-    : `${title} - SaiGon AutoArt banner`
+    ? `${title} ${titleAccent} - SaiGon Auto Art banner`
+    : `${title} - SaiGon Auto Art banner`
 
   return (
     <div className="relative overflow-hidden" style={{ minHeight: '270px' }}>
@@ -55,7 +55,7 @@ export default function PageBanner({ title, titleAccent, subtitle, label, image 
         <div className="hidden lg:flex items-center justify-center pr-4 pt-20">
           <img
             src={logoSGAA}
-            alt="Logo SaiGon AutoArt - King Wrap Đà Nẵng"
+            alt="Logo SaiGon Auto Art - King Wrap Đà Nẵng"
             className="h-16 w-auto object-contain"
             loading="eager"
           />

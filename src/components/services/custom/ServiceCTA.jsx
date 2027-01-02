@@ -28,7 +28,7 @@ export default function ServiceCTA({ serviceLabel }) {
           : 'Liên Hệ Tư Vấn'}
       </h3>
       <p className="mb-8 max-w-lg mx-auto leading-relaxed" style={{ color: '#595959' }}>
-        Liên hệ SaiGon AutoArt để được tư vấn giải pháp phù hợp với xe của bạn — không phát sinh chi phí ngoài cam kết.
+        Liên hệ SaiGon Auto Art để được tư vấn giải pháp phù hợp với xe của bạn — không phát sinh chi phí ngoài cam kết.
       </p>
       <Link to="/lien-he" className="btn-primary inline-flex">
         <Phone size={15} />

@@ -9,7 +9,7 @@ const DETAILING_IMAGES = FOLDER_IMAGES.detailing
 
 export const CARE_BANNER = {
   image: DETAILING_IMAGES['detailing-6'],
-  imageAlt: 'Dịch vụ Detailing chăm sóc xe toàn diện – SaiGon AutoArt',
+  imageAlt: 'Dịch vụ Detailing chăm sóc xe toàn diện – SaiGon Auto Art',
 }
 
 /**

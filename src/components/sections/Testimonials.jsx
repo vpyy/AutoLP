@@ -35,7 +35,7 @@ export default function Testimonials() {
           <p className="section-label mb-3">Khách Hàng</p>
           <h2 className="section-heading">
             Họ Nói Gì Về<br />
-            <span className="text-brand-accent">SaiGon AutoArt</span>
+            <span className="text-brand-accent">SaiGon Auto Art</span>
           </h2>
           <span className="accent-line mx-auto" />
           <p className="text-brand-muted text-xs mt-4 italic">

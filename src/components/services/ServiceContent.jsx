@@ -70,6 +70,8 @@ export default function ServiceContent({
 
   if (!service) return null
 
+  const brandContent = brandFromUrl ? service.brandLanding?.[brandFromUrl] : null
+
   const effectiveBrandId = hasPriceTables
     ? (service.brands?.some((b) => b.id === activeBrand) ? activeBrand : defaultBrandId)
     : activeBrand
@@ -97,7 +99,7 @@ export default function ServiceContent({
       <div className="relative overflow-hidden" style={{ minHeight: '260px' }}>
         <img
           src={service.bannerImage}
-          alt={`${service.label} – SaiGon AutoArt`}
+          alt={`${service.label} – SaiGon Auto Art`}
           className="w-full h-full object-cover absolute inset-0"
           loading="eager"
         />
@@ -124,6 +126,38 @@ export default function ServiceContent({
       </div>
 
       <div className="container-custom space-y-20 py-16">
+        {/* B. Nội dung riêng cho landing thương hiệu (vd: /dich-vu/phim-cach-nhiet/<brand>) */}
+        {brandContent?.intro?.length > 0 && (
+          <motion.div {...fadeUp} className="grid lg:grid-cols-2 gap-10 items-start">
+            <div>
+              <SectionTitle label="Thương Hiệu" title={brandContent.heading || service.label} />
+              <div className="mt-5 space-y-4 text-sm" style={{ color: '#4A4A4A', lineHeight: 1.8 }}>
+                {brandContent.intro.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+            {brandContent.highlights?.length > 0 && (
+              <div
+                className="p-6 lg:p-8"
+                style={{ background: '#F5F5F5', border: '1px solid #141414' }}
+              >
+                <p className="font-display font-bold text-[#141414] text-xl mb-5 leading-tight tracking-normal">
+                  Vì Sao Chọn {brandContent.heading || service.label}
+                </p>
+                <ul className="space-y-3">
+                  {brandContent.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm" style={{ color: '#4A4A4A' }}>
+                      <CheckCircle2 size={16} className="shrink-0 mt-0.5" style={{ color: '#D71920' }} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </motion.div>
+        )}
+
         {/* C. Products */}
         {service.products?.length > 0 && (
           <motion.div {...fadeUp}>
@@ -319,7 +353,7 @@ export default function ServiceContent({
             Tư Vấn Dịch Vụ <span style={{ color: '#D71920' }}>{service.label}</span>
           </h3>
           <p className="mb-8 max-w-lg mx-auto leading-relaxed" style={{ color: '#4A4A4A' }}>
-            Liên hệ SaiGon AutoArt để được tư vấn giải pháp phù hợp với xe của bạn.
+            Liên hệ SaiGon Auto Art để được tư vấn giải pháp phù hợp với xe của bạn.
           </p>
           <Link to="/lien-he" className="btn-primary inline-flex">
             <Phone size={15} />

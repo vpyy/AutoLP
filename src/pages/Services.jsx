@@ -10,6 +10,12 @@ import { SITE_URL, SITE_NAME } from '../utils/seoConfig'
 
 const DEFAULT_TAB = SERVICE_TABS[0].slug
 
+// Slug cũ còn sót lại trên link nội bộ / index -> chuyển về slug hiện tại
+const LEGACY_SLUG_MAP = {
+  'cach-am': 'cham-soc-detailing',
+}
+const resolveLegacySlug = (slug) => LEGACY_SLUG_MAP[slug] || slug
+
 const findService = (slug) => SERVICE_TABS.find((t) => t.slug === slug)
 
 export default function Services() {
@@ -42,7 +48,8 @@ export default function Services() {
   useEffect(() => {
     if (!service) {
       const legacySlug = location.hash ? location.hash.replace('#', '') : null
-      const target = findService(legacySlug) ? legacySlug : DEFAULT_TAB
+      const candidate = resolveLegacySlug(slug) || resolveLegacySlug(legacySlug)
+      const target = findService(candidate) ? candidate : DEFAULT_TAB
       navigate(`/dich-vu/${target}`, { replace: true })
       return
     }

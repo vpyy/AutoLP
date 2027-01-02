@@ -9,44 +9,44 @@ const named = (folder, test) => files(folder).filter((item) => test(item.name))
 const toItems = (list, cat, label, altText) =>
   list.map((item) => ({ src: item.src, cat, label, alt: altText }))
 
-const ppfItems = toItems(files('ppf'), 'ppf', 'Dán PPF', 'Thi công dán PPF bảo vệ sơn xe – SaiGon AutoArt')
+const ppfItems = toItems(files('ppf'), 'ppf', 'Dán PPF', 'Thi công dán PPF bảo vệ sơn xe – SaiGon Auto Art')
 const tintItems = toItems(
   files('pcn'),
   'tint',
   'Phim Cách Nhiệt',
-  'Thi công dán phim cách nhiệt ô tô – SaiGon AutoArt'
+  'Thi công dán phim cách nhiệt ô tô – SaiGon Auto Art'
 )
 const wrapItems = toItems(
   files('wrap'),
   'wrap',
   'Wrap Đổi Màu',
-  'Thi công wrap đổi màu xe ô tô – SaiGon AutoArt'
+  'Thi công wrap đổi màu xe ô tô – SaiGon Auto Art'
 )
 
 const speakerItems = toItems(
   named('audio', (name) => /^(loa[1-7]|loamoi[1-5])$/.test(name)),
   'spk',
   'Loa & Tweeter',
-  'Loa và tweeter nâng cấp âm thanh ô tô – SaiGon AutoArt'
+  'Loa và tweeter nâng cấp âm thanh ô tô – SaiGon Auto Art'
 )
 const subItems = toItems(
   named('audio', (name) => /^loasub[2-6]$/.test(name)),
   'sub',
   'Subwoofer',
-  'Loa subwoofer lắp đặt ô tô – SaiGon AutoArt'
+  'Loa subwoofer lắp đặt ô tô – SaiGon Auto Art'
 )
 const audioSystemItems = [
   ...toItems(
     named('audio', (name) => name === 'loa8' || name.startsWith('loadsp')),
     'audio-sys',
     'Hệ Thống Âm Thanh',
-    'Hệ thống loa và DSP nâng cấp ô tô – SaiGon AutoArt'
+    'Hệ thống loa và DSP nâng cấp ô tô – SaiGon Auto Art'
   ),
   ...toItems(
     named('audio', (name) => name === 'loa-amply1' || name.startsWith('web-')),
     'audio-sys',
     'Hệ Thống Âm Thanh',
-    'Amply nâng cấp âm thanh ô tô – SaiGon AutoArt'
+    'Amply nâng cấp âm thanh ô tô – SaiGon Auto Art'
   ),
   {
     src: home2Img,
@@ -65,13 +65,13 @@ const screenItems = toItems(
   ),
   'scr',
   'Màn Hình Android',
-  'Màn hình Android và Android Box ô tô – SaiGon AutoArt'
+  'Màn hình Android và Android Box ô tô – SaiGon Auto Art'
 )
 const headrestItems = toItems(
   named('accessories', (name) => name === 'pk-manhinhgoidau'),
   'hr',
   'Màn Hình Gối Đầu',
-  'Màn hình gối đầu giải trí gắn sau tựa đầu ô tô – SaiGon AutoArt'
+  'Màn hình gối đầu giải trí gắn sau tựa đầu ô tô – SaiGon Auto Art'
 )
 const cameraItems = toItems(
   named(
@@ -80,13 +80,13 @@ const cameraItems = toItems(
   ),
   'cam',
   'Camera Hành Trình',
-  'Camera hành trình và camera 360 ô tô – SaiGon AutoArt'
+  'Camera hành trình và camera 360 ô tô – SaiGon Auto Art'
 )
 const lightItems = toItems(
   named('exterior', (name) => name.startsWith('ngth-den')),
   'led',
   'Đèn Chiếu Sáng',
-  'Độ đèn LED chiếu sáng ô tô – SaiGon AutoArt'
+  'Độ đèn LED chiếu sáng ô tô – SaiGon Auto Art'
 )
 
 export const SHOWCASE_SECTIONS = [

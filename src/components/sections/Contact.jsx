@@ -164,7 +164,7 @@ export default function Contact() {
                   Liên hệ ngay để được tư vấn miễn phí
                 </p>
                 <p className="text-white/85 leading-relaxed mb-8">
-                  Đội ngũ SaiGon AutoArt sẵn sàng lắng nghe và đề xuất giải pháp
+                  Đội ngũ SaiGon Auto Art sẵn sàng lắng nghe và đề xuất giải pháp
                   phù hợp nhất với xe và ngân sách của bạn.
                 </p>
                 <a
@@ -180,7 +180,7 @@ export default function Contact() {
 
               <div className="p-6" style={{ border: "1px solid #E5E5E5" }}>
                 <p className="font-display font-semibold text-[#1A1A1A] mb-3">
-                  Tại sao chọn SaiGon AutoArt?
+                  Tại sao chọn SaiGon Auto Art?
                 </p>
                 <ul className="space-y-2 text-brand-muted text-sm">
                   {[

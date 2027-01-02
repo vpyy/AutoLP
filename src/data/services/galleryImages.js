@@ -159,7 +159,7 @@ export const SERVICE_TAB_GALLERY = {
     return {
       src: item.src,
       label: brand,
-      alt: `Thi công phim cách nhiệt ${brand} – SaiGon AutoArt`,
+      alt: `Thi công phim cách nhiệt ${brand} – SaiGon Auto Art`,
     }
   }),
   ppf: FILE_SETS.ppf.map((item) => {
@@ -167,7 +167,7 @@ export const SERVICE_TAB_GALLERY = {
     return {
       src: item.src,
       label: brand,
-      alt: `Thi công PPF ${brand} – SaiGon AutoArt`,
+      alt: `Thi công PPF ${brand} – SaiGon Auto Art`,
     }
   }),
   wrap: FILE_SETS.wrap.map((item) => {
@@ -175,7 +175,7 @@ export const SERVICE_TAB_GALLERY = {
     return {
       src: item.src,
       label: brand,
-      alt: `Thi công wrap đổi màu ${brand} – SaiGon AutoArt`,
+      alt: `Thi công wrap đổi màu ${brand} – SaiGon Auto Art`,
     }
   }),
 }

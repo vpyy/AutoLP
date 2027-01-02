@@ -6,6 +6,7 @@ import SectionTitle from '../components/common/SectionTitle'
 import { CONTACT_INFO } from '../data/contact'
 import { SEO_CONFIG } from '../utils/seoConfig'
 import logoSGAA from '../data/sgaa_logo.png'
+import contactBanner from '../assets/images/demo/home/mainhome.jpg'
 
 const QUICK_CHANNELS = [
   {
@@ -37,7 +38,7 @@ const QUICK_CHANNELS = [
   {
     icon: MapPin,
     title: 'Chỉ Đường Google Maps',
-    desc: 'Mở ứng dụng bản đồ dẫn trực tiếp tới garage SaiGon AutoArt.',
+    desc: 'Mở ứng dụng bản đồ dẫn trực tiếp tới garage SaiGon Auto Art.',
     action: 'Chỉ Đường',
     href: CONTACT_INFO.googleMapsLink,
     external: true,
@@ -77,10 +78,10 @@ export default function Contact() {
 
       <PageBanner
   label="Contact Us"
-  title={<>LIÊN HỆ<br /></>}
-  titleAccent="NHANH CHÓNG"
+  title="LIÊN HỆ SAIGON AUTO ART"
+  titleAccent="TƯ VẤN Ô TÔ ĐÀ NẴNG"
   subtitle="Kết nối trực tiếp qua Zalo, Hotline hoặc Fanpage để được tư vấn và báo giá nhanh nhất."
-  image="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1400&q=80"
+  image={contactBanner}
 />
 
       <section className="pt-8 pb-16" style={{ background: '#FFFFFF' }}>
@@ -232,14 +233,14 @@ export default function Contact() {
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="strict-origin-when-cross-origin"
-                  title="Bản đồ SaiGon AutoArt"
+                  title="Bản đồ SaiGon Auto Art"
                 />
 
                 {/* Logo Overlay */}
                 <div className="absolute bottom-3 right-3 w-16 h-16 bg-white rounded-lg shadow-lg p-2 flex items-center justify-center">
                   <img
                     src={logoSGAA}
-                    alt="SaiGon AutoArt Logo"
+                    alt="SaiGon Auto Art Logo"
                     className="w-full h-full object-contain"
                   />
                 </div>

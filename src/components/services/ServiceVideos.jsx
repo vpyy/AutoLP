@@ -64,12 +64,12 @@ export default function ServiceVideos({ serviceId, videos }) {
   if (!items.length) return null
 
   return (
-    <motion.section {...fadeUp} aria-label="Video thực tế SaiGon AutoArt">
+    <motion.section {...fadeUp} aria-label="Video thực tế SaiGon Auto Art">
       <SectionTitle
         label="Video Thực Tế"
         title="Quá Trình"
         titleAccent="Thi Công"
-        subtitle="Hình ảnh và video thực tế từ các bài đăng trên fanpage Facebook của SaiGon AutoArt."
+        subtitle="Hình ảnh và video thực tế từ các bài đăng trên fanpage Facebook của SaiGon Auto Art."
         className="mb-8"
       />
 

@@ -5,7 +5,7 @@ export const TESTIMONIALS = [
     car: 'BMW 320i',
     service: 'Phim cách nhiệt V-KOOL',
     rating: 5,
-    text: 'Dán phim tại SaiGon AutoArt rất chuyên nghiệp. Thợ thi công tỉ mỉ, không có bọt khí. Xe mát hơn rõ rệt sau khi dán, lái xe thoải mái hơn rất nhiều.',
+    text: 'Dán phim tại SaiGon Auto Art rất chuyên nghiệp. Thợ thi công tỉ mỉ, không có bọt khí. Xe mát hơn rõ rệt sau khi dán, lái xe thoải mái hơn rất nhiều.',
     avatar: 'https://i.pravatar.cc/150?img=1',
   },
   {
@@ -23,7 +23,7 @@ export const TESTIMONIALS = [
     car: 'Mercedes-Benz GLE',
     service: 'PPF Full xe + Ceramic Coating',
     rating: 5,
-    text: 'Dán PPF và coating tại SaiGon AutoArt là quyết định đúng. Sơn xe bây giờ bảo vệ rất tốt, nước lăn tròn trên bề mặt. Thợ chuyên nghiệp, tư vấn rõ ràng.',
+    text: 'Dán PPF và coating tại SaiGon Auto Art là quyết định đúng. Sơn xe bây giờ bảo vệ rất tốt, nước lăn tròn trên bề mặt. Thợ chuyên nghiệp, tư vấn rõ ràng.',
     avatar: 'https://i.pravatar.cc/150?img=3',
   },
   {

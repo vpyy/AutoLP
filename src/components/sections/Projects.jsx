@@ -73,7 +73,7 @@ export default function Projects() {
               <span className="accent-line" />
             </div>
             <p className="text-brand-muted max-w-xs text-sm leading-relaxed">
-              Mỗi dự án là minh chứng cho sự tỉ mỉ và tay nghề của đội ngũ SaiGon AutoArt.
+              Mỗi dự án là minh chứng cho sự tỉ mỉ và tay nghề của đội ngũ SaiGon Auto Art.
             </p>
           </div>
         </motion.div>

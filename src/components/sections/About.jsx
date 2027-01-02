@@ -37,7 +37,7 @@ export default function About() {
             transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
           >
             <div className="relative overflow-hidden aspect-[4/3]">
-              <img src={GARAGE_IMAGE} alt="Không gian garage SaiGon AutoArt" className="w-full h-full object-cover" loading="lazy" />
+              <img src={GARAGE_IMAGE} alt="Không gian garage SaiGon Auto Art" className="w-full h-full object-cover" loading="lazy" />
               <div className="img-overlay" />
             </div>
             <div
@@ -65,7 +65,7 @@ export default function About() {
             <span className="accent-line mb-8 block" />
 
             <motion.p variants={fadeUp} className="text-brand-muted leading-relaxed mb-5">
-              SaiGon AutoArt ra đời từ niềm đam mê với ô tô và khát vọng mang đến không gian
+              SaiGon Auto Art ra đời từ niềm đam mê với ô tô và khát vọng mang đến không gian
               chăm sóc xe chuyên nghiệp, nơi từng chi tiết được thực hiện với sự tận tâm thực sự.
             </motion.p>
             <motion.p variants={fadeUp} className="text-brand-muted leading-relaxed mb-8">

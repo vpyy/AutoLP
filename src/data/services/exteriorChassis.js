@@ -8,12 +8,12 @@ const CHASSIS_IMAGES = FOLDER_IMAGES.chassis
 
 export const EXTERIOR_BANNER = {
   image: EXTERIOR_IMAGES['ngth-bodykit2'],
-  imageAlt: 'Ngoại thất ô tô độ – SaiGon AutoArt',
+  imageAlt: 'Ngoại thất ô tô độ – SaiGon Auto Art',
 }
 
 export const CHASSIS_BANNER = {
   image: CHASSIS_IMAGES['kg-phuoc1'],
-  imageAlt: 'Nâng cấp khung gầm ô tô – SaiGon AutoArt',
+  imageAlt: 'Nâng cấp khung gầm ô tô – SaiGon Auto Art',
 }
 
 export const CHASSIS_CATEGORIES = [
@@ -22,35 +22,35 @@ export const CHASSIS_CATEGORIES = [
     name: 'Thanh giằng',
     description: 'Giằng tháp phuộc trước/sau',
     image: CHASSIS_IMAGES['thanhgiang1'],
-    imageAlt: 'Thanh giằng tháp phuộc độ xe – SaiGon AutoArt',
+    imageAlt: 'Thanh giằng tháp phuộc độ xe – SaiGon Auto Art',
   },
   {
     id: 'phuoc-lo-xo',
     name: 'Phuộc / Lò xo',
     description: 'Coilover, phuộc nâng cấp',
     image: CHASSIS_IMAGES['phuoc1'],
-    imageAlt: 'Phuộc lò xo coilover nâng cấp ô tô – SaiGon AutoArt',
+    imageAlt: 'Phuộc lò xo coilover nâng cấp ô tô – SaiGon Auto Art',
   },
   {
     id: 'phanh',
     name: 'Phanh',
     description: 'Đĩa, heo, má phanh',
     image: CHASSIS_IMAGES['phanh3'],
-    imageAlt: 'Hệ thống phanh độ ô tô cao cấp – SaiGon AutoArt',
+    imageAlt: 'Hệ thống phanh độ ô tô cao cấp – SaiGon Auto Art',
   },
   {
     id: 'phu-gam',
     name: 'Phủ gầm',
     description: 'Phủ gầm cao su non & bảo vệ pô',
     image: CHASSIS_IMAGES['phugamoto'],
-    imageAlt: 'Phủ gầm cao su non bảo vệ gầm xe ô tô – SaiGon AutoArt',
+    imageAlt: 'Phủ gầm cao su non bảo vệ gầm xe ô tô – SaiGon Auto Art',
   },
   {
     id: 'hoa-nhua-long-ve',
     name: 'Hóa nhựa lồng vè',
     description: 'Gia cố lồng vè nguyên bản',
     image: CHASSIS_IMAGES['ngth-hoanhualongve1'],
-    imageAlt: 'Hóa nhựa lồng vè ô tô – SaiGon AutoArt',
+    imageAlt: 'Hóa nhựa lồng vè ô tô – SaiGon Auto Art',
   },
 ]
 
@@ -60,42 +60,42 @@ export const EXTERIOR_CATEGORIES = [
     name: 'Body kit / Cản / Ốp',
     description: 'Cản trước/sau, ốp cạnh sườn',
     image: EXTERIOR_IMAGES['ngth-bodykit2'],
-    imageAlt: 'Body kit cản trước sau ốp sườn xe ô tô – SaiGon AutoArt',
+    imageAlt: 'Body kit cản trước sau ốp sườn xe ô tô – SaiGon Auto Art',
   },
   {
     id: 'mam-lop',
     name: 'Mâm & Lốp',
     description: 'Mâm đúc, lốp hiệu suất',
     image: EXTERIOR_IMAGES['ngth-mam2'],
-    imageAlt: 'Mâm xe lốp xe độ xe ô tô cao cấp – SaiGon AutoArt',
+    imageAlt: 'Mâm xe lốp xe độ xe ô tô cao cấp – SaiGon Auto Art',
   },
   {
     id: 'den-do',
     name: 'Đèn (độ đèn)',
     description: 'LED, Bi-LED, Angel eyes',
     image: EXTERIOR_IMAGES['ngth-den2'],
-    imageAlt: 'Độ đèn LED Bi-LED ô tô – SaiGon AutoArt',
+    imageAlt: 'Độ đèn LED Bi-LED ô tô – SaiGon Auto Art',
   },
   {
     id: 'ong-xa',
     name: 'Ống xả',
     description: 'Ống xả thể thao, 2/4 nòng',
     image: EXTERIOR_IMAGES['ngth-ongxa2'],
-    imageAlt: 'Ống xả thể thao độ xe ô tô – SaiGon AutoArt',
+    imageAlt: 'Ống xả thể thao độ xe ô tô – SaiGon Auto Art',
   },
   {
     id: 'be-buoc-dien',
     name: 'Bệ bước điện',
     description: 'Bậc lên xuống tự động',
     image: EXTERIOR_IMAGES['ngth-bebuoc1'],
-    imageAlt: 'Bệ bước điện tự động ô tô – SaiGon AutoArt',
+    imageAlt: 'Bệ bước điện tự động ô tô – SaiGon Auto Art',
   },
   {
     id: 'cua-hit',
     name: 'Cửa hít',
     description: 'Đóng cửa tự động',
     image: EXTERIOR_IMAGES['ngth-cuahit1'],
-    imageAlt: 'Cửa hít tự động ô tô – SaiGon AutoArt',
+    imageAlt: 'Cửa hít tự động ô tô – SaiGon Auto Art',
   },
 ]
 

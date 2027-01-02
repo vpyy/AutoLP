@@ -27,7 +27,7 @@ export default function Hero() {
       <motion.div className="absolute inset-0" style={{ scale: imgScale }}>
         <img
           src={HERO_IMAGE}
-          alt="SaiGon AutoArt – Độ xe chuyên nghiệp"
+          alt="SaiGon Auto Art – Độ xe chuyên nghiệp"
           className="w-full h-full object-cover object-center"
           fetchpriority="high"
           decoding="async"
@@ -61,7 +61,7 @@ export default function Hero() {
               className="font-display font-black text-brand-accent leading-[0.95] mb-6"
               style={{ fontSize: 'clamp(3.2rem, 8vw, 7.5rem)' }}
             >
-              AUTOART
+              AUTO ART
             </motion.h1>
 
             <motion.p

@@ -19,10 +19,13 @@ export const PRERENDER_ROUTES = [
 ]
 
 export function render(url) {
+  // Gắn base path (/AutoLP) vào href nội bộ để link trong HTML tĩnh trỏ đúng khi deploy subpath
+  const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+  const location = basename === '/' ? url : `${basename}${url}`
   const helmetContext = {}
   const html = renderToString(
     <HelmetProvider context={helmetContext}>
-      <StaticRouter location={url}>
+      <StaticRouter basename={basename} location={location}>
         <AppRoutes />
       </StaticRouter>
     </HelmetProvider>

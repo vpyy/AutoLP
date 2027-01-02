@@ -15,7 +15,7 @@ const SERVICES_QUICK = [
   { label: 'Dán PPF',                slug: 'ppf' },
   { label: 'Wrap Đổi Màu',           slug: 'wrap' },
   { label: 'Phụ Kiện & Thiết Bị',    slug: 'man-hinh' },
-  { label: 'Detailing',              slug: 'cach-am' },
+  { label: 'Detailing',              slug: 'cham-soc-detailing' },
   { label: 'Cách Âm',                slug: 'cach-am-chong-on' },
   { label: 'Nội Thất',               slug: 'noi-that' },
   { label: 'Ngoại Thất',             slug: 'ngoai-that' },
@@ -32,7 +32,7 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Link to="/" className="inline-block mb-5 group">
               <div className="font-sans font-bold text-3xl tracking-wider text-white leading-tight group-hover:text-[#D71920] transition-colors duration-300">SAIGON</div>
-              <div className="font-sans font-bold text-3xl tracking-wider leading-tight" style={{ color: '#D71920' }}>AUTOART</div>
+              <div className="font-sans font-bold text-3xl tracking-wider leading-tight" style={{ color: '#D71920' }}>AUTO ART</div>
             </Link>
             <p className="font-sans text-base font-medium leading-relaxed mb-5 text-white/80">
               Chuyên dịch vụ nâng cấp, bảo vệ và hoàn thiện trải nghiệm ô tô tại TP. Đà Nẵng.
@@ -104,7 +104,7 @@ export default function Footer() {
                 <a
                   href={CONTACT_INFO.facebookLink}
                   className="p-2.5 text-white border border-white/25 transition-all duration-200 hover:bg-[#D71920] hover:border-[#D71920] hover:-translate-y-1"
-                  aria-label="Facebook SaiGon AutoArt"
+                  aria-label="Facebook SaiGon Auto Art"
                   target="_blank" rel="noopener noreferrer"
                 >
                   <Facebook size={18} />
@@ -112,7 +112,7 @@ export default function Footer() {
                 <a
                   href={CONTACT_INFO.zaloLink}
                   className="p-2.5 text-white border border-white/25 transition-all duration-200 hover:bg-[#D71920] hover:border-[#D71920] hover:-translate-y-1"
-                  aria-label="Zalo SaiGon AutoArt"
+                  aria-label="Zalo SaiGon Auto Art"
                   target="_blank" rel="noopener noreferrer"
                 >
                   <MessageCircle size={18} />
@@ -121,7 +121,7 @@ export default function Footer() {
                   <a
                     href={`mailto:${CONTACT_INFO.email}`}
                     className="p-2.5 text-white border border-white/25 transition-all duration-200 hover:bg-[#D71920] hover:border-[#D71920] hover:-translate-y-1"
-                    aria-label="Email SaiGon AutoArt"
+                    aria-label="Email SaiGon Auto Art"
                   >
                     <Mail size={18} />
                   </a>

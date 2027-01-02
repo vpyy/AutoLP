@@ -25,25 +25,25 @@ const toEntries = (list, altText) =>
 const RAW_GROUPS = [
   {
     category: 'phim-cach-nhiet',
-    entries: toEntries(files('pcn'), 'Thi công phim cách nhiệt – SaiGon AutoArt'),
+    entries: toEntries(files('pcn'), 'Thi công phim cách nhiệt – SaiGon Auto Art'),
   },
   {
     category: 'ppf',
-    entries: toEntries(files('ppf'), 'Thi công dán PPF bảo vệ sơn xe – SaiGon AutoArt'),
+    entries: toEntries(files('ppf'), 'Thi công dán PPF bảo vệ sơn xe – SaiGon Auto Art'),
   },
   {
     category: 'wrap',
-    entries: toEntries(files('wrap'), 'Thi công wrap đổi màu – SaiGon AutoArt'),
+    entries: toEntries(files('wrap'), 'Thi công wrap đổi màu – SaiGon Auto Art'),
   },
   {
     category: 'am-thanh',
-    entries: toEntries(files('audio'), 'Nâng cấp âm thanh ô tô – SaiGon AutoArt'),
+    entries: toEntries(files('audio'), 'Nâng cấp âm thanh ô tô – SaiGon Auto Art'),
   },
   {
     category: 'noi-that',
     entries: toEntries(
       files('interior'),
-      'Nội thất ô tô cao cấp – SaiGon AutoArt'
+      'Nội thất ô tô cao cấp – SaiGon Auto Art'
     ),
   },
   {
@@ -52,19 +52,19 @@ const RAW_GROUPS = [
       [...files('chassis'), ...files('exterior')].sort((a, b) =>
         a.name.localeCompare(b.name, undefined, { numeric: true })
       ),
-      'Ngoại thất và khung gầm ô tô – SaiGon AutoArt'
+      'Ngoại thất và khung gầm ô tô – SaiGon Auto Art'
     ),
   },
   {
     category: 'cach-am',
     entries: toEntries(
       files('soundproofing'),
-      'Cách âm ô tô – SaiGon AutoArt'
+      'Cách âm ô tô – SaiGon Auto Art'
     ),
   },
   {
     category: 'detailing',
-    entries: toEntries(files('detailing'), 'Detailing chăm sóc xe – SaiGon AutoArt'),
+    entries: toEntries(files('detailing'), 'Detailing chăm sóc xe – SaiGon Auto Art'),
   },
 ]
 

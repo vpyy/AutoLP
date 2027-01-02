@@ -8,12 +8,12 @@ const SOUNDDEADENING_IMAGES = FOLDER_IMAGES.soundproofing
 
 export const INTERIOR_BANNER = {
   image: INTERIOR_IMAGES['nt-bocda2'],
-  imageAlt: 'Nội thất ô tô cao cấp – SaiGon AutoArt',
+  imageAlt: 'Nội thất ô tô cao cấp – SaiGon Auto Art',
 }
 
 export const SOUNDDEADENING_BANNER = {
   image: SOUNDDEADENING_IMAGES['ca-san1'],
-  imageAlt: 'Cách âm chống ồn ô tô – SaiGon AutoArt',
+  imageAlt: 'Cách âm chống ồn ô tô – SaiGon Auto Art',
 }
 
 export const INTERIOR_CATEGORIES = [
@@ -22,35 +22,35 @@ export const INTERIOR_CATEGORIES = [
     name: 'Đổi màu nội thất',
     description: 'Taplo, cửa, vô lăng, cột',
     image: INTERIOR_IMAGES['nt-doimaunotthat3'],
-    imageAlt: 'Đổi màu nội thất bọc da decal taplo cánh cửa vô lăng – SaiGon AutoArt',
+    imageAlt: 'Đổi màu nội thất bọc da decal taplo cánh cửa vô lăng – SaiGon Auto Art',
   },
   {
     id: 'san-limousine',
     name: 'Sàn Limousine',
     description: 'Sàn gỗ/ván theo dòng xe',
     image: INTERIOR_IMAGES['nt-sanlimo1'],
-    imageAlt: 'Sàn Limousine gỗ ván lắp đặt ô tô – SaiGon AutoArt',
+    imageAlt: 'Sàn Limousine gỗ ván lắp đặt ô tô – SaiGon Auto Art',
   },
   {
     id: 'ghe-thuong-gia',
     name: 'Ghế thương gia',
     description: 'Sofabed, ghế limo MBS',
     image: INTERIOR_IMAGES['nt-ghe1'],
-    imageAlt: 'Ghế thương gia Sofabed nội thất ô tô – SaiGon AutoArt',
+    imageAlt: 'Ghế thương gia Sofabed nội thất ô tô – SaiGon Auto Art',
   },
   {
     id: 'boc-da',
     name: 'Bọc da',
     description: 'Da Nappa, PU, Alcantara',
     image: INTERIOR_IMAGES['nt-bocda1'],
-    imageAlt: 'Bọc ghế da Nappa Alcantara ô tô cao cấp – SaiGon AutoArt',
+    imageAlt: 'Bọc ghế da Nappa Alcantara ô tô cao cấp – SaiGon Auto Art',
   },
   {
     id: 'tran-den',
     name: 'Trần & đèn nội thất',
     description: 'Trần sao, đèn viền LED',
     image: INTERIOR_IMAGES['nt-lednoithat3'],
-    imageAlt: 'Trần sao đèn viền nội thất ô tô – SaiGon AutoArt',
+    imageAlt: 'Trần sao đèn viền nội thất ô tô – SaiGon Auto Art',
   },
 ]
 
@@ -313,7 +313,7 @@ export const SOUNDDEADENING_CATEGORIES = [
     name: 'Sàn xe',
     description: 'Vị trí dán chủ lực',
     image: SOUNDDEADENING_IMAGES['ca-san1'],
-    imageAlt: 'Cách âm sàn xe ô tô – SaiGon AutoArt',
+    imageAlt: 'Cách âm sàn xe ô tô – SaiGon Auto Art',
     match: 'Sàn',
   },
   {
@@ -321,7 +321,7 @@ export const SOUNDDEADENING_CATEGORIES = [
     name: 'Cánh cửa',
     description: 'Cửa trước và cửa sau',
     image: SOUNDDEADENING_IMAGES['ca-canh1'],
-    imageAlt: 'Cách âm cánh cửa ô tô – SaiGon AutoArt',
+    imageAlt: 'Cách âm cánh cửa ô tô – SaiGon Auto Art',
     match: '4 cửa',
   },
   {
@@ -329,7 +329,7 @@ export const SOUNDDEADENING_CATEGORIES = [
     name: 'Trần xe',
     description: 'Giảm nhiệt & tiếng gió',
     image: SOUNDDEADENING_IMAGES['ca-tran1'],
-    imageAlt: 'Cách âm trần xe ô tô – SaiGon AutoArt',
+    imageAlt: 'Cách âm trần xe ô tô – SaiGon Auto Art',
     match: 'Trần',
   },
   {
@@ -337,7 +337,7 @@ export const SOUNDDEADENING_CATEGORIES = [
     name: 'Capo / Vách động cơ',
     description: 'Giảm tiếng ồn động cơ',
     image: SOUNDDEADENING_IMAGES['ca-nocapo1'],
-    imageAlt: 'Cách âm capo vách động cơ ô tô – SaiGon AutoArt',
+    imageAlt: 'Cách âm capo vách động cơ ô tô – SaiGon Auto Art',
     match: 'Nắp capo, chân kính',
   },
   {
@@ -345,7 +345,7 @@ export const SOUNDDEADENING_CATEGORIES = [
     name: 'Hốc bánh',
     description: 'Giảm tiếng đá bắn',
     image: SOUNDDEADENING_IMAGES['ca-hoclop1'],
-    imageAlt: 'Cách âm hốc bánh ô tô – SaiGon AutoArt',
+    imageAlt: 'Cách âm hốc bánh ô tô – SaiGon Auto Art',
     match: 'Hốc bánh, lồng vè',
   },
 ]

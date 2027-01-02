@@ -1,13 +1,13 @@
-# SaiGon AutoArt --- Project Design & Development Skill
+# SaiGon Auto Art --- Project Design & Development Skill
 
 > **Purpose:** This file is the single source of truth for future design
-> and development work on the SaiGon AutoArt landing page. Read it
+> and development work on the SaiGon Auto Art landing page. Read it
 > before making changes. Follow the existing decisions unless the
 > project owner explicitly asks to change them.
 
 ## 1. Project overview
 
-**Brand:** SaiGon AutoArt\
+**Brand:** SaiGon Auto Art\
 **Website type:** Single-page business / service landing page\
 **Business:** Automotive modification, PPF installation, car care,
 interior and exterior upgrades.\
@@ -18,7 +18,7 @@ The website should introduce the brand, present its services, showcase
 completed vehicle projects and imagery, build trust, and make it easy
 for visitors to contact the business.
 
-The brand name is fixed as **SaiGon AutoArt**. Do not invent a logo,
+The brand name is fixed as **SaiGon Auto Art**. Do not invent a logo,
 address, phone number, business history, customer count, awards, prices,
 or other factual claims. Use clearly identifiable placeholders until
 real information is provided.
@@ -102,7 +102,7 @@ Keep this order unless the owner requests a change.
 
 -   Full-width, preferably full-screen automotive image or video.
 -   Use a dark overlay where needed for text contrast.
--   Brand title: **SAIGON AUTOART**.
+-   Brand title: **SAIGON AUTO ART**.
 -   Suggested slogan: **"Elevate Your Drive."**
 -   Brief introduction to vehicle modification, PPF, care, and upgrades.
 -   Primary CTA: **KHÁM PHÁ DỊCH VỤ**.
@@ -111,7 +111,7 @@ Keep this order unless the owner requests a change.
 
 ### 02 --- About Us
 
--   Introduce SaiGon AutoArt and its service philosophy.
+-   Introduce SaiGon Auto Art and its service philosophy.
 -   Combine concise copy with strong workshop or automotive imagery.
 -   Do not fabricate experience, credentials, customer numbers, or
     achievements.
@@ -355,7 +355,7 @@ This document is the project baseline.
 
 ------------------------------------------------------------------------
 
-**Project identity:** SaiGon AutoArt\
+**Project identity:** SaiGon Auto Art\
 **Tagline:** Elevate Your Drive.\
 **Design system:** Automotive Premium --- Sport Luxury\
 **Approved accent:** Sport Red\

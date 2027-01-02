@@ -118,7 +118,7 @@ export default function TestimonialsCarousel() {
           <SectionTitle
             label="Từ Khách Hàng"
             title="Đánh Giá "
-            titleAccent="SaiGon AutoArt"
+            titleAccent="SaiGon Auto Art"
             center
           />
         </motion.div>

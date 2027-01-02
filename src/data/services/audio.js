@@ -20,7 +20,7 @@ export const AUDIO_BRANDS = [
 
 export const AUDIO_BANNER = {
   image: AUDIO_IMAGES['loa1'],
-  imageAlt: 'Hệ thống âm thanh ô tô cao cấp – SaiGon AutoArt',
+  imageAlt: 'Hệ thống âm thanh ô tô cao cấp – SaiGon Auto Art',
 }
 
 export const AUDIO_CATEGORIES = [
@@ -29,7 +29,7 @@ export const AUDIO_CATEGORIES = [
     name: 'Loa cánh cửa',
     description: 'Lắp tại cánh cửa trước/sau',
     image: AUDIO_IMAGES['loamoi1'],
-    imageAlt: 'Loa component 2 đường lắp cánh cửa ô tô – SaiGon AutoArt',
+    imageAlt: 'Loa component 2 đường lắp cánh cửa ô tô – SaiGon Auto Art',
     priceTab: 'loa',
   },
   {
@@ -37,7 +37,7 @@ export const AUDIO_CATEGORIES = [
     name: 'Loa tweeter & loa trung',
     description: 'Lắp cột A, taplo',
     image: AUDIO_IMAGES['loamoi2'],
-    imageAlt: 'Loa tweeter lắp cột A taplo ô tô – SaiGon AutoArt',
+    imageAlt: 'Loa tweeter lắp cột A taplo ô tô – SaiGon Auto Art',
     priceTab: 'loa',
   },
   {
@@ -45,7 +45,7 @@ export const AUDIO_CATEGORIES = [
     name: 'Loa Sub',
     description: 'Hộp sub, sub gầm ghế, sub cốp',
     image: AUDIO_IMAGES['loasub2'],
-    imageAlt: 'Subwoofer hộp lắp cốp hoặc gầm ghế xe ô tô – SaiGon AutoArt',
+    imageAlt: 'Subwoofer hộp lắp cốp hoặc gầm ghế xe ô tô – SaiGon Auto Art',
     priceTab: 'loa-sub',
   },
   {
@@ -53,7 +53,7 @@ export const AUDIO_CATEGORIES = [
     name: 'Amply',
     description: 'Lắp dưới ghế hoặc cốp',
     image: AUDIO_IMAGES['loa-amply1'],
-    imageAlt: 'Amply 4 kênh âm thanh ô tô – SaiGon AutoArt',
+    imageAlt: 'Amply 4 kênh âm thanh ô tô – SaiGon Auto Art',
     priceTab: 'amply',
   },
   {
@@ -61,7 +61,7 @@ export const AUDIO_CATEGORIES = [
     name: 'DSP',
     description: 'Bộ xử lý tín hiệu âm thanh kỹ thuật số',
     image: AUDIO_IMAGES['loadsp1'],
-    imageAlt: 'DSP bộ xử lý tín hiệu âm thanh số ô tô – SaiGon AutoArt',
+    imageAlt: 'DSP bộ xử lý tín hiệu âm thanh số ô tô – SaiGon Auto Art',
     priceTab: 'dsp',
   },
 ]

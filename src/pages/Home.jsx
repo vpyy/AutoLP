@@ -825,7 +825,7 @@ const KEYWORD_LINKS = [
   { label: "Độ ngoại thất ô tô Đà Nẵng", to: "/dich-vu/ngoai-that" },
   { label: "Nâng cấp khung gầm ô tô Đà Nẵng", to: "/dich-vu/khung-gam" },
   { label: "Nâng cấp phụ kiện, màn hình ô tô Đà Nẵng", to: "/dich-vu/man-hinh" },
-  { label: "Chăm sóc và detailing ô tô Đà Nẵng", to: "/dich-vu/cach-am" },
+  { label: "Chăm sóc và detailing ô tô Đà Nẵng", to: "/dich-vu/cham-soc-detailing" },
 ];
 
 function SeoKeywordSection() {
@@ -849,7 +849,7 @@ function SeoKeywordSection() {
           />
         </motion.div>
         <p className="mt-6 max-w-3xl leading-relaxed" style={{ color: "#4A4A4A" }}>
-          SaiGon AutoArt là xưởng nâng cấp ô tô và độ xe ô tô tại Đà Nẵng:
+          SaiGon Auto Art là xưởng nâng cấp ô tô và độ xe ô tô tại Đà Nẵng:
           dán PPF, dán phim cách nhiệt VKool, dán decal đổi màu, nâng cấp
           âm thanh, cách âm chống ồn, nội thất, ngoại thất – khung gầm, phụ
           kiện và chăm sóc detailing. Chọn hạng mục bạn cần để xem bảng giá và

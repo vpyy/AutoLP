@@ -69,6 +69,36 @@ writePage(firstServiceRoute, ['dich-vu/index.html', 'dich-vu.html'])
 // 404 fallback: nội dung trang chủ
 fs.writeFileSync(path.join(distDir, '404.html'), buildHtml('/'))
 
+// --- Redirect cho slug cũ đã đổi (GitHub Pages không có 301 tĩnh) ---
+const LEGACY_ALIASES = {
+  '/dich-vu/cach-am': '/dich-vu/cham-soc-detailing',
+}
+for (const [oldUrl, newUrl] of Object.entries(LEGACY_ALIASES)) {
+  const target = `${SITE_URL}${newUrl}`
+  const rel = oldUrl.replace(/^\//, '')
+  const redirectHtml = `<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Đang chuyển hướng…</title>
+    <link rel="canonical" href="${target}" />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content="0; url=${target}" />
+    <script>location.replace(${JSON.stringify(target)})</script>
+  </head>
+  <body>
+    <p>Trang đã chuyển đến <a href="${target}">${target}</a>.</p>
+  </body>
+</html>
+`
+  for (const out of [`${rel}/index.html`, `${rel}.html`]) {
+    const file = path.join(distDir, out)
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, redirectHtml)
+  }
+  console.log(`[seo] Redirect ${oldUrl} -> ${newUrl}`)
+}
+
 // --- Sitemap ---
 const lastmod = new Date().toISOString().slice(0, 10)
 const priorityFor = (url) => {
